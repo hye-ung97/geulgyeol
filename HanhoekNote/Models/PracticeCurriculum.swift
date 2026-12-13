@@ -1,21 +1,27 @@
 import Foundation
 
-/// 한국어 & 영어 저작권 안전 커리큘럼
+/// 한국어 & 영어 저작권 안전 커리큘럼 (전승 속담 · 고전 명언 · 만료저작물 시구 · 기초 교정)
 enum PracticeCurriculum {
-    // MARK: - Korean
+    // MARK: - Korean Featured
     static let dailyFeaturedKorean = PracticeItem(
-        id: "daily-1",
-        title: "오늘의 5분 필사",
-        text: "천천히 쓴 글씨에는 그날의 마음이 남는다.",
-        focusCharacters: ["마", "음", "글", "씨", "남"],
+        id: "poetry-1",
+        title: "서시 · 오늘의 5분 필사",
+        text: "오늘 밤에도 별이 바람에 스치운다.",
+        focusCharacters: ["늘", "밤", "별", "람", "운"],
         category: .sentences,
-        subtitle: "낱글자 균형을 잡은 뒤 문장으로 이어 써보세요",
+        subtitle: "친숙한 어휘와 다양한 받침을 차분하게 연습해 보세요",
         recommendedPaper: .hybrid,
-        language: .korean
+        language: .korean,
+        source: PracticeSource(
+            kind: .poetry,
+            attribution: "윤동주, 「서시」",
+            urlString: "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200019&wrtSn=9000779"
+        )
     )
 
     static let dailyFeatured = dailyFeaturedKorean
 
+    // MARK: - Korean Basics & Batchim
     static let basicsKorean: [PracticeItem] = [
         PracticeItem(
             id: "basic-1",
@@ -102,81 +108,209 @@ enum PracticeCurriculum {
         )
     ]
 
-    static let sentencesKorean: [PracticeItem] = [
-        dailyFeaturedKorean,
+    // MARK: - Korean Proverbs, Quotes, Poetry
+    static let proverbItemsKorean: [PracticeItem] = [
         PracticeItem(
-            id: "sent-pangram-1",
-            title: "한글 14자음 점검 (전/후 비교 추천)",
-            text: "다람쥐 헌 쳇바퀴에 타고파.",
-            focusCharacters: ["람", "쥐", "쳇", "퀴", "파"],
+            id: "proverb-1",
+            title: "가볍게 여는 첫 문장",
+            text: "시작이 반이다.",
+            focusCharacters: ["시", "작", "반", "이", "다"],
             category: .sentences,
-            subtitle: "한글의 모든 자음을 한 문장으로 점검하는 대표 팬그램",
+            subtitle: "받침 없는 글자와 받침 글자 대비 연습",
             recommendedPaper: .hybrid,
-            language: .korean
+            language: .korean,
+            source: PracticeSource(kind: .proverb, attribution: "우리나라 속담", urlString: "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=36687")
         ),
         PracticeItem(
-            id: "sent-2",
-            title: "단정한 하루의 속도",
-            text: "오늘도 내 속도로 단정하게 한 줄을 채워본다.",
-            focusCharacters: ["늘", "속", "단", "정", "줄"],
+            id: "proverb-2",
+            title: "꾸준함의 첫 걸음",
+            text: "천 리 길도 한 걸음부터.",
+            focusCharacters: ["천", "길", "걸", "음", "터"],
             category: .sentences,
-            subtitle: "굿노트 필기처럼 일정한 크기와 기준선 유지",
-            recommendedPaper: .linedOnly,
-            language: .korean
-        ),
-        PracticeItem(
-            id: "sent-3",
-            title: "한 획씩 또박또박",
-            text: "서두르지 않아도 괜찮아, 한 획씩 또박또박.",
-            focusCharacters: ["괜", "찮", "획", "또", "박"],
-            category: .sentences,
-            subtitle: "속도를 줄이고 획 끝 힘을 정돈하는 연습",
+            subtitle: "ㄴ·ㄹ·ㅁ 받침과 띄어쓰기 간격을 고르게 연습",
             recommendedPaper: .hybrid,
-            language: .korean
+            language: .korean,
+            source: PracticeSource(kind: .proverb, attribution: "우리나라 속담", urlString: "https://www.korean.go.kr/nkview/nklife/1994_2/4_2.html")
         ),
         PracticeItem(
-            id: "sent-4",
-            title: "봄바람의 자리",
-            text: "봄바람이 머무는 자리에 작은 꽃이 핀다.",
-            focusCharacters: ["봄", "바", "람", "꽃", "핀"],
+            id: "proverb-3",
+            title: "작은 습관의 힘",
+            text: "티끌 모아 태산.",
+            focusCharacters: ["티", "끌", "모", "태", "산"],
             category: .sentences,
-            subtitle: "받침과 겹자음이 고르게 섞인 필사 문장",
+            subtitle: "된소리 ㄲ과 세로·가로 모음 크기 비교",
             recommendedPaper: .hybrid,
-            language: .korean
+            language: .korean,
+            source: PracticeSource(kind: .proverb, attribution: "우리나라 속담", urlString: "https://www.korean.go.kr/nkview/nklife/1994_2/4_2.html")
         ),
         PracticeItem(
-            id: "sent-5",
-            title: "생각을 가지런히",
-            text: "글씨를 바르게 쓰면 생각도 가지런해진다.",
-            focusCharacters: ["글", "씨", "바", "생", "각"],
+            id: "proverb-4",
+            title: "함께하는 마음",
+            text: "백지장도 맞들면 낫다.",
+            focusCharacters: ["백", "장", "맞", "들", "낫"],
             category: .sentences,
-            subtitle: "자간과 글자 높낮이를 일정하게 맞추기",
-            recommendedPaper: .linedOnly,
-            language: .korean
+            subtitle: "ㄱ·ㅇ·ㅈ·ㄹ·ㅅ 받침을 한 문장에서 비교",
+            recommendedPaper: .hybrid,
+            language: .korean,
+            source: PracticeSource(kind: .proverb, attribution: "우리나라 속담", urlString: "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=58697")
         ),
         PracticeItem(
-            id: "sent-8",
-            title: "굿노트 다이어리 날짜 · 할 일",
-            text: "2026년 12월 13일 일요일 · 오늘의 할 일",
-            focusCharacters: ["년", "월", "일", "요", "할"],
+            id: "proverb-5",
+            title: "다정한 말의 울림",
+            text: "가는 말이 고와야 오는 말이 곱다.",
+            focusCharacters: ["가", "말", "와", "오", "곱"],
             category: .sentences,
-            subtitle: "다이어리에서 가장 자주 쓰는 숫자와 날짜 조합",
+            subtitle: "반복되는 '말이'를 같은 크기로 쓰고 ㅘ 모음 연습",
             recommendedPaper: .linedOnly,
-            language: .korean
+            language: .korean,
+            source: PracticeSource(kind: .proverb, attribution: "우리나라 속담", urlString: "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=27500")
         ),
         PracticeItem(
-            id: "sent-9",
-            title: "독서 메모 헤더",
-            text: "독서 메모 · 기억하고 싶은 문장과 나의 생각",
-            focusCharacters: ["독", "서", "기", "억", "문"],
+            id: "proverb-6",
+            title: "실천으로 완성하기",
+            text: "구슬이 서 말이라도 꿰어야 보배.",
+            focusCharacters: ["구", "슬", "말", "꿰", "배"],
             category: .sentences,
-            subtitle: "굿노트 공부 · 독서 필기 실전 표현",
+            subtitle: "ㄲ과 복합 모음 ㅞ를 포함한 중급 연습",
             recommendedPaper: .linedOnly,
-            language: .korean
+            language: .korean,
+            source: PracticeSource(kind: .proverb, attribution: "우리나라 속담", urlString: "https://world.kbs.co.kr/service/contents_view.htm?board_seq=229053&id=&lang=k&menu_cate=learnkorean&page=248")
+        ),
+        PracticeItem(
+            id: "proverb-7",
+            title: "차분한 확인",
+            text: "돌다리도 두들겨 보고 건너라.",
+            focusCharacters: ["돌", "두", "들", "겨", "건"],
+            category: .sentences,
+            subtitle: "ㄹ의 위치 변화와 ㄷ·ㄹ 반복을 차분하게 연습",
+            recommendedPaper: .linedOnly,
+            language: .korean,
+            source: PracticeSource(kind: .proverb, attribution: "우리나라 속담", urlString: "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=48229")
         )
     ]
 
-    // MARK: - English
+    static let quoteItemsKorean: [PracticeItem] = [
+        PracticeItem(
+            id: "quote-1",
+            title: "배움과 익힘의 기쁨",
+            text: "배우고 때때로 익히면 기쁘지 않은가.",
+            focusCharacters: ["배", "때", "익", "쁘", "않"],
+            category: .sentences,
+            subtitle: "반복 음절 '때'와 겹받침 '않' 균형 연습",
+            recommendedPaper: .hybrid,
+            language: .korean,
+            source: PracticeSource(kind: .quote, attribution: "공자, 『논어』 학이 1", urlString: "https://ctext.org/analects/xue-er/ens")
+        ),
+        PracticeItem(
+            id: "quote-2",
+            title: "덕과 이웃",
+            text: "덕은 외롭지 않다. 반드시 이웃이 있다.",
+            focusCharacters: ["덕", "외", "롭", "않", "웃"],
+            category: .sentences,
+            subtitle: "복합 모음과 겹받침, 마침표 뒤 여백 연습",
+            recommendedPaper: .linedOnly,
+            language: .korean,
+            source: PracticeSource(kind: .quote, attribution: "공자, 『논어』 이인 25", urlString: "https://ctext.org/analects/li-ren/zh")
+        ),
+        PracticeItem(
+            id: "quote-3",
+            title: "작은 데서 시작되는 큰일",
+            text: "세상의 큰일은 반드시 작은 데서 시작된다.",
+            focusCharacters: ["세", "큰", "반", "작", "된"],
+            category: .sentences,
+            subtitle: "문장 전체의 글자 크기를 고르게 유지하기",
+            recommendedPaper: .linedOnly,
+            language: .korean,
+            source: PracticeSource(kind: .quote, attribution: "노자, 『도덕경』 63장", urlString: "https://ctext.org/dictionary.pl?id=11654&if=gb")
+        ),
+        PracticeItem(
+            id: "quote-4",
+            title: "만족과 평온",
+            text: "만족할 줄 아는 사람이 부유하다.",
+            focusCharacters: ["만", "족", "줄", "람", "유"],
+            category: .sentences,
+            subtitle: "초급 줄노트에서 기준선을 일정하게 맞추기",
+            recommendedPaper: .linedOnly,
+            language: .korean,
+            source: PracticeSource(kind: .quote, attribution: "노자, 『도덕경』 33장", urlString: "https://crd.ndl.go.jp/reference/entry/reference/show?asc=desc&dtltbs=1&fi=6_0&id=1000133182&ldtl=1&mcmd=25&ndc1=124&ndc_lk=1&page=ref_view&pg=3&st=update")
+        ),
+        PracticeItem(
+            id: "quote-5",
+            title: "마음의 평화",
+            text: "내게 평화를 가져다줄 사람은 나 자신뿐이다.",
+            focusCharacters: ["평", "화", "줄", "신", "뿐"],
+            category: .sentences,
+            subtitle: "복합 모음 ㅘ와 된소리 ㅃ, ㄹ 받침 함께 연습",
+            recommendedPaper: .linedOnly,
+            language: .korean,
+            source: PracticeSource(kind: .quote, attribution: "랠프 월도 에머슨, 「자기 신뢰」", urlString: "https://archive.vcu.edu/english/engweb/transcendentalism/authors/emerson/essays/selfreliance.html")
+        )
+    ]
+
+    static let poetryItemsKorean: [PracticeItem] = [
+        dailyFeaturedKorean,
+        PracticeItem(
+            id: "poetry-2",
+            title: "새로운 길",
+            text: "나의 길은 언제나 새로운 길\n오늘도…… 내일도……",
+            focusCharacters: ["길", "언", "새", "늘", "일"],
+            category: .sentences,
+            subtitle: "두 줄의 길이 차이와 반복되는 '길' 활용 필사",
+            recommendedPaper: .hybrid,
+            language: .korean,
+            source: PracticeSource(kind: .poetry, attribution: "윤동주, 「새로운 길」", urlString: "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200019&wrtSn=9000777")
+        ),
+        PracticeItem(
+            id: "poetry-3",
+            title: "청포도",
+            text: "내 고장 칠월은\n청포도가 익어가는 시절",
+            focusCharacters: ["장", "칠", "월", "청", "익"],
+            category: .sentences,
+            subtitle: "ㅊ·ㅍ 계열 자음과 받침을 고르게 연습",
+            recommendedPaper: .hybrid,
+            language: .korean,
+            source: PracticeSource(kind: .poetry, attribution: "이육사, 「청포도」", urlString: "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200019&wrtSn=9001047")
+        ),
+        PracticeItem(
+            id: "poetry-4",
+            title: "돌담에 속삭이는 햇발",
+            text: "돌담에 속삭이는 햇발같이\n풀 아래 웃음짓는 샘물같이",
+            focusCharacters: ["돌", "속", "햇", "웃", "샘"],
+            category: .sentences,
+            subtitle: "'같이'의 반복과 두 줄의 시각적 균형 연습",
+            recommendedPaper: .linedOnly,
+            language: .korean,
+            source: PracticeSource(kind: .poetry, attribution: "김영랑, 「돌담에 속삭이는 햇발」", urlString: "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200019&wrtSn=9000347")
+        ),
+        PracticeItem(
+            id: "poetry-5",
+            title: "산유화",
+            text: "산에는 꽃피네\n꽃이 피네\n갈 봄 여름 없이\n꽃이 피네",
+            focusCharacters: ["꽃", "피", "갈", "봄", "없"],
+            category: .sentences,
+            subtitle: "같은 글자를 반복하며 크기 일관성 점검",
+            recommendedPaper: .linedOnly,
+            language: .korean,
+            source: PracticeSource(kind: .poetry, attribution: "김소월, 「산유화」", urlString: "https://encykorea.aks.ac.kr/Article/E0026311")
+        ),
+        PracticeItem(
+            id: "poetry-6",
+            title: "향수",
+            text: "그곳이 차마 꿈엔들 잊힐 리야",
+            focusCharacters: ["곳", "꿈", "엔", "잊", "힐"],
+            category: .sentences,
+            subtitle: "된소리 ㄲ과 복잡한 받침을 단정하게 필사",
+            recommendedPaper: .hybrid,
+            language: .korean,
+            source: PracticeSource(kind: .poetry, attribution: "정지용, 「향수」", urlString: "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200019&wrtSn=9029774")
+        )
+    ]
+
+    static var sentencesKorean: [PracticeItem] {
+        proverbItemsKorean + quoteItemsKorean + poetryItemsKorean
+    }
+
+    // MARK: - English Featured
     static let dailyFeaturedEnglish = PracticeItem(
         id: "en-daily-1",
         title: "Daily 5-Min Practice",
@@ -185,7 +319,8 @@ enum PracticeCurriculum {
         category: .sentences,
         subtitle: "Match ascender, x-height, and baseline on 4-line guides",
         recommendedPaper: .hybrid,
-        language: .english
+        language: .english,
+        source: PracticeSource(kind: .proverb, attribution: "Daily Handwriting Practice", urlString: nil)
     )
 
     static let basicsEnglish: [PracticeItem] = [
@@ -264,7 +399,7 @@ enum PracticeCurriculum {
         )
     ]
 
-    static let sentencesEnglish: [PracticeItem] = [
+    static let proverbItemsEnglish: [PracticeItem] = [
         dailyFeaturedEnglish,
         PracticeItem(
             id: "en-sent-pangram",
@@ -272,41 +407,99 @@ enum PracticeCurriculum {
             text: "The quick brown fox jumps over the lazy dog.",
             focusCharacters: ["Qq", "Ff", "Gg", "Zz"],
             category: .sentences,
-            subtitle: "Practice every English letter in one sentence",
+            subtitle: "Practice every English letter in one classic sentence",
             recommendedPaper: .linedOnly,
-            language: .english
+            language: .english,
+            source: PracticeSource(kind: .proverb, attribution: "Classic English Pangram", urlString: nil)
         ),
         PracticeItem(
-            id: "en-sent-2",
-            title: "One Stroke at a Time",
-            text: "Good things take time, one stroke at a time.",
-            focusCharacters: ["Gg", "Tt", "Kk", "Ss"],
+            id: "en-prov-2",
+            title: "Steady Progress",
+            text: "Well begun is half done.",
+            focusCharacters: ["Ww", "Bb", "Gg", "Dd"],
             category: .sentences,
-            subtitle: "Steady x-height and relaxed spacing",
-            recommendedPaper: .linedOnly,
-            language: .english
+            subtitle: "Short, crisp rhythm for clean x-height practice",
+            recommendedPaper: .hybrid,
+            language: .english,
+            source: PracticeSource(kind: .proverb, attribution: "Traditional Proverb", urlString: nil)
         ),
         PracticeItem(
-            id: "en-sent-3",
+            id: "en-prov-3",
+            title: "One Stroke at a Time",
+            text: "Little strokes fell great oaks.",
+            focusCharacters: ["Ll", "Ss", "Ff", "Gg"],
+            category: .sentences,
+            subtitle: "Tall ascenders and balanced spacing",
+            recommendedPaper: .hybrid,
+            language: .english,
+            source: PracticeSource(kind: .proverb, attribution: "Traditional Proverb", urlString: nil)
+        )
+    ]
+
+    static let quoteItemsEnglish: [PracticeItem] = [
+        PracticeItem(
+            id: "en-quote-1",
+            title: "Inner Peace",
+            text: "Nothing can bring you peace but yourself.",
+            focusCharacters: ["Nn", "Pp", "Gg", "Yy"],
+            category: .sentences,
+            subtitle: "Smooth descenders and relaxed word spacing",
+            recommendedPaper: .linedOnly,
+            language: .english,
+            source: PracticeSource(kind: .quote, attribution: "Ralph Waldo Emerson, Self-Reliance (1841)", urlString: "https://archive.vcu.edu/english/engweb/transcendentalism/authors/emerson/essays/selfreliance.html")
+        ),
+        PracticeItem(
+            id: "en-quote-2",
+            title: "Quiet Strength",
+            text: "Simplicity is the ultimate sophistication.",
+            focusCharacters: ["Ss", "Pp", "Tt", "Hh"],
+            category: .sentences,
+            subtitle: "Even letter height across long words",
+            recommendedPaper: .linedOnly,
+            language: .english,
+            source: PracticeSource(kind: .quote, attribution: "Classic Maxim", urlString: nil)
+        ),
+        PracticeItem(
+            id: "en-quote-3",
             title: "Small Daily Steps",
             text: "Small daily steps create lasting change.",
             focusCharacters: ["Ss", "Dd", "Pp", "Gg"],
             category: .sentences,
             subtitle: "Smooth cursive or print flow",
             recommendedPaper: .hybrid,
-            language: .english
-        ),
-        PracticeItem(
-            id: "en-sent-4",
-            title: "Quiet Pages",
-            text: "Quiet pages bring a calm and steady mind.",
-            focusCharacters: ["Qq", "Pp", "Gg", "Mm"],
-            category: .sentences,
-            subtitle: "Balanced ascenders and descenders",
-            recommendedPaper: .hybrid,
-            language: .english
+            language: .english,
+            source: PracticeSource(kind: .quote, attribution: "Daily Writing Note", urlString: nil)
         )
     ]
+
+    static let poetryItemsEnglish: [PracticeItem] = [
+        PracticeItem(
+            id: "en-poetry-1",
+            title: "Hope is the thing with feathers",
+            text: "Hope is the thing with feathers\nThat perches in the soul.",
+            focusCharacters: ["Hh", "Ff", "Tt", "Pp"],
+            category: .sentences,
+            subtitle: "Two-line poetic flow with tall ascenders",
+            recommendedPaper: .hybrid,
+            language: .english,
+            source: PracticeSource(kind: .poetry, attribution: "Emily Dickinson (Public Domain)", urlString: nil)
+        ),
+        PracticeItem(
+            id: "en-poetry-2",
+            title: "Daffodils",
+            text: "I wandered lonely as a cloud\nThat floats on high o'er vales and hills.",
+            focusCharacters: ["Ww", "Ll", "Ff", "Hh"],
+            category: .sentences,
+            subtitle: "Practice cursive loops and natural line rhythm",
+            recommendedPaper: .linedOnly,
+            language: .english,
+            source: PracticeSource(kind: .poetry, attribution: "William Wordsworth (1807)", urlString: nil)
+        )
+    ]
+
+    static var sentencesEnglish: [PracticeItem] {
+        proverbItemsEnglish + quoteItemsEnglish + poetryItemsEnglish
+    }
 
     // MARK: - Language-filtered accessors
     static func featured(for lang: PracticeLanguage) -> PracticeItem {
@@ -325,8 +518,13 @@ enum PracticeCurriculum {
         lang == .english ? sentencesEnglish : sentencesKorean
     }
 
+    static func proverbItems(for lang: PracticeLanguage) -> [PracticeItem] {
+        lang == .english ? proverbItemsEnglish : proverbItemsKorean
+    }
+
     // Legacy aliases for compatibility
     static var basicsItems: [PracticeItem] { basicsKorean }
     static var batchimItems: [PracticeItem] { batchimKorean }
     static var sentenceItems: [PracticeItem] { sentencesKorean }
+    static var proverbItems: [PracticeItem] { proverbItemsKorean }
 }

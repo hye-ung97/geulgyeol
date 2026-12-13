@@ -22,7 +22,7 @@ enum UILanguagePreference: String, Codable, CaseIterable, Identifiable {
         case .korean: return false
         case .english: return true
         case .system:
-            let preferred = Locale.preferredLanguages.first ?? "ko"
+            let preferred = Bundle.main.preferredLocalizations.first ?? Locale.preferredLanguages.first ?? "ko"
             return !preferred.lowercased().hasPrefix("ko")
         }
     }
@@ -57,6 +57,25 @@ enum PracticeCategory: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+enum PracticeContentKind: String, Codable, CaseIterable, Identifiable {
+    case proverb = "속담"
+    case quote = "명언"
+    case poetry = "시구"
+
+    var id: String { rawValue }
+}
+
+struct PracticeSource: Codable, Hashable {
+    var kind: PracticeContentKind
+    var attribution: String
+    var urlString: String?
+
+    var url: URL? {
+        guard let urlString else { return nil }
+        return URL(string: urlString)
+    }
+}
+
 struct PracticeItem: Identifiable, Codable, Hashable {
     let id: String
     var title: String
@@ -66,6 +85,11 @@ struct PracticeItem: Identifiable, Codable, Hashable {
     var subtitle: String
     var recommendedPaper: PaperLayoutMode
     var language: PracticeLanguage
+    var source: PracticeSource?
+
+    var contentLabel: String {
+        source?.kind.rawValue ?? category.rawValue
+    }
 
     init(
         id: String,
@@ -75,7 +99,8 @@ struct PracticeItem: Identifiable, Codable, Hashable {
         category: PracticeCategory,
         subtitle: String,
         recommendedPaper: PaperLayoutMode,
-        language: PracticeLanguage = .korean
+        language: PracticeLanguage = .korean,
+        source: PracticeSource? = nil
     ) {
         self.id = id
         self.title = title
@@ -85,6 +110,7 @@ struct PracticeItem: Identifiable, Codable, Hashable {
         self.subtitle = subtitle
         self.recommendedPaper = recommendedPaper
         self.language = language
+        self.source = source
     }
 
     /// 언어에 맞춰 핵심 연습 글자(한글: 음절, 영어: 대·소문자 쌍 예 "Ww") 최대 N개 자동 추출
@@ -166,17 +192,17 @@ enum StrokeWidthOption: Int, CaseIterable, Identifiable {
 
     var pointWidth: CGFloat {
         switch self {
-        case .thin: return 2.4
-        case .medium: return 4.2
-        case .thick: return 6.8
+        case .thin: return 2.2
+        case .medium: return 4.4
+        case .thick: return 7.6
         }
     }
 
     var dotDiameter: CGFloat {
         switch self {
-        case .thin: return 5
-        case .medium: return 8
-        case .thick: return 11
+        case .thin: return 6
+        case .medium: return 9.5
+        case .thick: return 13.5
         }
     }
 }

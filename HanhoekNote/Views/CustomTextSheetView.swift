@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 05. 내 문장 직접 입력 & 커리큘럼 선택 시트
+/// 05. 내 문장 직접 입력 & 커리큘럼 선택 시트 (한글 / 영어 자동 감지 지원)
 struct CustomTextSheetView: View {
     @ObservedObject var store: PracticeStore
     @ObservedObject var fontManager: FontManager
@@ -11,20 +11,34 @@ struct CustomTextSheetView: View {
     @State private var inputText: String = ""
     @State private var pickedChars: [String] = []
 
+    private var l10n: L10n { store.l10n }
+
+    private var detectedInputLanguage: PracticeLanguage {
+        let hasHangul = inputText.unicodeScalars.contains { (0xAC00...0xD7A3).contains($0.value) || (0x3131...0x318E).contains($0.value) }
+        if hasHangul { return .korean }
+        let hasLatin = inputText.unicodeScalars.contains { (0x41...0x5A).contains($0.value) || (0x61...0x7A).contains($0.value) }
+        if hasLatin { return .english }
+        return store.practiceLanguage
+    }
+
+    private var previewFont: PracticeFont {
+        fontManager.selectedFont(for: detectedInputLanguage)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             // 헤더
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("연습할 문장 고르기 · 직접 입력")
+                    Text(l10n.customSheetTitle)
                         .font(.system(size: 19, weight: .heavy))
                         .foregroundStyle(Theme.inkPrimary)
-                    Text("좋아하는 책 구절, 내 이름, 명언을 입력하면 바로 연습지로 바뀝니다")
+                    Text(l10n.customSheetSub)
                         .font(.system(size: 12))
                         .foregroundStyle(Theme.inkSecondary)
                 }
                 Spacer()
-                Button("닫기") { dismiss() }
+                Button(l10n.close) { dismiss() }
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Theme.inkPrimary)
                     .padding(.horizontal, 14)
@@ -37,17 +51,17 @@ struct CustomTextSheetView: View {
             .padding(.bottom, 12)
             .overlay(alignment: .bottom) { Divider().overlay(Theme.border) }
 
-            // 탭
+            // 탭 + 현재 연습 언어 스위처
             HStack(spacing: 8) {
                 ForEach([PracticeCategory.custom, .basics, .batchim, .sentences]) { cat in
                     let active = selectedTab == cat
                     Button {
                         selectedTab = cat
                     } label: {
-                        Text(cat.rawValue)
+                        Text(l10n.categoryName(cat, practiceLanguage: store.practiceLanguage))
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(active ? Theme.sage : Theme.inkSecondary)
-                            .padding(.horizontal, 14)
+                            .padding(.horizontal, 12)
                             .padding(.vertical, 8)
                             .background(active ? Theme.sageSoft : Theme.surfaceSoft)
                             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -59,6 +73,7 @@ struct CustomTextSheetView: View {
                     .buttonStyle(.plain)
                 }
                 Spacer()
+                PracticeLanguageSwitcher(store: store, compact: true)
             }
 
             if selectedTab == .custom {
@@ -79,17 +94,17 @@ struct CustomTextSheetView: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("연습 문장 입력 (최대 60자 권장)")
+                    Text(l10n.customInputLabel)
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(Theme.inkSecondary)
                     Spacer()
-                    Text("\(inputText.count) / 60자")
+                    Text("\(inputText.count) / 60")
                         .font(.system(size: 12).monospacedDigit())
                         .foregroundStyle(Theme.inkSubtle)
                 }
 
                 TextEditor(text: $inputText)
-                    .font(fontManager.swiftUIFont(for: fontManager.selectedFont, size: 20))
+                    .font(fontManager.swiftUIFont(for: previewFont, size: detectedInputLanguage == .english ? 22 : 20))
                     .foregroundStyle(Theme.inkPrimary)
                     .scrollContentBackground(.hidden)
                     .padding(14)
@@ -104,7 +119,7 @@ struct CustomTextSheetView: View {
                         if newValue.count > 80 {
                             inputText = String(newValue.prefix(80))
                         }
-                        let available = allUniqueHangulChars(from: inputText)
+                        let available = candidateChars(from: inputText)
                         pickedChars = pickedChars.filter { available.contains($0) }
                         if pickedChars.isEmpty {
                             pickedChars = Array(available.prefix(5))
@@ -113,14 +128,14 @@ struct CustomTextSheetView: View {
             }
 
             // 1단계 칸 교정 글자 선택
-            let candidates = allUniqueHangulChars(from: inputText)
+            let candidates = candidateChars(from: inputText)
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("1단계 칸 교정 글자 선택 (최대 5글자)")
+                    Text(l10n.customFocusTitle)
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(Theme.inkSecondary)
                     Spacer()
-                    Text("탭해서 원하는 글자만 골라보세요")
+                    Text(l10n.customFocusHint)
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(Theme.sage)
                 }
@@ -133,9 +148,10 @@ struct CustomTextSheetView: View {
                                 togglePicked(ch)
                             } label: {
                                 Text(ch)
-                                    .font(fontManager.swiftUIFont(for: fontManager.selectedFont, size: 22))
+                                    .font(fontManager.swiftUIFont(for: previewFont, size: detectedInputLanguage == .english ? 20 : 22))
                                     .foregroundStyle(isPicked ? Theme.sage : Theme.inkSecondary)
-                                    .frame(width: 48, height: 48)
+                                    .frame(minWidth: 48, minHeight: 48)
+                                    .padding(.horizontal, 6)
                                     .background(isPicked ? Theme.sageSoft : Theme.surfaceCard)
                                     .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
                                     .overlay(
@@ -153,11 +169,11 @@ struct CustomTextSheetView: View {
             Spacer()
 
             HStack {
-                Text("입력한 문장은 기기에 자동 저장되어 언제든 다시 연습할 수 있습니다")
+                Text(l10n.customAutoSaveHint)
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.inkSecondary)
                 Spacer()
-                Button("취소") { dismiss() }
+                Button(l10n.cancel) { dismiss() }
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Theme.inkPrimary)
                     .padding(.horizontal, 14)
@@ -172,7 +188,7 @@ struct CustomTextSheetView: View {
                     onApplied()
                     dismiss()
                 } label: {
-                    Text("이 문장으로 연습하기")
+                    Text(l10n.applyCustomCTA)
                         .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(Theme.surfacePaper)
                         .padding(.horizontal, 18)
@@ -189,12 +205,14 @@ struct CustomTextSheetView: View {
     }
 
     private var presetListBody: some View {
+        let lang = store.practiceLanguage
+        let listFont = fontManager.selectedFont(for: lang)
         let items: [PracticeItem] = {
             switch selectedTab {
-            case .basics: return PracticeCurriculum.basicsItems
-            case .batchim: return PracticeCurriculum.batchimItems
-            case .sentences: return PracticeCurriculum.sentenceItems
-            case .custom: return store.customItems
+            case .basics: return PracticeCurriculum.basicsItems(for: lang)
+            case .batchim: return PracticeCurriculum.secondaryItems(for: lang)
+            case .sentences: return PracticeCurriculum.sentenceItems(for: lang)
+            case .custom: return store.customItems.filter { $0.language == lang }
             }
         }()
 
@@ -209,9 +227,10 @@ struct CustomTextSheetView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(item.text)
-                                    .font(fontManager.swiftUIFont(for: fontManager.selectedFont, size: 17))
+                                    .font(fontManager.swiftUIFont(for: listFont, size: lang == .english ? 19 : 17))
                                     .foregroundStyle(Theme.inkPrimary)
-                                Text("\(item.contentLabel) · \(item.title)")
+                                    .multilineTextAlignment(.leading)
+                                Text("\(l10n.itemBadgeLabel(item)) · \(item.title)")
                                     .font(.system(size: 11, weight: .bold))
                                     .foregroundStyle(Theme.sage)
                                 if let source = item.source {
@@ -222,7 +241,7 @@ struct CustomTextSheetView: View {
                                     .foregroundStyle(Theme.inkSecondary)
                             }
                             Spacer()
-                            Text("선택 →")
+                            Text(l10n.selectArrow)
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundStyle(Theme.sage)
                         }
@@ -237,8 +256,8 @@ struct CustomTextSheetView: View {
         }
     }
 
-    private func allUniqueHangulChars(from text: String) -> [String] {
-        PracticeItem.extractFocusCharacters(from: text, maxCount: 24)
+    private func candidateChars(from text: String) -> [String] {
+        PracticeItem.extractFocusCharacters(from: text, language: detectedInputLanguage, maxCount: 24)
     }
 
     private func togglePicked(_ ch: String) {

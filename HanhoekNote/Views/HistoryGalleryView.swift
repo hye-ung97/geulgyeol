@@ -12,6 +12,8 @@ struct HistoryGalleryView: View {
     @State private var selectedRecordForDetail: SavedPracticeRecord?
     @State private var exportMessage: String?
 
+    private var l10n: L10n { store.l10n }
+
     var body: some View {
         GeometryReader { geo in
             let metrics = AdaptiveLayoutMetrics(size: geo.size)
@@ -26,14 +28,14 @@ struct HistoryGalleryView: View {
                             } label: {
                                 HStack(spacing: 4) {
                                     Image(systemName: "chevron.left")
-                                    Text("홈으로")
+                                    Text(l10n.backToHome)
                                 }
                                 .font(.system(size: 13, weight: .bold))
                                 .foregroundStyle(Theme.inkSecondary)
                             }
                             .buttonStyle(.plain)
                             Spacer()
-                            Text("연습 기록 & 전/후 비교")
+                            Text(l10n.galleryPortraitTitle)
                                 .font(.system(size: 16, weight: .heavy))
                                 .foregroundStyle(Theme.inkPrimary)
                             Spacer()
@@ -79,10 +81,10 @@ struct HistoryGalleryView: View {
         VStack(alignment: .leading, spacing: 22) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("연습 기록 & 내 글씨 변화")
+                    Text(l10n.galleryTitle)
                         .font(.system(size: 20, weight: .heavy))
                         .foregroundStyle(Theme.inkPrimary)
-                    Text("저장한 연습 노트를 나란히 놓고 글씨 변화를 확인해 보세요")
+                    Text(l10n.gallerySub)
                         .font(.system(size: 12))
                         .foregroundStyle(Theme.inkSecondary)
                 }
@@ -105,10 +107,10 @@ struct HistoryGalleryView: View {
                     Image(systemName: "doc.text.image")
                         .font(.system(size: 36))
                         .foregroundStyle(Theme.inkSubtle)
-                    Text("아직 저장된 연습 기록이 없습니다")
+                    Text(l10n.emptyGalleryTitle)
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(Theme.inkPrimary)
-                    Text("연습 화면 우측 상단의 '기록 저장' 버튼을 누르면 여기에 차곡차곡 쌓여 전/후 비교를 할 수 있어요.")
+                    Text(l10n.emptyGallerySub)
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.inkSecondary)
                         .multilineTextAlignment(.center)
@@ -124,21 +126,21 @@ struct HistoryGalleryView: View {
                    let earliest = store.savedRecords.last {
                     VStack(alignment: .leading, spacing: 12) {
                         HStack(spacing: 10) {
-                            Text("전 / 후 비교")
+                            Text(l10n.compareBadge)
                                 .font(.system(size: 11, weight: .bold))
                                 .foregroundStyle(Theme.butterInk)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 4)
                                 .background(Theme.butter)
                                 .clipShape(Capsule())
-                            Text("첫 기록 vs 최신 기록")
+                            Text(l10n.compareHeading)
                                 .font(.system(size: 14, weight: .heavy))
                                 .foregroundStyle(Theme.inkPrimary)
                         }
 
                         HStack(spacing: 16) {
-                            compareBox(label: "첫 기록", record: earliest, highlight: false)
-                            compareBox(label: "최신 기록", record: latest, highlight: true)
+                            compareBox(label: l10n.firstRecordLabel, record: earliest, highlight: false)
+                            compareBox(label: l10n.latestRecordLabel, record: latest, highlight: true)
                         }
                     }
                     .padding(18)
@@ -149,7 +151,7 @@ struct HistoryGalleryView: View {
 
                 // 전체 기록 그리드
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("전체 저장 기록 (\(store.savedRecords.count))")
+                    Text("\(l10n.allRecordsTitle) (\(store.savedRecords.count))")
                         .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(Theme.inkSecondary)
 
@@ -171,13 +173,13 @@ struct HistoryGalleryView: View {
                                         Text(record.createdAt, format: .dateTime.month().day().hour().minute())
                                             .font(.system(size: 12, weight: .bold))
                                             .foregroundStyle(Theme.inkPrimary)
-                                        Text("\(record.fontName) · \(record.paperMode.rawValue)")
+                                        Text("\(record.fontName) · \(l10n.paperModeName(record.paperMode, practiceLanguage: store.practiceLanguage))")
                                             .font(.system(size: 11))
                                             .foregroundStyle(Theme.inkSecondary)
                                             .lineLimit(1)
                                     }
                                     Spacer()
-                                    Button("열기") {
+                                    Button(l10n.open) {
                                         selectedRecordForDetail = record
                                     }
                                     .font(.system(size: 11, weight: .bold))
@@ -244,9 +246,9 @@ struct HistoryGalleryView: View {
                 }
                 Spacer()
                 if let image = store.loadRecordImage(for: record) {
-                    Button("사진 앱에 저장") {
+                    Button(l10n.saveToPhotosCTA) {
                         UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
-                        exportMessage = "사진 앱에 저장되었습니다"
+                        exportMessage = l10n.savedToPhotosMsg
                         selectedRecordForDetail = nil
                     }
                     .font(.system(size: 12, weight: .bold))
@@ -258,7 +260,7 @@ struct HistoryGalleryView: View {
                     .buttonStyle(.plain)
                 }
 
-                Button("삭제") {
+                Button(l10n.delete) {
                     store.deleteRecord(record)
                     selectedRecordForDetail = nil
                 }
@@ -270,7 +272,7 @@ struct HistoryGalleryView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .buttonStyle(.plain)
 
-                Button("닫기") {
+                Button(l10n.close) {
                     selectedRecordForDetail = nil
                 }
                 .font(.system(size: 12, weight: .bold))

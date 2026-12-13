@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 02, 03, 04, 08 통합 연습 화면
+/// 02, 03, 04, 08 통합 연습 화면 (한국어 원고지/줄노트 + 영어 4선 가이드 자동 전환)
 /// - 플로팅 ▲/▼ 제거로 100% 깨끗한 필기 영역 확보
 /// - Apple Pencil 필기 + 손가락 세로 스크롤 동시 지원
 /// - 시트 맨 아래 자연스러운 마무리 바 (맨 위로 ↑ / 기록 저장 / 다음 문장 연습 →)
@@ -17,6 +17,9 @@ struct PracticeView: View {
     @State private var saveToastVisible = false
     @State private var isSidebarVisible = true
     @State private var activeSectionIndex = 0
+
+    private var l10n: L10n { store.l10n }
+    private var activeFont: PracticeFont { fontManager.selectedFont(for: store.practiceLanguage) }
 
     private var totalSections: Int {
         PaperPaginationHelper.sectionCount(for: store.paperMode)
@@ -69,7 +72,7 @@ struct PracticeView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(Theme.surfacePaper)
-                        Text("연습 기록에 저장되었습니다")
+                        Text(l10n.savedToast)
                             .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(Theme.surfacePaper)
                     }
@@ -88,6 +91,10 @@ struct PracticeView: View {
             canvasController.clear()
         }
         .onChange(of: store.paperMode) { _, _ in
+            activeSectionIndex = 0
+            canvasController.clear()
+        }
+        .onChange(of: store.practiceLanguage) { _, _ in
             activeSectionIndex = 0
             canvasController.clear()
         }
@@ -118,16 +125,14 @@ struct PracticeView: View {
                                 )
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(isSidebarVisible ? "설정 패널 접기" : "설정 패널 열기")
+                        .accessibilityLabel(isSidebarVisible ? l10n.t("설정 패널 접기", "Hide sidebar") : l10n.t("설정 패널 열기", "Show sidebar"))
 
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(sheetTitle)
+                            Text(l10n.sheetTitle(for: store.paperMode, practiceLanguage: store.practiceLanguage))
                                 .font(.system(size: 15, weight: .heavy))
                                 .foregroundStyle(Theme.inkPrimary)
                                 .lineLimit(1)
-                            Text(isSidebarVisible
-                                 ? (store.isPencilOnly ? "펜슬로 쓰고 손가락으로 위·아래 스크롤하세요" : store.currentItem.subtitle)
-                                 : "\(store.currentItem.text) · \(Int(store.fontSize))pt")
+                            Text(sheetSubtitle)
                                 .font(.system(size: 11))
                                 .foregroundStyle(Theme.inkSecondary)
                                 .lineLimit(1)
@@ -144,7 +149,7 @@ struct PracticeView: View {
                                 HStack(spacing: 5) {
                                     Image(systemName: store.isCompareOverlayOn ? "eye.fill" : "eye")
                                         .font(.system(size: 12, weight: .bold))
-                                    Text(store.isCompareOverlayOn ? "겹쳐보기 켜짐" : "원본 겹쳐보기")
+                                    Text(store.isCompareOverlayOn ? l10n.overlayOn : l10n.overlayOff)
                                         .font(.system(size: 12, weight: .bold))
                                         .lineLimit(1)
                                         .fixedSize(horizontal: true, vertical: false)
@@ -164,7 +169,7 @@ struct PracticeView: View {
                             Button {
                                 canvasController.clear()
                             } label: {
-                                Text("다시 쓰기")
+                                Text(l10n.clearCanvas)
                                     .font(.system(size: 12, weight: .bold))
                                     .lineLimit(1)
                                     .fixedSize(horizontal: true, vertical: false)
@@ -178,7 +183,7 @@ struct PracticeView: View {
                             .buttonStyle(.plain)
 
                             Button(action: handleSaveSnapshot) {
-                                Text("기록 저장")
+                                Text(l10n.saveRecord)
                                     .font(.system(size: 12, weight: .bold))
                                     .lineLimit(1)
                                     .fixedSize(horizontal: true, vertical: false)
@@ -205,12 +210,13 @@ struct PracticeView: View {
                                 item: store.currentItem,
                                 paperMode: store.paperMode,
                                 guideFlowMode: store.guideFlowMode,
-                                font: fontManager.selectedFont,
+                                font: activeFont,
                                 fontManager: fontManager,
                                 fontSize: store.fontSize,
                                 guideOpacity: store.guideOpacity,
                                 isCompareOverlayOn: store.isCompareOverlayOn,
-                                availableWidth: canvasGeo.size.width
+                                availableWidth: canvasGeo.size.width,
+                                l10n: l10n
                             )
                             .frame(minHeight: max(320, canvasGeo.size.height - 96), alignment: .topLeading)
                             .overlay {
@@ -219,7 +225,21 @@ struct PracticeView: View {
                                     toolType: store.selectedTool,
                                     inkColor: store.selectedInkColor,
                                     strokeWidth: store.selectedStrokeWidth,
-                                    isPencilOnly: store.isPencilOnly
+                                    isPencilOnly: store.isPencilOnly,
+                                    onPencilAction: { action in
+                                        switch action {
+                                        case .switchEraser:
+                                            store.toggleEraserForPencilTap()
+                                        case .switchPrevious:
+                                            store.togglePreviousToolForPencilTap()
+                                        case .showColorPalette:
+                                            store.cycleInkColorForPencilTap()
+                                        case .ignore:
+                                            break
+                                        default:
+                                            store.toggleEraserForPencilTap()
+                                        }
+                                    }
                                 )
                             }
 
@@ -266,15 +286,25 @@ struct PracticeView: View {
         }
     }
 
+    private var sheetSubtitle: String {
+        if !isSidebarVisible {
+            return "\(store.currentItem.text) · \(Int(store.fontSize))pt"
+        }
+        if store.practiceLanguage == .english && store.paperMode != .blank {
+            return l10n.englishFourLineLegend
+        }
+        return store.isPencilOnly ? l10n.pencilScrollHintKo : store.currentItem.subtitle
+    }
+
     /// 마지막 줄 아래에 정갈하게 붙어 있는 마무리 바
     private func sheetFinishBar(proxy: ScrollViewProxy) -> some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("이 문장 연습을 마치셨나요?")
+                    Text(l10n.finishTitle)
                         .font(.system(size: 14, weight: .heavy))
                         .foregroundStyle(Theme.inkPrimary)
-                    Text("지금 쓴 노트를 기록에 남기거나 바로 다음 문장으로 이어갈 수 있어요")
+                    Text(l10n.finishSub)
                         .font(.system(size: 12))
                         .foregroundStyle(Theme.inkSecondary)
                 }
@@ -284,10 +314,10 @@ struct PracticeView: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("이 문장 연습을 마치셨나요?")
+                    Text(l10n.finishTitle)
                         .font(.system(size: 14, weight: .heavy))
                         .foregroundStyle(Theme.inkPrimary)
-                    Text("기록을 저장하거나 바로 다음 문장으로 이어갈 수 있어요")
+                    Text(l10n.finishSubCompact)
                         .font(.system(size: 11.5))
                         .foregroundStyle(Theme.inkSecondary)
                 }
@@ -312,7 +342,7 @@ struct PracticeView: View {
                     proxy.scrollTo("section-0", anchor: .top)
                 }
             } label: {
-                Text("맨 위로 ↑")
+                Text(l10n.scrollToTop)
                     .font(.system(size: 12, weight: .bold))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
@@ -326,7 +356,7 @@ struct PracticeView: View {
             .buttonStyle(.plain)
 
             Button(action: handleSaveSnapshot) {
-                Text("기록 저장")
+                Text(l10n.saveRecord)
                     .font(.system(size: 12, weight: .bold))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
@@ -346,7 +376,7 @@ struct PracticeView: View {
                     proxy.scrollTo("section-0", anchor: .top)
                 }
             } label: {
-                Text("다음 문장 연습 →")
+                Text(l10n.nextPrompt)
                     .font(.system(size: 12, weight: .bold))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
@@ -360,18 +390,9 @@ struct PracticeView: View {
         }
     }
 
-    private var sheetTitle: String {
-        switch store.paperMode {
-        case .hybrid: return "오늘의 글씨 노트"
-        case .gridOnly: return "원고지 칸 집중 교정"
-        case .linedOnly: return "줄노트 문장 실전 연습"
-        case .blank: return "자유 연습지"
-        }
-    }
-
     private func handleSaveSnapshot() {
         guard let image = canvasController.renderSnapshotImage() else { return }
-        store.savePracticeRecord(image: image, fontName: fontManager.selectedFont.displayName)
+        store.savePracticeRecord(image: image, fontName: activeFont.displayName)
         withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
             saveToastVisible = true
         }

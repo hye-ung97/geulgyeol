@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 하단 통합 Apple Pencil 필기 툴바 (iPad mini 가로/세로 및 Split View에서도 글자 잘림 방지)
+/// 하단 통합 Apple Pencil 필기 툴바 (iPad mini 가로/세로 및 Split View에서도 글자 잘림 방지 + 넉넉한 터치 영역)
 struct PenToolbarView: View {
     @ObservedObject var store: PracticeStore
     @ObservedObject var canvasController: CanvasController
@@ -9,19 +9,21 @@ struct PenToolbarView: View {
     var onScrollDown: (() -> Void)? = nil
     var onSave: (() -> Void)? = nil
 
+    private var l10n: L10n { store.l10n }
+
     var body: some View {
         ViewThatFits(in: .horizontal) {
             // 1단계: 넉넉한 폭 (iPad Pro/Air 가로, 또는 사이드바 접힘 시)
             fullToolbar
 
-            // 2단계: 중간 폭 (iPad mini 가로/세로 — 펜 이름 100% 보존, 보조 컨트롤 아이콘화)
+            // 2단계: 중간 폭 (iPad mini 가로/세로 — 펜 이름 + 3단 굵기 버튼 모두 직접 탭 가능)
             mediumToolbar
 
-            // 3단계: 매우 좁은 폭 (Split View 등)
+            // 3단계: 매우 좁은 폭 (Split View 등 — 1탭 굵기 순환 버튼)
             compactToolbar
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 9)
+        .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
         .background(Theme.surfaceSoft)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -36,7 +38,7 @@ struct PenToolbarView: View {
         HStack(spacing: 10) {
             penToolButtons(showIcon: true, horizontalPadding: 11)
             divider
-            strokeWidthDots
+            strokeWidthDots(buttonSize: 32)
             Spacer(minLength: 8)
             inkSwatches
             divider
@@ -52,12 +54,12 @@ struct PenToolbarView: View {
         }
     }
 
-    // MARK: - 2. Medium Layout (iPad mini 기본 폭 최적화)
+    // MARK: - 2. Medium Layout (iPad mini 기본 폭 최적화 — 3단 굵기 직접 탭!)
     private var mediumToolbar: some View {
         HStack(spacing: 8) {
             penToolButtons(showIcon: true, horizontalPadding: 9)
             divider
-            strokeWidthMenu
+            strokeWidthDots(buttonSize: 30)
             Spacer(minLength: 4)
             inkSwatches
             divider
@@ -72,12 +74,12 @@ struct PenToolbarView: View {
         }
     }
 
-    // MARK: - 3. Compact Layout (Split View 등 초협소 폭)
+    // MARK: - 3. Compact Layout (Split View 등 초협소 폭 — 1탭으로 굵기 순환)
     private var compactToolbar: some View {
         HStack(spacing: 6) {
             penToolButtons(showIcon: false, horizontalPadding: 8)
             divider
-            strokeWidthMenu
+            strokeWidthCycleButton
             Spacer(minLength: 2)
             inkSwatchesCompact
             if !store.isPencilOnly {
@@ -103,16 +105,17 @@ struct PenToolbarView: View {
                             Image(systemName: tool.iconName)
                                 .font(.system(size: 11, weight: .semibold))
                         }
-                        Text(tool.rawValue)
+                        Text(l10n.penToolName(tool))
                             .font(.system(size: 12, weight: .bold))
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
                     }
                     .padding(.horizontal, horizontalPadding)
-                    .frame(height: 33)
+                    .frame(height: 34)
                     .foregroundStyle(isSelected ? Theme.surfaceCard : Theme.inkSecondary)
                     .background(isSelected ? Theme.sage : Color.clear)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
@@ -120,74 +123,107 @@ struct PenToolbarView: View {
         .fixedSize(horizontal: true, vertical: false)
     }
 
-    private var strokeWidthDots: some View {
-        HStack(spacing: 5) {
+    /// 3단 굵기 직접 선택 버튼 (넉넉한 히트 영역 + 지우개 상태에서도 탭하면 바로 펜으로 전환)
+    private func strokeWidthDots(buttonSize: CGFloat) -> some View {
+        HStack(spacing: 4) {
             ForEach(StrokeWidthOption.allCases) { option in
                 let isSelected = store.selectedStrokeWidth == option
                 Button {
                     store.selectedStrokeWidth = option
+                    if store.selectedTool == .eraser {
+                        store.selectedTool = store.lastDrawingTool
+                    }
                 } label: {
                     Circle()
-                        .fill(isSelected ? Theme.sage : Theme.inkSecondary)
+                        .fill(isSelected ? Theme.sage : Theme.inkSecondary.opacity(0.72))
                         .frame(width: option.dotDiameter, height: option.dotDiameter)
-                        .frame(width: 26, height: 26)
+                        .frame(width: buttonSize, height: 34)
                         .background(isSelected ? Theme.surfaceCard : Color.clear)
-                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                         .overlay(
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .stroke(isSelected ? Theme.sage : Color.clear, lineWidth: 1)
+                            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                .stroke(isSelected ? Theme.sage : Color.clear, lineWidth: 1.5)
                         )
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(strokeWidthLabel(option))
             }
         }
+        .padding(2)
+        .background(Theme.surfacePaper.opacity(0.65))
+        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .stroke(Theme.border, lineWidth: 1)
+        )
         .fixedSize(horizontal: true, vertical: false)
     }
 
-    private var strokeWidthMenu: some View {
-        Menu {
-            ForEach(StrokeWidthOption.allCases) { option in
-                Button {
-                    store.selectedStrokeWidth = option
-                } label: {
-                    let label = option == .thin ? "가늘게" : (option == .medium ? "보통" : "굵게")
-                    Label(label, systemImage: store.selectedStrokeWidth == option ? "checkmark" : "")
-                }
+    /// 초협소 폭용 1탭 굵기 순환 버튼 (탭할 때마다 가늘게 → 보통 → 굵게 즉시 변경)
+    private var strokeWidthCycleButton: some View {
+        Button {
+            let all = StrokeWidthOption.allCases
+            if let idx = all.firstIndex(of: store.selectedStrokeWidth) {
+                store.selectedStrokeWidth = all[(idx + 1) % all.count]
+            }
+            if store.selectedTool == .eraser {
+                store.selectedTool = store.lastDrawingTool
             }
         } label: {
-            Circle()
-                .fill(Theme.sage)
-                .frame(width: store.selectedStrokeWidth.dotDiameter, height: store.selectedStrokeWidth.dotDiameter)
-                .frame(width: 30, height: 30)
-                .background(Theme.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .stroke(Theme.borderStrong, lineWidth: 1)
-                )
+            HStack(spacing: 5) {
+                Circle()
+                    .fill(Theme.sage)
+                    .frame(width: store.selectedStrokeWidth.dotDiameter, height: store.selectedStrokeWidth.dotDiameter)
+                Text(strokeWidthLabel(store.selectedStrokeWidth))
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(Theme.inkPrimary)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+            .padding(.horizontal, 9)
+            .frame(height: 34)
+            .background(Theme.surfaceCard)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(Theme.borderStrong, lineWidth: 1)
+            )
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private func strokeWidthLabel(_ option: StrokeWidthOption) -> String {
+        switch option {
+        case .thin: return l10n.strokeThin
+        case .medium: return l10n.strokeMedium
+        case .thick: return l10n.strokeThick
+        }
     }
 
     private var inkSwatches: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: 4) {
             ForEach(InkColorOption.allCases) { ink in
                 let isSelected = store.selectedInkColor == ink
                 Button {
                     store.selectedInkColor = ink
                     if store.selectedTool == .eraser {
-                        store.selectedTool = .fountainPen
+                        store.selectedTool = store.lastDrawingTool
                     }
                 } label: {
                     Circle()
                         .fill(ink.color)
-                        .frame(width: 19, height: 19)
+                        .frame(width: 20, height: 20)
                         .overlay(Circle().stroke(Theme.surfaceCard, lineWidth: 2))
                         .overlay(
                             Circle()
                                 .stroke(isSelected ? Theme.sage : Theme.borderStrong, lineWidth: isSelected ? 2 : 1)
                                 .padding(-2)
                         )
+                        .frame(width: 28, height: 32)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(ink.rawValue)
@@ -197,23 +233,25 @@ struct PenToolbarView: View {
     }
 
     private var inkSwatchesCompact: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 3) {
             ForEach(InkColorOption.allCases) { ink in
                 let isSelected = store.selectedInkColor == ink
                 Button {
                     store.selectedInkColor = ink
                     if store.selectedTool == .eraser {
-                        store.selectedTool = .fountainPen
+                        store.selectedTool = store.lastDrawingTool
                     }
                 } label: {
                     Circle()
                         .fill(ink.color)
-                        .frame(width: 16, height: 16)
+                        .frame(width: 17, height: 17)
                         .overlay(
                             Circle()
                                 .stroke(isSelected ? Theme.sage : Theme.borderStrong, lineWidth: isSelected ? 2 : 1)
                                 .padding(-1.5)
                         )
+                        .frame(width: 25, height: 32)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
@@ -229,13 +267,14 @@ struct PenToolbarView: View {
                 Image(systemName: "chevron.up")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(Theme.inkPrimary)
-                    .frame(width: 28, height: 30)
+                    .frame(width: 30, height: 32)
                     .background(Theme.surfaceCard)
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("위로 스크롤")
+            .accessibilityLabel(l10n.t("위로 스크롤", "Scroll Up"))
 
             Button {
                 onScrollDown?()
@@ -243,13 +282,14 @@ struct PenToolbarView: View {
                 Image(systemName: "chevron.down")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(Theme.inkPrimary)
-                    .frame(width: 28, height: 30)
+                    .frame(width: 30, height: 32)
                     .background(Theme.surfaceCard)
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("아래로 스크롤")
+            .accessibilityLabel(l10n.t("아래로 스크롤", "Scroll Down"))
         }
         .fixedSize(horizontal: true, vertical: false)
     }
@@ -262,14 +302,14 @@ struct PenToolbarView: View {
                 Image(systemName: store.isPencilOnly ? "applepencil.gen2" : "hand.draw")
                     .font(.system(size: 12, weight: .semibold))
                 if showLabel {
-                    Text(store.isPencilOnly ? "펜슬 전용" : "펜슬+터치")
+                    Text(store.isPencilOnly ? l10n.pencilOnly : l10n.pencilAndTouch)
                         .font(.system(size: 11, weight: .bold))
                         .lineLimit(1)
                         .fixedSize(horizontal: true, vertical: false)
                 }
             }
             .padding(.horizontal, showLabel ? 9 : 8)
-            .frame(height: 31)
+            .frame(height: 32)
             .foregroundStyle(store.isPencilOnly ? Theme.sage : Theme.butterInk)
             .background(store.isPencilOnly ? Theme.sageSoft : Theme.butter)
             .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
@@ -277,10 +317,11 @@ struct PenToolbarView: View {
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .stroke(store.isPencilOnly ? Theme.sage : Color(hex: 0xD8C27A), lineWidth: 1)
             )
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .fixedSize(horizontal: true, vertical: false)
-        .accessibilityLabel(store.isPencilOnly ? "Apple Pencil 전용 켜짐" : "펜슬과 손가락 터치 모두 허용")
+        .accessibilityLabel(store.isPencilOnly ? l10n.pencilOnly : l10n.pencilAndTouch)
     }
 
     private func undoButton(showLabel: Bool) -> some View {
@@ -291,7 +332,7 @@ struct PenToolbarView: View {
                 Image(systemName: "arrow.uturn.backward")
                     .font(.system(size: 12, weight: .bold))
                 if showLabel {
-                    Text("실행취소")
+                    Text(l10n.undo)
                         .font(.system(size: 12, weight: .bold))
                         .lineLimit(1)
                         .fixedSize(horizontal: true, vertical: false)
@@ -299,7 +340,8 @@ struct PenToolbarView: View {
             }
             .foregroundStyle(canvasController.canUndo ? Theme.inkPrimary : Theme.inkSubtle)
             .padding(.horizontal, showLabel ? 8 : 7)
-            .frame(height: 31)
+            .frame(height: 32)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!canvasController.canUndo)
@@ -308,15 +350,16 @@ struct PenToolbarView: View {
 
     private func saveButton(action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text("저장")
+            Text(l10n.saveShort)
                 .font(.system(size: 12, weight: .bold))
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(Theme.surfacePaper)
                 .padding(.horizontal, 11)
-                .frame(height: 31)
+                .frame(height: 32)
                 .background(Theme.sage)
                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .fixedSize(horizontal: true, vertical: false)

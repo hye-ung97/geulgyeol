@@ -65,6 +65,7 @@ struct RootView: View {
         }
         .sheet(isPresented: $isShowingFontSheet) {
             FontManagerSheetView(
+                store: store,
                 fontManager: fontManager,
                 previewText: store.currentItem.text
             )

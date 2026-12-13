@@ -66,16 +66,17 @@ final class CanvasController: ObservableObject {
     }
 }
 
-/// Apple Pencil 필압·각도를 반영하는 투명 배경 PKCanvasView 래퍼
+/// Apple Pencil 필압·각도 및 더블탭/스퀴즈 제스처를 반영하는 투명 배경 PKCanvasView 래퍼
 struct PencilCanvasView: UIViewRepresentable {
     @ObservedObject var controller: CanvasController
     var toolType: PenToolType
     var inkColor: InkColorOption
     var strokeWidth: StrokeWidthOption
     var isPencilOnly: Bool
+    var onPencilAction: ((UIPencilPreferredAction) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(controller: controller)
+        Coordinator(controller: controller, onPencilAction: onPencilAction)
     }
 
     func makeUIView(context: Context) -> PKCanvasView {
@@ -91,11 +92,18 @@ struct PencilCanvasView: UIViewRepresentable {
         canvas.drawingPolicy = isPencilOnly ? .pencilOnly : .anyInput
         canvas.tool = buildPKTool()
         canvas.delegate = context.coordinator
+
+        // Apple Pencil 2 / Pro 더블탭(톡톡) 및 스퀴즈 제스처 인식 등록
+        let pencilInteraction = UIPencilInteraction()
+        pencilInteraction.delegate = context.coordinator
+        canvas.addInteraction(pencilInteraction)
+
         controller.canvasView = canvas
         return canvas
     }
 
     func updateUIView(_ uiView: PKCanvasView, context: Context) {
+        context.coordinator.onPencilAction = onPencilAction
         let desiredPolicy: PKCanvasViewDrawingPolicy = isPencilOnly ? .pencilOnly : .anyInput
         if uiView.drawingPolicy != desiredPolicy {
             uiView.drawingPolicy = desiredPolicy
@@ -119,22 +127,49 @@ struct PencilCanvasView: UIViewRepresentable {
             return PKInkingTool(.monoline, color: color, width: width * 0.85)
         case .pencil:
             // 연필: 펜슬 기울기 각도에 따라 음영 변화
-            return PKInkingTool(.pencil, color: color, width: width * 1.1)
+            return PKInkingTool(.pencil, color: color, width: width * 1.15)
         case .eraser:
             return PKEraserTool(.vector)
         }
     }
 
-    final class Coordinator: NSObject, PKCanvasViewDelegate {
+    final class Coordinator: NSObject, PKCanvasViewDelegate, UIPencilInteractionDelegate {
         private let controller: CanvasController
+        var onPencilAction: ((UIPencilPreferredAction) -> Void)?
 
-        init(controller: CanvasController) {
+        init(controller: CanvasController, onPencilAction: ((UIPencilPreferredAction) -> Void)?) {
             self.controller = controller
+            self.onPencilAction = onPencilAction
         }
 
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
             Task { @MainActor in
                 controller.syncState()
+            }
+        }
+
+        // Apple Pencil 2 / Pro 더블탭 (iPadOS 17.5+)
+        @available(iOS 17.5, *)
+        func pencilInteraction(_ interaction: UIPencilInteraction, didReceiveTap tap: UIPencilInteraction.Tap) {
+            dispatchPreferredAction(UIPencilInteraction.preferredTapAction)
+        }
+
+        // Apple Pencil 더블탭 하위 호환 (iPadOS 17.0 ~ 17.4)
+        func pencilInteractionDidTap(_ interaction: UIPencilInteraction) {
+            dispatchPreferredAction(UIPencilInteraction.preferredTapAction)
+        }
+
+        // Apple Pencil Pro 스퀴즈 지원 (iPadOS 17.5+)
+        @available(iOS 17.5, *)
+        func pencilInteraction(_ interaction: UIPencilInteraction, didReceiveSqueeze squeeze: UIPencilInteraction.Squeeze) {
+            guard squeeze.phase == .ended else { return }
+            dispatchPreferredAction(UIPencilInteraction.preferredSqueezeAction)
+        }
+
+        private func dispatchPreferredAction(_ action: UIPencilPreferredAction) {
+            guard action != .ignore else { return }
+            Task { @MainActor in
+                self.onPencilAction?(action)
             }
         }
     }

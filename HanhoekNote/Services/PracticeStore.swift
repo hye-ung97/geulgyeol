@@ -23,7 +23,18 @@ final class PracticeStore: ObservableObject {
     @Published var isCompareOverlayOn: Bool = false
 
     // Apple Pencil 도구 상태 (기본: 펜슬 전용 → 손가락으로 자연스럽게 스크롤 + 손바닥 터치 무시!)
-    @Published var selectedTool: PenToolType = .fountainPen
+    @Published var selectedTool: PenToolType = .fountainPen {
+        didSet {
+            if oldValue != selectedTool {
+                previousTool = oldValue
+            }
+            if selectedTool != .eraser {
+                lastDrawingTool = selectedTool
+            }
+        }
+    }
+    private(set) var lastDrawingTool: PenToolType = .fountainPen
+    private(set) var previousTool: PenToolType = .eraser
     @Published var selectedStrokeWidth: StrokeWidthOption = .medium
     @Published var selectedInkColor: InkColorOption = .forest
     @Published var isPencilOnly: Bool = true
@@ -38,20 +49,44 @@ final class PracticeStore: ObservableObject {
     private static let savedRecordsKey = "hanhoek.savedRecords"
 
     var l10n: L10n {
-        L10n(isEnglish: uiLanguagePref.isEnglishResolved)
+        L10n(isEnglish: UILanguagePreference.system.isEnglishResolved)
     }
 
     init() {
-        let savedUI = UserDefaults.standard.string(forKey: Self.uiLangKey).flatMap(UILanguagePreference.init(rawValue:)) ?? .system
-        self.uiLanguagePref = savedUI
+        self.uiLanguagePref = .system
 
-        let defaultPracticeLang: PracticeLanguage = savedUI.isEnglishResolved ? .english : .korean
+        let defaultPracticeLang: PracticeLanguage = UILanguagePreference.system.isEnglishResolved ? .english : .korean
         let savedPractice = UserDefaults.standard.string(forKey: Self.practiceLangKey).flatMap(PracticeLanguage.init(rawValue:)) ?? defaultPracticeLang
         self.practiceLanguage = savedPractice
         self.currentItem = PracticeCurriculum.featured(for: savedPractice)
 
         loadCustomItems()
         loadSavedRecords()
+    }
+
+    /// Apple Pencil 더블탭: 지우개 ↔ 직전 필기 펜 전환
+    func toggleEraserForPencilTap() {
+        if selectedTool == .eraser {
+            selectedTool = lastDrawingTool
+        } else {
+            selectedTool = .eraser
+        }
+    }
+
+    /// Apple Pencil 더블탭: 직전 도구와 전환
+    func togglePreviousToolForPencilTap() {
+        selectedTool = previousTool
+    }
+
+    /// Apple Pencil 더블탭(색상 팔레트 설정 시): 다음 잉크 색상으로 순환
+    func cycleInkColorForPencilTap() {
+        let all = InkColorOption.allCases
+        if let idx = all.firstIndex(of: selectedInkColor) {
+            selectedInkColor = all[(idx + 1) % all.count]
+        }
+        if selectedTool == .eraser {
+            selectedTool = lastDrawingTool
+        }
     }
 
     var streakDays: Int {
