@@ -9,6 +9,8 @@ struct HomeView: View {
     var onOpenCustomSheet: () -> Void
     var onOpenFontSheet: () -> Void
 
+    @State private var isShowingAppInfo = false
+
     private var l10n: L10n { store.l10n }
     private var lang: PracticeLanguage { store.practiceLanguage }
     private var activeFont: PracticeFont { fontManager.selectedFont(for: lang) }
@@ -16,13 +18,13 @@ struct HomeView: View {
     var body: some View {
         GeometryReader { geo in
             let metrics = AdaptiveLayoutMetrics(size: geo.size)
-            let isPortrait = metrics.isPortrait
+            let isPortrait = metrics.usesStackedLayout
 
             if isPortrait {
                 VStack(spacing: metrics.splitSpacing) {
-                    portraitHeader
+                    portraitHeader(compact: metrics.isCompactWidth)
                     ScrollView {
-                        mainContent
+                        mainContent(compact: metrics.isCompactWidth)
                             .padding(metrics.sheetHorizontalPadding)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -44,7 +46,7 @@ struct HomeView: View {
                     .frame(width: metrics.navSidebarWidth)
 
                     ScrollView {
-                        mainContent
+                        mainContent(compact: false)
                             .padding(metrics.sheetHorizontalPadding)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -58,102 +60,175 @@ struct HomeView: View {
         }
     }
 
-    private var portraitHeader: some View {
-        HStack {
-            HStack(spacing: 10) {
-                Image("BrandMark")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 36, height: 36)
-                    .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .stroke(Theme.border, lineWidth: 1)
-                    )
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(l10n.appName)
-                        .font(.system(size: 17, weight: .heavy))
-                        .foregroundStyle(Theme.inkPrimary)
-                    Text(l10n.appTagline)
-                        .font(.system(size: 11))
-                        .foregroundStyle(Theme.inkSecondary)
+    @ViewBuilder
+    private func portraitHeader(compact: Bool) -> some View {
+        if compact {
+            // 좁은 창: 브랜드 줄 + 가로로 밀어 보는 메뉴 줄
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    brandBlock
+                    Spacer(minLength: 8)
+                    appInfoButton
+                }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    headerNavButtons
                 }
             }
-            Spacer()
-            HStack(spacing: 8) {
-                Button {
-                    activeSection = activeSection == .home ? .basics : .home
-                } label: {
-                    Text(activeSection == .home ? l10n.coursesShort : l10n.backShort)
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .padding(.horizontal, 10)
-                        .frame(height: 34)
-                        .background(Theme.surfacePaper)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+            .sheet(isPresented: $isShowingAppInfo) { AppInfoSheetView(store: store) }
+        } else {
+            HStack {
+                brandBlock
+                Spacer()
+                HStack(spacing: 8) {
+                    headerNavButtons
+                    appInfoButton
                 }
-                .buttonStyle(.plain)
+            }
+            .sheet(isPresented: $isShowingAppInfo) { appInfoSheet }
+        }
+    }
 
-                Button {
-                    activeSection = .history
-                } label: {
-                    Text("\(l10n.recordsShort) (\(store.savedRecords.count))")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .padding(.horizontal, 10)
-                        .frame(height: 34)
-                        .background(Theme.surfacePaper)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
+    private var appInfoSheet: some View {
+        AppInfoSheetView(store: store)
+            .sheetMinimumSize(width: 600, height: 560)
+    }
 
-                Button(action: onOpenFontSheet) {
-                    Text(l10n.fontsShort)
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .padding(.horizontal, 10)
-                        .frame(height: 34)
-                        .background(Theme.surfacePaper)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
+    private var brandBlock: some View {
+        HStack(spacing: 10) {
+            Image("BrandMark")
+                .resizable()
+                .scaledToFill()
+                .frame(width: 36, height: 36)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .stroke(Theme.border, lineWidth: 1)
+                )
+            VStack(alignment: .leading, spacing: 1) {
+                Text(l10n.appName)
+                    .font(.system(size: 17, weight: .heavy))
+                    .foregroundStyle(Theme.inkPrimary)
+                Text(l10n.appTagline)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.inkSecondary)
+                    .lineLimit(1)
             }
         }
     }
 
-    private var mainContent: some View {
+    private var headerNavButtons: some View {
+        HStack(spacing: 8) {
+            Button {
+                activeSection = activeSection == .home ? .basics : .home
+            } label: {
+                Text(activeSection == .home ? l10n.coursesShort : l10n.backShort)
+                    .font(.system(size: 12, weight: .bold))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .foregroundStyle(Theme.inkPrimary)
+                    .padding(.horizontal, 10)
+                    .frame(height: 34)
+                    .background(Theme.surfacePaper)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+
+            Button {
+                activeSection = .longform
+            } label: {
+                Text(l10n.t("긴 글 필사", "Long-Form"))
+                    .font(.system(size: 12, weight: .bold))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .foregroundStyle(Theme.sage)
+                    .padding(.horizontal, 10)
+                    .frame(height: 34)
+                    .background(Theme.sageSoft)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.sage, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+
+            Button {
+                activeSection = .history
+            } label: {
+                Text("\(l10n.recordsShort) (\(store.savedRecords.count))")
+                    .font(.system(size: 12, weight: .bold))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .foregroundStyle(Theme.inkPrimary)
+                    .padding(.horizontal, 10)
+                    .frame(height: 34)
+                    .background(Theme.surfacePaper)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+
+            Button(action: onOpenFontSheet) {
+                Text(l10n.fontsShort)
+                    .font(.system(size: 12, weight: .bold))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .foregroundStyle(Theme.inkPrimary)
+                    .padding(.horizontal, 10)
+                    .frame(height: 34)
+                    .background(Theme.surfacePaper)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private var appInfoButton: some View {
+        Button {
+            isShowingAppInfo = true
+        } label: {
+            Image(systemName: "info.circle")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Theme.inkPrimary)
+                .frame(width: 34, height: 34)
+                .background(Theme.surfacePaper)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(l10n.navAbout)
+    }
+
+    private func mainContent(compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 22) {
             // 상단 인사 헤더 + 한/영 연습 전환 + 내 문장 버튼
             VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .center, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(sectionHeading)
-                            .font(.system(size: 21, weight: .heavy))
-                            .foregroundStyle(Theme.inkPrimary)
-                        Text(l10n.streakAndFontSubtitle(streakDays: store.streakDays, fontName: activeFont.displayName))
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(Theme.inkSecondary)
+                if compact {
+                    VStack(alignment: .leading, spacing: 12) {
+                        headingBlock
+                        PracticeLanguageSwitcher(store: store, compact: false)
+                        customPromptButton(fill: true)
                     }
-                    Spacer()
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .center, spacing: 12) {
+                            headingBlock
+                            Spacer()
+                            PracticeLanguageSwitcher(store: store, compact: false)
+                                .frame(width: 210)
+                            customPromptButton()
+                        }
 
-                    PracticeLanguageSwitcher(store: store, compact: false)
-                        .frame(width: 210)
-
-                    Button(action: onOpenCustomSheet) {
-                        Text(l10n.addCustomPromptCTA)
-                            .font(.system(size: 13, weight: .bold))
-                            .lineLimit(1)
-                            .fixedSize(horizontal: true, vertical: false)
-                            .foregroundStyle(Theme.surfacePaper)
-                            .padding(.horizontal, 15)
-                            .frame(height: 36)
-                            .background(Theme.sage)
-                            .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                        // 중간 폭: 제목 줄 아래에 전환 · 버튼 줄
+                        VStack(alignment: .leading, spacing: 12) {
+                            headingBlock
+                            HStack(spacing: 12) {
+                                PracticeLanguageSwitcher(store: store, compact: false)
+                                    .frame(width: 210)
+                                Spacer(minLength: 0)
+                                customPromptButton()
+                            }
+                        }
                     }
-                    .buttonStyle(.plain)
                 }
             }
             .padding(.bottom, 14)
@@ -163,6 +238,7 @@ struct HomeView: View {
 
             if activeSection == .basics {
                 courseListView(
+                    compact: compact,
                     title: lang == .english
                         ? l10n.t("기초 알파벳 & 다이어리 헤더 코스", "Alphabet Basics & Planner Headers")
                         : l10n.t("기초 획 · 자모 & 받침 균형 코스", "Hangul Basics & Batchim Balance"),
@@ -173,17 +249,46 @@ struct HomeView: View {
                 ForEach(PracticeContentKind.allCases) { kind in
                     let items = langSentences.filter { $0.source?.kind == kind }
                     if !items.isEmpty {
-                        courseListView(title: "\(l10n.contentKindName(kind)) · \(items.count)", items: items)
+                        courseListView(compact: compact, title: "\(l10n.contentKindName(kind)) · \(items.count)", items: items)
                     }
                 }
                 let langCustoms = store.customItems.filter { $0.language == lang }
                 if !langCustoms.isEmpty {
-                    courseListView(title: l10n.myAddedSentences, items: langCustoms)
+                    courseListView(compact: compact, title: l10n.myAddedSentences, items: langCustoms)
                 }
             } else {
-                homeOverviewContent
+                homeOverviewContent(compact: compact)
             }
         }
+    }
+
+    private var headingBlock: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(sectionHeading)
+                .font(.system(size: 21, weight: .heavy))
+                .foregroundStyle(Theme.inkPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(l10n.streakAndFontSubtitle(streakDays: store.streakDays, fontName: activeFont.displayName))
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(Theme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func customPromptButton(fill: Bool = false) -> some View {
+        Button(action: onOpenCustomSheet) {
+            Text(l10n.addCustomPromptCTA)
+                .font(.system(size: 13, weight: .bold))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .foregroundStyle(Theme.surfacePaper)
+                .padding(.horizontal, 15)
+                .frame(maxWidth: fill ? .infinity : nil)
+                .frame(height: 36)
+                .background(Theme.sage)
+                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private var sectionHeading: String {
@@ -194,15 +299,18 @@ struct HomeView: View {
         }
     }
 
-    private var homeOverviewContent: some View {
+    private func homeOverviewContent(compact: Bool) -> some View {
         let featured = PracticeCurriculum.featured(for: lang)
         let basics = PracticeCurriculum.basicsItems(for: lang)
         let secondary = PracticeCurriculum.secondaryItems(for: lang)
         let proverbs = PracticeCurriculum.proverbItems(for: lang)
 
         return VStack(alignment: .leading, spacing: 22) {
-            // 오늘의 5분 필사 히어로 카드
-            HStack(spacing: 20) {
+            // 오늘의 5분 필사 히어로 카드 (좁은 창: 핵심 글자 카드를 아래로)
+            let heroLayout = compact
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
+                : AnyLayout(HStackLayout(spacing: 20))
+            heroLayout {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 8) {
                         Text(l10n.todayBadge)
@@ -228,6 +336,7 @@ struct HomeView: View {
                         .font(fontManager.swiftUIFont(for: activeFont, size: lang == .english ? 28 : 24))
                         .foregroundStyle(Theme.inkPrimary)
                         .lineSpacing(6)
+                        .fixedSize(horizontal: false, vertical: true)
 
                     if let source = featured.source {
                         PracticeAttributionView(source: source, isLink: true)
@@ -237,68 +346,21 @@ struct HomeView: View {
                         .font(.system(size: 12))
                         .foregroundStyle(Theme.inkSecondary)
 
-                    HStack(spacing: 10) {
-                        Button {
-                            onOpenPractice(featured, .hybrid)
-                        } label: {
-                            Text(l10n.startPracticeCTA)
-                                .font(.system(size: 13, weight: .bold))
-                                .foregroundStyle(Theme.surfacePaper)
-                                .padding(.horizontal, 16)
-                                .frame(height: 36)
-                                .background(Theme.sage)
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-
-                        Button {
-                            activeSection = .sentences
-                        } label: {
-                            Text(l10n.browseSentencesCTA)
-                                .font(.system(size: 13, weight: .bold))
-                                .foregroundStyle(Theme.inkPrimary)
-                                .padding(.horizontal, 14)
-                                .frame(height: 36)
-                                .background(Theme.surfaceCard)
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
-                        }
-                        .buttonStyle(.plain)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 10) { heroButtons(featured: featured) }
+                        VStack(alignment: .leading, spacing: 8) { heroButtons(featured: featured) }
                     }
                     .padding(.top, 4)
                 }
 
-                Spacer(minLength: 10)
-
-                // 핵심 글자 미리보기
-                VStack(spacing: 10) {
-                    Text(l10n.focusCharsTitle)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(Theme.inkSecondary)
-
-                    HStack(spacing: 8) {
-                        ForEach(Array(featured.focusCharacters.prefix(3)), id: \.self) { ch in
-                            Text(ch)
-                                .font(fontManager.swiftUIFont(for: activeFont, size: lang == .english ? 24 : 28))
-                                .foregroundStyle(Theme.sage)
-                                .frame(width: 54, height: 52)
-                                .background(Theme.surfaceCard)
-                                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(Theme.gridOuter, lineWidth: 1))
-                        }
-                    }
-
-                    Text(l10n.fontAppliedLabel(activeFont.displayName))
-                        .font(.system(size: 11))
-                        .foregroundStyle(Theme.inkSubtle)
-                        .lineLimit(1)
+                if !compact {
+                    Spacer(minLength: 10)
                 }
-                .padding(16)
-                .background(Theme.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.gridOuter, lineWidth: 1.5))
+
+                focusPreviewCard(featured: featured)
+                    .frame(maxWidth: compact ? .infinity : nil)
             }
-            .padding(22)
+            .padding(compact ? 16 : 22)
             .background(Theme.surfaceSoft)
             .clipShape(RoundedRectangle(cornerRadius: Theme.radiusWidget, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Theme.radiusWidget, style: .continuous).stroke(Theme.border, lineWidth: 1))
@@ -312,7 +374,7 @@ struct HomeView: View {
                     Spacer()
                 }
 
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: compact ? 1 : 3), spacing: 14) {
                     if lang == .english {
                         courseCard(
                             glyph: "Aa Bb",
@@ -394,8 +456,8 @@ struct HomeView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.border, lineWidth: 1))
                 } else {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
-                        ForEach(Array(store.savedRecords.prefix(3))) { record in
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: compact ? 2 : 3), spacing: 14) {
+                        ForEach(Array(store.savedRecords.prefix(compact ? 2 : 3))) { record in
                             Button {
                                 activeSection = .history
                             } label: {
@@ -442,6 +504,70 @@ struct HomeView: View {
         }
     }
 
+    @ViewBuilder
+    private func heroButtons(featured: PracticeItem) -> some View {
+        Button {
+            onOpenPractice(featured, .hybrid)
+        } label: {
+            Text(l10n.startPracticeCTA)
+                .font(.system(size: 13, weight: .bold))
+                .lineLimit(1)
+                .fixedSize()
+                .foregroundStyle(Theme.surfacePaper)
+                .padding(.horizontal, 16)
+                .frame(height: 36)
+                .background(Theme.sage)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        }
+        .buttonStyle(.plain)
+
+        Button {
+            activeSection = .sentences
+        } label: {
+            Text(l10n.browseSentencesCTA)
+                .font(.system(size: 13, weight: .bold))
+                .lineLimit(1)
+                .fixedSize()
+                .foregroundStyle(Theme.inkPrimary)
+                .padding(.horizontal, 14)
+                .frame(height: 36)
+                .background(Theme.surfaceCard)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// 오늘의 핵심 글자 미리보기 카드
+    private func focusPreviewCard(featured: PracticeItem) -> some View {
+        VStack(spacing: 10) {
+            Text(l10n.focusCharsTitle)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(Theme.inkSecondary)
+
+            HStack(spacing: 8) {
+                ForEach(Array(featured.focusCharacters.prefix(3)), id: \.self) { ch in
+                    Text(ch)
+                        .font(fontManager.swiftUIFont(for: activeFont, size: lang == .english ? 24 : 28))
+                        .foregroundStyle(Theme.sage)
+                        .frame(width: 54, height: 52)
+                        .background(Theme.surfaceCard)
+                        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(Theme.gridOuter, lineWidth: 1))
+                }
+            }
+
+            Text(l10n.fontAppliedLabel(activeFont.displayName))
+                .font(.system(size: 11))
+                .foregroundStyle(Theme.inkSubtle)
+                .lineLimit(1)
+        }
+        .padding(16)
+        .background(Theme.surfaceCard)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.gridOuter, lineWidth: 1.5))
+    }
+
     private func courseCard(glyph: String, title: String, desc: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 12) {
@@ -469,13 +595,13 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
-    private func courseListView(title: String, items: [PracticeItem]) -> some View {
+    private func courseListView(compact: Bool, title: String, items: [PracticeItem]) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(title)
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(Theme.inkSecondary)
 
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: compact ? 1 : 2), spacing: 14) {
                 ForEach(items) { item in
                     Button {
                         onOpenPractice(item, item.recommendedPaper)
@@ -524,9 +650,12 @@ struct HomeView: View {
 struct AppNavigationSidebar: View {
     @ObservedObject var store: PracticeStore
     @ObservedObject var fontManager: FontManager
+    var longformCount: Int? = nil
     @Binding var activeSection: AppSection
     var onOpenCustomSheet: () -> Void
     var onOpenFontSheet: () -> Void
+
+    @State private var isShowingAppInfo = false
 
     private var l10n: L10n { store.l10n }
     private var lang: PracticeLanguage { store.practiceLanguage }
@@ -580,6 +709,14 @@ struct AppNavigationSidebar: View {
                 ) {
                     activeSection = .sentences
                 }
+                navRow(
+                    icon: "book.pages",
+                    title: l10n.navLongform,
+                    count: "\(longformCount ?? LongformLibrary.works(for: lang).count)",
+                    active: activeSection == .longform || activeSection == .longformPractice
+                ) {
+                    activeSection = .longform
+                }
                 navRow(icon: "pencil.line", title: l10n.navCustom, count: nil, active: false) {
                     onOpenCustomSheet()
                 }
@@ -598,6 +735,9 @@ struct AppNavigationSidebar: View {
                     active: false
                 ) {
                     onOpenFontSheet()
+                }
+                navRow(icon: "info.circle", title: l10n.navAbout, count: nil, active: false) {
+                    isShowingAppInfo = true
                 }
             }
             .padding(.top, 16)
@@ -629,6 +769,10 @@ struct AppNavigationSidebar: View {
         .background(Theme.surfacePaper)
         .clipShape(RoundedRectangle(cornerRadius: Theme.radiusSheet, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Theme.radiusSheet, style: .continuous).stroke(Theme.border, lineWidth: 1))
+        .sheet(isPresented: $isShowingAppInfo) {
+            AppInfoSheetView(store: store)
+                .sheetMinimumSize(width: 600, height: 560)
+        }
     }
 
     private func navRow(icon: String, title: String, count: String?, active: Bool, action: @escaping () -> Void) -> some View {

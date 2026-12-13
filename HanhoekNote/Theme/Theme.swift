@@ -42,10 +42,18 @@ enum Theme {
 }
 
 /// iPad mini(744x1133) · 11인치(834x1194) · 13인치(1032x1376) 가로/세로 통합 반응형 규격
+/// + Split View · Slide Over · 창 크기 조절로 좁아진 창(최소 320pt)까지 대응
 struct AdaptiveLayoutMetrics {
     let size: CGSize
 
     var isPortrait: Bool { size.height > size.width }
+
+    /// 사이드바 + 본문 2단 배치는 가로로 넉넉한 창에서만 쓴다. 그 밖에는 상단 바 + 본문 세로 배치.
+    /// (기기 방향이 아니라 창 크기로 정한다: 가로로 긴 작은 창에서 사이드바가 본문을 밀어내지 않도록)
+    var usesStackedLayout: Bool { isPortrait || size.width < 1000 }
+
+    /// Slide Over · 1/3 Split View 등 좁은 창: 버튼 줄은 여러 줄로, 카드는 한 칸으로 쌓는다
+    var isCompactWidth: Bool { size.width < 640 }
     var longEdge: CGFloat { max(size.width, size.height) }
     var shortEdge: CGFloat { min(size.width, size.height) }
 
@@ -54,12 +62,14 @@ struct AdaptiveLayoutMetrics {
     var isLarge13: Bool { longEdge >= 1300 }
 
     var outerPadding: CGFloat {
+        if isCompactWidth { return 10 }
         if isLarge13 { return isPortrait ? 24 : 26 }
         if isMini { return isPortrait ? 14 : 16 }
         return isPortrait ? 18 : 22
     }
 
     var splitSpacing: CGFloat {
+        if isCompactWidth { return 10 }
         if isLarge13 { return 22 }
         if isMini { return 14 }
         return 18
@@ -78,12 +88,14 @@ struct AdaptiveLayoutMetrics {
     }
 
     var sheetHorizontalPadding: CGFloat {
+        if isCompactWidth { return 12 }
         if isLarge13 { return isPortrait ? 28 : 32 }
         if isMini { return isPortrait ? 16 : 20 }
         return isPortrait ? 22 : 26
     }
 
     var sheetVerticalPadding: CGFloat {
+        if isCompactWidth { return 12 }
         if isLarge13 { return 24 }
         if isMini { return 15 }
         return 20
@@ -99,6 +111,42 @@ struct AdaptiveLayoutMetrics {
         if size.width >= 960 { return 120 }
         if size.width >= 810 { return 96 }
         return 68
+    }
+}
+
+// MARK: - Window Size (시트 크기 결정용)
+private struct WindowSizeKey: EnvironmentKey {
+    static let defaultValue: CGSize = .zero
+}
+
+extension EnvironmentValues {
+    /// 앱 창의 크기. RootView가 재서 넣는다 (Split View · Slide Over · 창 크기 조절 반영).
+    var windowSize: CGSize {
+        get { self[WindowSizeKey.self] }
+        set { self[WindowSizeKey.self] = newValue }
+    }
+}
+
+/// 넓은 창에서는 시트에 최소 크기를 주고, 좁은 창(시트가 창 폭을 그대로 쓰는 경우)에서는 크기를 강제하지 않는다.
+private struct SheetMinimumSize: ViewModifier {
+    @Environment(\.windowSize) private var windowSize
+    let width: CGFloat
+    let height: CGFloat
+
+    func body(content: Content) -> some View {
+        let isWideWindow = windowSize.width >= 760 && windowSize.height >= 640
+        content.frame(minWidth: isWideWindow ? width : nil, minHeight: isWideWindow ? height : nil)
+    }
+}
+
+extension CGSize {
+    /// 시트 안에서 쓰는 좁은 창 판정 (창 크기를 모를 때는 넓은 창으로 본다)
+    var isCompactWindow: Bool { width > 0 && width < 640 }
+}
+
+extension View {
+    func sheetMinimumSize(width: CGFloat, height: CGFloat) -> some View {
+        modifier(SheetMinimumSize(width: width, height: height))
     }
 }
 

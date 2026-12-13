@@ -24,6 +24,14 @@
 		AA000114 /* CustomTextSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000114 /* CustomTextSheetView.swift */; };
 		AA000115 /* FontManagerSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000115 /* FontManagerSheetView.swift */; };
 		AA000116 /* HistoryGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000116 /* HistoryGalleryView.swift */; };
+		AA000118 /* LongformModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000118 /* LongformModels.swift */; };
+		AA000119 /* LongformLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000119 /* LongformLibrary.swift */; };
+		AA000120 /* LongformStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000120 /* LongformStore.swift */; };
+		AA000121 /* LongformLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000121 /* LongformLibraryView.swift */; };
+		AA000122 /* LongformPracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000122 /* LongformPracticeView.swift */; };
+		AA000123 /* LongformCompletedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000123 /* LongformCompletedView.swift */; };
+		AA000124 /* AppInfoSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000124 /* AppInfoSheetView.swift */; };
+		AA000125 /* DebugLaunchOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000125 /* DebugLaunchOptions.swift */; };
 		AA000201 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB000201 /* Assets.xcassets */; };
 		AA000202 /* GowunBatang-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000202 /* GowunBatang-Regular.ttf */; };
 		AA000203 /* NanumPenScript-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000203 /* NanumPenScript-Regular.ttf */; };
@@ -48,11 +56,15 @@
 		AA000222 /* Parisienne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000222 /* Parisienne-Regular.ttf */; };
 		AA000223 /* GreatVibes-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000223 /* GreatVibes-Regular.ttf */; };
 		AA000224 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = BB000224 /* InfoPlist.strings */; };
+		AA000227 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BB000227 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		BB000001 /* HanhoekNote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HanhoekNote.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB000100 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB000227 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		BB000124 /* AppInfoSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoSheetView.swift; sourceTree = "<group>"; };
+		BB000125 /* DebugLaunchOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLaunchOptions.swift; sourceTree = "<group>"; };
 		BB000101 /* HanhoekNoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanhoekNoteApp.swift; sourceTree = "<group>"; };
 		BB000102 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		BB000103 /* PracticeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModels.swift; sourceTree = "<group>"; };
@@ -70,6 +82,12 @@
 		BB000114 /* CustomTextSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTextSheetView.swift; sourceTree = "<group>"; };
 		BB000115 /* FontManagerSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontManagerSheetView.swift; sourceTree = "<group>"; };
 		BB000116 /* HistoryGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryGalleryView.swift; sourceTree = "<group>"; };
+		BB000118 /* LongformModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongformModels.swift; sourceTree = "<group>"; };
+		BB000119 /* LongformLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongformLibrary.swift; sourceTree = "<group>"; };
+		BB000120 /* LongformStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongformStore.swift; sourceTree = "<group>"; };
+		BB000121 /* LongformLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongformLibraryView.swift; sourceTree = "<group>"; };
+		BB000122 /* LongformPracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongformPracticeView.swift; sourceTree = "<group>"; };
+		BB000123 /* LongformCompletedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongformCompletedView.swift; sourceTree = "<group>"; };
 		BB000201 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BB000202 /* GowunBatang-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GowunBatang-Regular.ttf"; sourceTree = "<group>"; };
 		BB000203 /* NanumPenScript-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NanumPenScript-Regular.ttf"; sourceTree = "<group>"; };
@@ -120,7 +138,9 @@
 			isa = PBXGroup;
 			children = (
 				BB000100 /* Info.plist */,
+				BB000227 /* PrivacyInfo.xcprivacy */,
 				BB000101 /* HanhoekNoteApp.swift */,
+				BB000125 /* DebugLaunchOptions.swift */,
 				DD000010 /* Theme */,
 				DD000011 /* Models */,
 				DD000012 /* Services */,
@@ -153,6 +173,8 @@
 				BB000103 /* PracticeModels.swift */,
 				BB000104 /* PracticeCurriculum.swift */,
 				BB000117 /* AppStrings.swift */,
+				BB000118 /* LongformModels.swift */,
+				BB000119 /* LongformLibrary.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -162,6 +184,7 @@
 			children = (
 				BB000105 /* FontManager.swift */,
 				BB000106 /* PracticeStore.swift */,
+				BB000120 /* LongformStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -186,6 +209,10 @@
 				BB000114 /* CustomTextSheetView.swift */,
 				BB000115 /* FontManagerSheetView.swift */,
 				BB000116 /* HistoryGalleryView.swift */,
+				BB000121 /* LongformLibraryView.swift */,
+				BB000122 /* LongformPracticeView.swift */,
+				BB000123 /* LongformCompletedView.swift */,
+				BB000124 /* AppInfoSheetView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -307,6 +334,7 @@
 				AA000222 /* Parisienne-Regular.ttf in Resources */,
 				AA000223 /* GreatVibes-Regular.ttf in Resources */,
 				AA000224 /* InfoPlist.strings in Resources */,
+				AA000227 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -334,6 +362,14 @@
 				AA000114 /* CustomTextSheetView.swift in Sources */,
 				AA000115 /* FontManagerSheetView.swift in Sources */,
 				AA000116 /* HistoryGalleryView.swift in Sources */,
+				AA000118 /* LongformModels.swift in Sources */,
+				AA000119 /* LongformLibrary.swift in Sources */,
+				AA000120 /* LongformStore.swift in Sources */,
+				AA000121 /* LongformLibraryView.swift in Sources */,
+				AA000122 /* LongformPracticeView.swift in Sources */,
+				AA000123 /* LongformCompletedView.swift in Sources */,
+				AA000124 /* AppInfoSheetView.swift in Sources */,
+				AA000125 /* DebugLaunchOptions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -412,13 +448,13 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.hanhoek.note.hyung;
+				PRODUCT_BUNDLE_IDENTIFIER = app.geulgyeol.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Debug;
 		};
@@ -439,13 +475,13 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.hanhoek.note.hyung;
+				PRODUCT_BUNDLE_IDENTIFIER = app.geulgyeol.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Release;
 		};

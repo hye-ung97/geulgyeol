@@ -28,7 +28,7 @@ struct PracticeView: View {
     var body: some View {
         GeometryReader { geo in
             let metrics = AdaptiveLayoutMetrics(size: geo.size)
-            let isPortrait = metrics.isPortrait
+            let isPortrait = metrics.usesStackedLayout
 
             ZStack(alignment: .top) {
                 Theme.bgLinen.ignoresSafeArea()
@@ -101,7 +101,7 @@ struct PracticeView: View {
     }
 
     private func practiceSheet(metrics: AdaptiveLayoutMetrics) -> some View {
-        let isPortrait = metrics.isPortrait
+        let isPortrait = metrics.usesStackedLayout
 
         return ScrollViewReader { scrollProxy in
             VStack(spacing: 12) {
@@ -323,7 +323,28 @@ struct PracticeView: View {
                 }
                 finishActionButtons(proxy: proxy)
             }
+
+            // 좁은 창: 버튼을 두 줄로
+            VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(l10n.finishTitle)
+                        .font(.system(size: 14, weight: .heavy))
+                        .foregroundStyle(Theme.inkPrimary)
+                    Text(l10n.finishSubCompact)
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(Theme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        scrollTopButton(proxy: proxy)
+                        saveRecordButton
+                    }
+                    nextPromptButton(proxy: proxy)
+                }
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 18)
         .padding(.vertical, 16)
         .background(Theme.surfaceSoft)
@@ -336,58 +357,68 @@ struct PracticeView: View {
 
     private func finishActionButtons(proxy: ScrollViewProxy) -> some View {
         HStack(spacing: 8) {
-            Button {
-                activeSectionIndex = 0
-                withAnimation(.easeInOut(duration: 0.3)) {
-                    proxy.scrollTo("section-0", anchor: .top)
-                }
-            } label: {
-                Text(l10n.scrollToTop)
-                    .font(.system(size: 12, weight: .bold))
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-                    .foregroundStyle(Theme.inkPrimary)
-                    .padding(.horizontal, 12)
-                    .frame(height: 34)
-                    .background(Theme.surfaceCard)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
-            }
-            .buttonStyle(.plain)
-
-            Button(action: handleSaveSnapshot) {
-                Text(l10n.saveRecord)
-                    .font(.system(size: 12, weight: .bold))
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-                    .foregroundStyle(Theme.inkPrimary)
-                    .padding(.horizontal, 12)
-                    .frame(height: 34)
-                    .background(Theme.surfaceCard)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
-            }
-            .buttonStyle(.plain)
-
-            Button {
-                store.moveToNextPracticeItem()
-                activeSectionIndex = 0
-                withAnimation(.easeInOut(duration: 0.28)) {
-                    proxy.scrollTo("section-0", anchor: .top)
-                }
-            } label: {
-                Text(l10n.nextPrompt)
-                    .font(.system(size: 12, weight: .bold))
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-                    .foregroundStyle(Theme.surfacePaper)
-                    .padding(.horizontal, 14)
-                    .frame(height: 34)
-                    .background(Theme.sage)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            }
-            .buttonStyle(.plain)
+            scrollTopButton(proxy: proxy)
+            saveRecordButton
+            nextPromptButton(proxy: proxy)
         }
+    }
+
+    private func scrollTopButton(proxy: ScrollViewProxy) -> some View {
+        Button {
+            activeSectionIndex = 0
+            withAnimation(.easeInOut(duration: 0.3)) {
+                proxy.scrollTo("section-0", anchor: .top)
+            }
+        } label: {
+            Text(l10n.scrollToTop)
+                .font(.system(size: 12, weight: .bold))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .foregroundStyle(Theme.inkPrimary)
+                .padding(.horizontal, 12)
+                .frame(height: 34)
+                .background(Theme.surfaceCard)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var saveRecordButton: some View {
+        Button(action: handleSaveSnapshot) {
+            Text(l10n.saveRecord)
+                .font(.system(size: 12, weight: .bold))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .foregroundStyle(Theme.inkPrimary)
+                .padding(.horizontal, 12)
+                .frame(height: 34)
+                .background(Theme.surfaceCard)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func nextPromptButton(proxy: ScrollViewProxy) -> some View {
+        Button {
+            store.moveToNextPracticeItem()
+            activeSectionIndex = 0
+            withAnimation(.easeInOut(duration: 0.28)) {
+                proxy.scrollTo("section-0", anchor: .top)
+            }
+        } label: {
+            Text(l10n.nextPrompt)
+                .font(.system(size: 12, weight: .bold))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .foregroundStyle(Theme.surfacePaper)
+                .padding(.horizontal, 14)
+                .frame(height: 34)
+                .background(Theme.sage)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private func handleSaveSnapshot() {

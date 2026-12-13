@@ -190,60 +190,61 @@ enum PracticeCurriculum {
     ]
 
     static let quoteItemsKorean: [PracticeItem] = [
+        // 고전 명언: 원문(공유 저작물)에서 글결이 직접 옮긴 번역. 원문 · 출처는 docs/content-sources.md
         PracticeItem(
             id: "quote-1",
             title: "배움과 익힘의 기쁨",
-            text: "배우고 때때로 익히면 기쁘지 않은가.",
+            text: "배우고 때맞춰 익히면 이 또한 기쁘지 않은가.",
             focusCharacters: ["배", "때", "익", "쁘", "않"],
             category: .sentences,
             subtitle: "반복 음절 '때'와 겹받침 '않' 균형 연습",
             recommendedPaper: .hybrid,
             language: .korean,
-            source: PracticeSource(kind: .quote, attribution: "공자, 『논어』 학이 1", urlString: "https://ctext.org/analects/xue-er/ens")
+            source: PracticeSource(kind: .quote, attribution: "공자, 『논어』 학이 1", urlString: "https://ctext.org/analects/xue-er")
         ),
         PracticeItem(
             id: "quote-2",
             title: "덕과 이웃",
-            text: "덕은 외롭지 않다. 반드시 이웃이 있다.",
+            text: "덕 있는 사람은 외롭지 않다. 반드시 이웃이 있다.",
             focusCharacters: ["덕", "외", "롭", "않", "웃"],
             category: .sentences,
             subtitle: "복합 모음과 겹받침, 마침표 뒤 여백 연습",
             recommendedPaper: .linedOnly,
             language: .korean,
-            source: PracticeSource(kind: .quote, attribution: "공자, 『논어』 이인 25", urlString: "https://ctext.org/analects/li-ren/zh")
+            source: PracticeSource(kind: .quote, attribution: "공자, 『논어』 이인 25", urlString: "https://ctext.org/analects/li-ren")
         ),
         PracticeItem(
             id: "quote-3",
             title: "작은 데서 시작되는 큰일",
-            text: "세상의 큰일은 반드시 작은 데서 시작된다.",
+            text: "천하의 큰일은 반드시 작고 세세한 데서 시작된다.",
             focusCharacters: ["세", "큰", "반", "작", "된"],
             category: .sentences,
             subtitle: "문장 전체의 글자 크기를 고르게 유지하기",
             recommendedPaper: .linedOnly,
             language: .korean,
-            source: PracticeSource(kind: .quote, attribution: "노자, 『도덕경』 63장", urlString: "https://ctext.org/dictionary.pl?id=11654&if=gb")
+            source: PracticeSource(kind: .quote, attribution: "노자, 『도덕경』 63장", urlString: "https://ctext.org/dao-de-jing")
         ),
         PracticeItem(
             id: "quote-4",
-            title: "만족과 평온",
-            text: "만족할 줄 아는 사람이 부유하다.",
-            focusCharacters: ["만", "족", "줄", "람", "유"],
+            title: "만족을 아는 사람",
+            text: "만족을 아는 사람이 곧 부유한 사람이다.",
+            focusCharacters: ["만", "족", "곧", "람", "유"],
             category: .sentences,
             subtitle: "초급 줄노트에서 기준선을 일정하게 맞추기",
             recommendedPaper: .linedOnly,
             language: .korean,
-            source: PracticeSource(kind: .quote, attribution: "노자, 『도덕경』 33장", urlString: "https://crd.ndl.go.jp/reference/entry/reference/show?asc=desc&dtltbs=1&fi=6_0&id=1000133182&ldtl=1&mcmd=25&ndc1=124&ndc_lk=1&page=ref_view&pg=3&st=update")
+            source: PracticeSource(kind: .quote, attribution: "노자, 『도덕경』 33장", urlString: "https://ctext.org/dao-de-jing")
         ),
         PracticeItem(
             id: "quote-5",
             title: "마음의 평화",
-            text: "내게 평화를 가져다줄 사람은 나 자신뿐이다.",
+            text: "평화를 가져다줄 수 있는 것은 오직 자기 자신뿐이다.",
             focusCharacters: ["평", "화", "줄", "신", "뿐"],
             category: .sentences,
             subtitle: "복합 모음 ㅘ와 된소리 ㅃ, ㄹ 받침 함께 연습",
             recommendedPaper: .linedOnly,
             language: .korean,
-            source: PracticeSource(kind: .quote, attribution: "랠프 월도 에머슨, 「자기 신뢰」", urlString: "https://archive.vcu.edu/english/engweb/transcendentalism/authors/emerson/essays/selfreliance.html")
+            source: PracticeSource(kind: .quote, attribution: "랠프 월도 에머슨, 「자기 신뢰」(1841)", urlString: "https://archive.vcu.edu/english/engweb/transcendentalism/authors/emerson/essays/selfreliance.html")
         )
     ]
 
@@ -450,14 +451,14 @@ enum PracticeCurriculum {
         ),
         PracticeItem(
             id: "en-quote-2",
-            title: "Quiet Strength",
-            text: "Simplicity is the ultimate sophistication.",
-            focusCharacters: ["Ss", "Pp", "Tt", "Hh"],
+            title: "Simplify",
+            text: "Simplify, simplify.",
+            focusCharacters: ["Ss", "Pp", "Ff", "Yy"],
             category: .sentences,
-            subtitle: "Even letter height across long words",
+            subtitle: "Repeat one word with matching ascenders and descenders",
             recommendedPaper: .linedOnly,
             language: .english,
-            source: PracticeSource(kind: .quote, attribution: "Classic Maxim", urlString: nil)
+            source: PracticeSource(kind: .quote, attribution: "Henry David Thoreau, Walden (1854)", urlString: "https://www.gutenberg.org/ebooks/205")
         ),
         PracticeItem(
             id: "en-quote-3",

@@ -21,6 +21,14 @@ struct PenToolbarView: View {
 
             // 3단계: 매우 좁은 폭 (Split View 등 — 1탭 굵기 순환 버튼)
             compactToolbar
+
+            // 4단계: Slide Over · 1/3 Split View — 펜 줄 / 굵기 · 색 · 저장 줄 2단
+            twoRowToolbar
+
+            // 마지막: 그래도 넘치면 가로로 밀어서 쓴다 (잘리지 않도록)
+            ScrollView(.horizontal, showsIndicators: false) {
+                twoRowToolbar
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -90,6 +98,55 @@ struct PenToolbarView: View {
                 saveButton(action: onSave)
             }
         }
+    }
+
+    // MARK: - 4. Two-Row Layout (Slide Over 등 320pt 폭)
+    private var twoRowToolbar: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                ViewThatFits(in: .horizontal) {
+                    penToolButtons(showIcon: false, horizontalPadding: 8)
+                    penToolIconButtons
+                }
+                Spacer(minLength: 2)
+                if !store.isPencilOnly {
+                    touchScrollButtons
+                }
+                undoButton(showLabel: false)
+            }
+            HStack(spacing: 6) {
+                strokeWidthCycleButton
+                inkSwatchesCompact
+                Spacer(minLength: 2)
+                pencilOnlyButton(showLabel: false)
+                if let onSave, isCompact {
+                    saveButton(action: onSave)
+                }
+            }
+        }
+    }
+
+    /// 펜 종류 아이콘만 (가장 좁은 폭)
+    private var penToolIconButtons: some View {
+        HStack(spacing: 2) {
+            ForEach(PenToolType.allCases) { tool in
+                let isSelected = store.selectedTool == tool
+                Button {
+                    store.selectedTool = tool
+                } label: {
+                    Image(systemName: tool.iconName)
+                        .font(.system(size: 13, weight: .semibold))
+                        .frame(width: 34, height: 34)
+                        .foregroundStyle(isSelected ? Theme.surfaceCard : Theme.inkSecondary)
+                        .background(isSelected ? Theme.sage : Color.clear)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(l10n.penToolName(tool))
+            }
+        }
+        .fixedSize(horizontal: true, vertical: false)
     }
 
     // MARK: - Shared Controls

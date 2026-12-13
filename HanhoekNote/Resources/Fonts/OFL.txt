@@ -1,4 +1,26 @@
-Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
+The fonts bundled with Geulgyeol (글결) are licensed under the SIL Open Font License, Version 1.1.
+
+Gowun Batang — Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
+Gowun Dodum — Copyright 2021 The Gowun Dodum Project Authors (https://github.com/yangheeryu/Gowun-Dodum)
+Dongle — Copyright 2021 The Dongle Project Authors (https://github.com/yangheeryu/Dongle)
+Nanum Myeongjo — Copyright © 2010 NHN Corporation. All rights reserved. Font designed by FONTRIX.
+Nanum Pen Script — Copyright © 2010 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+Nanum Brush Script — Copyright © 2010 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+Gaegu — Copyright 2018 The Gaegu Project Authors
+Yeon Sung — Copyright 2018 The Yeon Sung Project Authors
+Cute Font — Copyright 2004-2017 by TypoDesign Lab. Inc. All rights reserved. Font designed by TypoDesign Lab. Inc.
+Hi Melody — Copyright (c) YoonDesign Inc. All Rights Reserved.
+Gamja Flower — Copyright (c) YoonDesign Inc. All Rights Reserved.
+Poor Story — Copyright (c) YoonDesign Inc. All Rights Reserved.
+Grandiflora One — Copyright 2022 The Grandiflora Project Authors (https://github.com/JAMO-TYPEFACE/Grandiflora)
+Caveat — Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+Patrick Hand — Copyright (c) 2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
+Kalam — Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
+Architects Daughter — Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+Dancing Script — Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name "Dancing Script".
+Sacramento — Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Sacramento"
+Parisienne — Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Parisienne"
+Great Vibes — Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
 
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

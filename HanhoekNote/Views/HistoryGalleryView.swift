@@ -17,7 +17,7 @@ struct HistoryGalleryView: View {
     var body: some View {
         GeometryReader { geo in
             let metrics = AdaptiveLayoutMetrics(size: geo.size)
-            let isPortrait = metrics.isPortrait
+            let isPortrait = metrics.usesStackedLayout
 
             Group {
                 if isPortrait {

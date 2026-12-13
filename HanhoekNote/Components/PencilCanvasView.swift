@@ -32,6 +32,16 @@ final class CanvasController: ObservableObject {
         syncState()
     }
 
+    func loadDrawing(_ drawing: PKDrawing) {
+        guard let canvasView else { return }
+        canvasView.drawing = drawing
+        syncState()
+    }
+
+    var currentDrawing: PKDrawing {
+        canvasView?.drawing ?? PKDrawing()
+    }
+
     /// 현재 연습 캔버스(배경 용지 색 + 사용자 필기 스트로크)를 PNG 이미지로 렌더링
     func renderSnapshotImage() -> UIImage? {
         guard let canvasView else { return nil }
@@ -74,9 +84,10 @@ struct PencilCanvasView: UIViewRepresentable {
     var strokeWidth: StrokeWidthOption
     var isPencilOnly: Bool
     var onPencilAction: ((UIPencilPreferredAction) -> Void)? = nil
+    var onDrawingChanged: ((PKDrawing) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(controller: controller, onPencilAction: onPencilAction)
+        Coordinator(controller: controller, onPencilAction: onPencilAction, onDrawingChanged: onDrawingChanged)
     }
 
     func makeUIView(context: Context) -> PKCanvasView {
@@ -104,6 +115,7 @@ struct PencilCanvasView: UIViewRepresentable {
 
     func updateUIView(_ uiView: PKCanvasView, context: Context) {
         context.coordinator.onPencilAction = onPencilAction
+        context.coordinator.onDrawingChanged = onDrawingChanged
         let desiredPolicy: PKCanvasViewDrawingPolicy = isPencilOnly ? .pencilOnly : .anyInput
         if uiView.drawingPolicy != desiredPolicy {
             uiView.drawingPolicy = desiredPolicy
@@ -136,15 +148,23 @@ struct PencilCanvasView: UIViewRepresentable {
     final class Coordinator: NSObject, PKCanvasViewDelegate, UIPencilInteractionDelegate {
         private let controller: CanvasController
         var onPencilAction: ((UIPencilPreferredAction) -> Void)?
+        var onDrawingChanged: ((PKDrawing) -> Void)?
 
-        init(controller: CanvasController, onPencilAction: ((UIPencilPreferredAction) -> Void)?) {
+        init(
+            controller: CanvasController,
+            onPencilAction: ((UIPencilPreferredAction) -> Void)?,
+            onDrawingChanged: ((PKDrawing) -> Void)?
+        ) {
             self.controller = controller
             self.onPencilAction = onPencilAction
+            self.onDrawingChanged = onDrawingChanged
         }
 
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
+            let drawing = canvasView.drawing
             Task { @MainActor in
                 controller.syncState()
+                self.onDrawingChanged?(drawing)
             }
         }
 

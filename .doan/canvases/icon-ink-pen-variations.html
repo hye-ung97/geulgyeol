@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="doan:canvas" content="icon-ink-pen-variations" />
+  <meta name="doan:width" content="2680" />
+  <title>글결 — 잉크병 + 새싹 + 만년필 아이콘 시안 (A+ 추가)</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 2680px;
+      padding: 56px 64px 80px;
+      background: var(--color-bg-canvas-board);
+      color: var(--color-ink-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .kicker {
+      display: inline-flex;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--color-butter);
+      color: var(--color-butter-ink);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      font-size: 15px;
+      color: var(--color-ink-secondary);
+      line-height: 1.6;
+      max-width: 960px;
+    }
+
+    .current-ref-box {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-widget);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .current-ref-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 17px;
+      border: 1px solid var(--color-border);
+      object-fit: cover;
+    }
+
+    .current-ref-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-sage);
+      margin-bottom: 4px;
+    }
+
+    .current-ref-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .current-ref-sub {
+      font-size: 12px;
+      color: var(--color-ink-secondary);
+    }
+
+    /* 4종 비교 프레임 */
+    .comparison-frame {
+      margin-top: 36px;
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-frame);
+      padding: 36px;
+      box-shadow: var(--shadow-frame);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .icon-card {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .icon-card.recommended {
+      border-color: var(--color-sage);
+      border-width: 2px;
+      background: var(--color-surface-paper);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-code {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--color-sage);
+      background: var(--color-sage-soft);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-not-code {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-butter-ink);
+      background: var(--color-butter);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-icon-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 22px 12px;
+      border-radius: 18px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+    }
+
+    .hero-squircle {
+      width: 224px;
+      height: 224px;
+      border-radius: 52px;
+      object-fit: cover;
+      box-shadow: var(--shadow-modal);
+      border: 1px solid var(--color-border);
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--color-ink-primary);
+      margin-bottom: 5px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--color-ink-secondary);
+      min-height: 62px;
+    }
+
+    /* 홈 화면 + 사이드바 실사용 크기 비교 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .home-preview {
+      border-radius: 14px;
+      padding: 14px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--color-border);
+    }
+
+    .home-preview.light {
+      background: var(--color-bg-linen);
+      color: var(--color-ink-primary);
+    }
+
+    .home-preview.dark {
+      background: var(--color-ink-primary);
+      color: var(--color-surface-paper);
+      border-color: var(--color-ink-secondary);
+    }
+
+    .home-app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .home-app-name {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .sidebar-brand-mock {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-brand-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--color-border);
+    }
+
+    .mini-brand-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--color-ink-primary);
+    }
+
+    .mini-brand-sub {
+      font-size: 11px;
+      color: var(--color-ink-secondary);
+    }
+
+    /* 하단 홈 화면 비교 배너 */
+    .homescreen-dock-frame {
+      margin-top: 44px;
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-frame);
+      padding: 28px 36px;
+      box-shadow: var(--shadow-frame);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dock-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+      padding: 24px 28px;
+      border-radius: 20px;
+      background: var(--color-bg-linen);
+      border: 1px solid var(--color-border);
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dock-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: var(--shadow-frame);
+      border: 1px solid var(--color-border);
+    }
+
+    .dock-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-ink-primary);
+    }
+
+    .dock-sub {
+      font-size: 11.5px;
+      color: var(--color-ink-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="board-header" data-doan-id="icon-board-header">
+    <div>
+      <div class="kicker">제안 시안 · 코드 미반영 (not in code)</div>
+      <h1 class="title">글결 앱 아이콘 확장 시안 — 잉크병 + 새싹 + 만년필</h1>
+      <p class="desc">
+        기존 <strong>#4 잉크병과 자라는 새싹</strong>의 따뜻하고 차분한 수채 문구 감성을 그대로 유지하면서,
+        ‘만년필 필압·각도’ 정체성이 한눈에 드러나도록 <strong>만년필을 조합한 4가지 구도</strong>를 준비했습니다.
+      </p>
+    </div>
+
+    <div class="current-ref-box" data-doan-id="current-icon-ref">
+      <img class="current-ref-icon" src="../assets/icons/icon-4-ink-sprout.png" alt="현재 적용 아이콘" />
+      <div>
+        <div class="current-ref-label">현재 앱 적용 중</div>
+        <div class="current-ref-title">#4 잉크병과 새싹 (원본)</div>
+        <div class="current-ref-sub">기준 디자인 · 여기에 만년필을 더한 4종 비교</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FRAME 1: 5종 상세 비교 (신규 A+ 추가) -->
+  <section class="comparison-frame" data-doan-frame="ink-pen-4-options" data-doan-title="01. 잉크병 + 새싹 + 만년필 상세 비교 (신규 A+ 포함)" data-doan-implements="HanhoekNote/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png">
+    <div class="cards-grid">
+
+      <!-- 시안 A+ (NEW · 요청 반영 조합) -->
+      <article class="icon-card recommended" data-doan-id="option-a-plus">
+        <div class="card-top">
+          <span class="card-code">NEW · 시안 A+</span>
+          <span class="badge-not-code">not in code</span>
+        </div>
+        <div class="hero-icon-stage">
+          <img class="hero-squircle" src="../assets/icons/icon-4a-plus-ribbon.png" alt="시안 A+" />
+        </div>
+        <div>
+          <div class="card-title">A+. 기댄 만년필 + 잉크 곡선(결)</div>
+          <p class="card-desc">
+            시안 A의 안정적인 잉크병·새싹·기댄 만년필 구도에, 금촉 끝에서 흘러나오는 부드러운 세이지 잉크 곡선(‘결’)을 바닥에 더한 완성형 조합입니다.
+          </p>
+        </div>
+        <div class="preview-strip">
+          <div class="home-preview light">
+            <img class="home-app-icon" src="../assets/icons/icon-4a-plus-ribbon.png" alt="밝은 배경" />
+            <span class="home-app-name">글결</span>
+          </div>
+          <div class="home-preview dark">
+            <img class="home-app-icon" src="../assets/icons/icon-4a-plus-ribbon.png" alt="어두운 배경" />
+            <span class="home-app-name">Geulgyeol</span>
+          </div>
+        </div>
+        <div class="sidebar-brand-mock">
+          <img class="mini-brand-img" src="../assets/icons/icon-4a-plus-ribbon.png" alt="사이드바" />
+          <div>
+            <div class="mini-brand-name">글결</div>
+            <div class="mini-brand-sub">내 글씨의 결을 다듬는 노트</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 시안 A -->
+      <article class="icon-card" data-doan-id="option-a">
+        <div class="card-top">
+          <span class="card-code">시안 A</span>
+          <span class="badge-not-code">not in code</span>
+        </div>
+        <div class="hero-icon-stage">
+          <img class="hero-squircle" src="../assets/icons/icon-4a-resting-classic.png" alt="시안 A" />
+        </div>
+        <div>
+          <div class="card-title">A. 잉크병에 기댄 만년필</div>
+          <p class="card-desc">
+            기존 #4의 테라코타 뚜껑·새싹을 100% 유지하면서 오른쪽에 딥그린·골드 만년필을 기댄 가장 안정적인 삼각형 구도입니다.
+          </p>
+        </div>
+        <div class="preview-strip">
+          <div class="home-preview light">
+            <img class="home-app-icon" src="../assets/icons/icon-4a-resting-classic.png" alt="밝은 배경" />
+            <span class="home-app-name">글결</span>
+          </div>
+          <div class="home-preview dark">
+            <img class="home-app-icon" src="../assets/icons/icon-4a-resting-classic.png" alt="어두운 배경" />
+            <span class="home-app-name">Geulgyeol</span>
+          </div>
+        </div>
+        <div class="sidebar-brand-mock">
+          <img class="mini-brand-img" src="../assets/icons/icon-4a-resting-classic.png" alt="사이드바" />
+          <div>
+            <div class="mini-brand-name">글결</div>
+            <div class="mini-brand-sub">내 글씨의 결을 다듬는 노트</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 시안 B -->
+      <article class="icon-card" data-doan-id="option-b">
+        <div class="card-top">
+          <span class="card-code">시안 B</span>
+          <span class="badge-not-code">not in code</span>
+        </div>
+        <div class="hero-icon-stage">
+          <img class="hero-squircle" src="../assets/icons/icon-4b-dipped-pen.png" alt="시안 B" />
+        </div>
+        <div>
+          <div class="card-title">B. 잉크를 찍는 만년필 &amp; 새싹</div>
+          <p class="card-desc">
+            열린 잉크병 입구에 아이보리·그린 만년필 촉이 잉크 한 방울을 머금고, 그 옆으로 새싹이 자라나는 서정적인 스토리텔링 구도입니다.
+          </p>
+        </div>
+        <div class="preview-strip">
+          <div class="home-preview light">
+            <img class="home-app-icon" src="../assets/icons/icon-4b-dipped-pen.png" alt="밝은 배경" />
+            <span class="home-app-name">글결</span>
+          </div>
+          <div class="home-preview dark">
+            <img class="home-app-icon" src="../assets/icons/icon-4b-dipped-pen.png" alt="어두운 배경" />
+            <span class="home-app-name">Geulgyeol</span>
+          </div>
+        </div>
+        <div class="sidebar-brand-mock">
+          <img class="mini-brand-img" src="../assets/icons/icon-4b-dipped-pen.png" alt="사이드바" />
+          <div>
+            <div class="mini-brand-name">글결</div>
+            <div class="mini-brand-sub">내 글씨의 결을 다듬는 노트</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 시안 C -->
+      <article class="icon-card" data-doan-id="option-c">
+        <div class="card-top">
+          <span class="card-code">시안 C</span>
+          <span class="badge-not-code">not in code</span>
+        </div>
+        <div class="hero-icon-stage">
+          <img class="hero-squircle" src="../assets/icons/icon-4c-cozy-desk.png" alt="시안 C" />
+        </div>
+        <div>
+          <div class="card-title">C. 책상 위 만년필과 잉크 결</div>
+          <p class="card-desc">
+            잉크병 앞에 만년필이 편안히 놓여 있고, 펜촉 끝으로 부드러운 잉크 곡선(‘결’)이 이어져 ‘글결’ 이름과 자연스럽게 연결됩니다.
+          </p>
+        </div>
+        <div class="preview-strip">
+          <div class="home-preview light">
+            <img class="home-app-icon" src="../assets/icons/icon-4c-cozy-desk.png" alt="밝은 배경" />
+            <span class="home-app-name">글결</span>
+          </div>
+          <div class="home-preview dark">
+            <img class="home-app-icon" src="../assets/icons/icon-4c-cozy-desk.png" alt="어두운 배경" />
+            <span class="home-app-name">Geulgyeol</span>
+          </div>
+        </div>
+        <div class="sidebar-brand-mock">
+          <img class="mini-brand-img" src="../assets/icons/icon-4c-cozy-desk.png" alt="사이드바" />
+          <div>
+            <div class="mini-brand-name">글결</div>
+            <div class="mini-brand-sub">내 글씨의 결을 다듬는 노트</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 시안 D -->
+      <article class="icon-card" data-doan-id="option-d">
+        <div class="card-top">
+          <span class="card-code">시안 D</span>
+          <span class="badge-not-code">not in code</span>
+        </div>
+        <div class="hero-icon-stage">
+          <img class="hero-squircle" src="../assets/icons/icon-4d-deep-sage.png" alt="시안 D" />
+        </div>
+        <div>
+          <div class="card-title">D. 딥 세이지 미니멀 엠블럼</div>
+          <p class="card-desc">
+            깊은 포레스트 그린 배경 위에 크림·골드 실루엣으로 정리한 모던 앱스토어 스타일. 작은 크기에서도 가장 선명하게 눈에 띕니다.
+          </p>
+        </div>
+        <div class="preview-strip">
+          <div class="home-preview light">
+            <img class="home-app-icon" src="../assets/icons/icon-4d-deep-sage.png" alt="밝은 배경" />
+            <span class="home-app-name">글결</span>
+          </div>
+          <div class="home-preview dark">
+            <img class="home-app-icon" src="../assets/icons/icon-4d-deep-sage.png" alt="어두운 배경" />
+            <span class="home-app-name">Geulgyeol</span>
+          </div>
+        </div>
+        <div class="sidebar-brand-mock">
+          <img class="mini-brand-img" src="../assets/icons/icon-4d-deep-sage.png" alt="사이드바" />
+          <div>
+            <div class="mini-brand-name">글결</div>
+            <div class="mini-brand-sub">내 글씨의 결을 다듬는 노트</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- FRAME 2: 원본 vs 4종 나란히 크기 비교 -->
+  <section class="homescreen-dock-frame" data-doan-frame="ink-pen-dock-compare" data-doan-title="02. 원본(#4) vs 신규 4종 한눈에 비교">
+    <div class="dock-header">
+      <div>
+        <div class="card-title" style="margin-bottom: 2px;">iPad 홈 화면 실사이즈 나란히 비교</div>
+        <div class="current-ref-sub">왼쪽 현재 아이콘(#4 원본)과 A·B·C·D를 같은 크기로 놓고 시인성을 비교해 보세요</div>
+      </div>
+      <span class="badge-not-code">제안 시안 · 코드 미반영</span>
+    </div>
+
+    <div class="dock-row">
+      <div class="dock-item">
+        <img class="dock-icon" src="../assets/icons/icon-4-ink-sprout.png" alt="현재" />
+        <div class="dock-label">현재 (#4 원본)</div>
+        <div class="dock-sub">잉크병 + 새싹</div>
+      </div>
+      <div class="dock-item">
+        <img class="dock-icon" src="../assets/icons/icon-4a-plus-ribbon.png" alt="시안 A+" />
+        <div class="dock-label">시안 A+ (NEW)</div>
+        <div class="dock-sub">기댄 만년필 + 결</div>
+      </div>
+      <div class="dock-item">
+        <img class="dock-icon" src="../assets/icons/icon-4a-resting-classic.png" alt="시안 A" />
+        <div class="dock-label">시안 A</div>
+        <div class="dock-sub">기댄 만년필</div>
+      </div>
+      <div class="dock-item">
+        <img class="dock-icon" src="../assets/icons/icon-4b-dipped-pen.png" alt="시안 B" />
+        <div class="dock-label">시안 B</div>
+        <div class="dock-sub">잉크 찍는 펜촉</div>
+      </div>
+      <div class="dock-item">
+        <img class="dock-icon" src="../assets/icons/icon-4c-cozy-desk.png" alt="시안 C" />
+        <div class="dock-label">시안 C</div>
+        <div class="dock-sub">앞에 놓인 펜 + 결</div>
+      </div>
+      <div class="dock-item">
+        <img class="dock-icon" src="../assets/icons/icon-4d-deep-sage.png" alt="시안 D" />
+        <div class="dock-label">시안 D</div>
+        <div class="dock-sub">딥 세이지 미니멀</div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

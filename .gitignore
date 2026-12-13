@@ -16,3 +16,7 @@ build/
 .env
 .env.*
 !.env.example
+
+# App Store screenshots and review videos (kept locally)
+store/screenshots/
+store/review-videos/

@@ -20,9 +20,11 @@ struct L10n {
     var navHome: String { t("홈 · 오늘의 필사", "Home · Daily Practice") }
     var navBasics: String { t("기초 획 · 자모 · 알파벳", "Basics · Letterforms") }
     var navSentences: String { t("속담 · 명언 · 시구", "Proverbs · Quotes · Poetry") }
+    var navLongform: String { t("긴 글 필사 · 시 · 산문", "Long-Form · Poetry & Prose") }
     var navCustom: String { t("내 문장 자유 연습", "Custom Sentence") }
     var navHistory: String { t("연습 기록 갤러리", "Practice Gallery") }
     var navFonts: String { t("글꼴 관리", "Font Library") }
+    var navAbout: String { t("앱 정보", "About") }
 
     // 언어 토글
     var practiceKoreanLabel: String { t("한글 연습", "Korean (한글)") }

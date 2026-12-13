@@ -361,7 +361,9 @@ struct PracticeSidebarWidgets: View {
     }
 }
 
-/// 세로(Portrait) 화면 상단 2단 퀵 컨트롤 바
+/// 세로(Portrait) · 좁은 창 화면 상단 퀵 컨트롤 바
+/// - 넓은 폭: 2줄 (문장 · 버튼 / 크기 · 투명도 · 연습지 · 글꼴)
+/// - 좁은 폭(Slide Over · 1/3 Split View): 버튼 · 문장 · 슬라이더 · 메뉴를 줄마다 나눠 쌓는다
 struct PortraitTopControlBar: View {
     @ObservedObject var store: PracticeStore
     @ObservedObject var fontManager: FontManager
@@ -375,161 +377,236 @@ struct PortraitTopControlBar: View {
     private var activeFont: PracticeFont { fontManager.selectedFont(for: store.practiceLanguage) }
 
     var body: some View {
+        Group {
+            if metrics.isCompactWidth {
+                compactBody
+            } else {
+                regularBody
+            }
+        }
+        .paperCard(radius: Theme.radiusWidget, padding: metrics.isCompactWidth ? 12 : 14)
+    }
+
+    private var regularBody: some View {
         VStack(spacing: 10) {
             HStack(spacing: 8) {
-                Button(action: onGoHome) {
-                    HStack(spacing: 3) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 12, weight: .bold))
-                        Text(l10n.backShort)
-                            .font(.system(size: 13, weight: .bold))
-                    }
-                    .foregroundStyle(Theme.inkSecondary)
-                }
-                .buttonStyle(.plain)
-
+                backButton
                 PracticeLanguageSwitcher(store: store, compact: true)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(store.currentItem.text)
-                        .font(.system(size: 13.5, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .lineLimit(1)
-                    if let source = store.currentItem.source {
-                        PracticeAttributionView(source: source, isLink: true)
-                    }
-                }
-
+                titleBlock
                 Spacer(minLength: 4)
-
-                Button(action: onOpenSentencePicker) {
-                    Text(l10n.editPromptShort)
-                        .font(.system(size: 11.5, weight: .bold))
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                        .foregroundStyle(Theme.inkPrimary)
-                        .padding(.horizontal, 9)
-                        .frame(height: 30)
-                        .background(Theme.surfaceCard)
-                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-
-                Button {
-                    store.isCompareOverlayOn.toggle()
-                } label: {
-                    Text(store.isCompareOverlayOn ? l10n.overlayOn : l10n.overlayOff)
-                        .font(.system(size: 11.5, weight: .bold))
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                        .foregroundStyle(store.isCompareOverlayOn ? Theme.coral : Theme.inkPrimary)
-                        .padding(.horizontal, 9)
-                        .frame(height: 30)
-                        .background(store.isCompareOverlayOn ? Theme.coralSoft : Theme.surfaceCard)
-                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                .stroke(store.isCompareOverlayOn ? Theme.coralBorder : Theme.borderStrong, lineWidth: 1)
-                        )
-                }
-                .buttonStyle(.plain)
-
-                Button(action: onClearCanvas) {
-                    Image(systemName: "arrow.counterclockwise")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .frame(width: 30, height: 30)
-                        .background(Theme.surfaceCard)
-                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
+                editButton
+                overlayButton(iconOnly: false)
+                clearButton
             }
 
             Divider().overlay(Theme.border)
 
             HStack(spacing: metrics.isMini ? 8 : 12) {
-                HStack(spacing: 5) {
-                    Text(l10n.fontSizeShort)
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .fixedSize()
-                    Slider(value: $store.fontSize, in: 24...64, step: 1)
-                        .frame(width: metrics.portraitSliderWidth)
-                        .tint(Theme.sage)
-                    Text("\(Int(store.fontSize))pt")
-                        .font(.system(size: 12, weight: .heavy).monospacedDigit())
-                        .foregroundStyle(Theme.sage)
-                        .fixedSize()
-                }
-
-                HStack(spacing: 5) {
-                    Text(l10n.guideOpacityShort)
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(Theme.inkSecondary)
-                        .fixedSize()
-                    Slider(value: $store.guideOpacity, in: 0.08...0.60, step: 0.02)
-                        .frame(width: metrics.portraitOpacitySliderWidth)
-                        .tint(Theme.sage)
-                    Text("\(Int(store.guideOpacity * 100))%")
-                        .font(.system(size: 12, weight: .bold).monospacedDigit())
-                        .foregroundStyle(Theme.inkPrimary)
-                        .fixedSize()
-                }
-
+                fontSizeControl
+                opacityControl
                 Spacer(minLength: 4)
-
-                Menu {
-                    ForEach(PaperLayoutMode.allCases) { mode in
-                        Button {
-                            store.paperMode = mode
-                        } label: {
-                            Label(
-                                l10n.paperModeName(mode, practiceLanguage: store.practiceLanguage),
-                                systemImage: store.paperMode == mode ? "checkmark" : ""
-                            )
-                        }
-                    }
-                    Divider()
-                    ForEach(GuideFlowMode.allCases) { flow in
-                        Button {
-                            store.guideFlowMode = flow
-                        } label: {
-                            Label(
-                                l10n.guideFlowName(flow),
-                                systemImage: store.guideFlowMode == flow ? "checkmark" : ""
-                            )
-                        }
-                    }
-                } label: {
-                    Text("\(l10n.paperModeName(store.paperMode, practiceLanguage: store.practiceLanguage)) ▾")
-                        .font(.system(size: 11, weight: .bold))
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                        .foregroundStyle(Theme.sage)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 6)
-                        .background(Theme.sageSoft)
-                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Theme.sage, lineWidth: 1))
-                }
-
-                Button(action: onOpenFontManager) {
-                    Text("\(activeFont.displayName) ▾")
-                        .font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .lineLimit(1)
-                        .frame(maxWidth: metrics.isMini ? 104 : 150)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 6)
-                        .background(Theme.surfaceSoft)
-                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Theme.border, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
+                paperMenu
+                fontButton(maxWidth: metrics.isMini ? 104 : 150)
             }
         }
-        .paperCard(radius: Theme.radiusWidget, padding: 14)
+    }
+
+    private var compactBody: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                backButton
+                PracticeLanguageSwitcher(store: store, compact: true)
+                    .fixedSize()
+                Spacer(minLength: 4)
+                editButton
+                overlayButton(iconOnly: true)
+                clearButton
+            }
+
+            titleBlock
+
+            Divider().overlay(Theme.border)
+
+            fontSizeControl
+            opacityControl
+
+            HStack(spacing: 8) {
+                paperMenu
+                fontButton(maxWidth: .infinity)
+            }
+        }
+    }
+
+    private var backButton: some View {
+        Button(action: onGoHome) {
+            HStack(spacing: 3) {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 12, weight: .bold))
+                Text(l10n.backShort)
+                    .font(.system(size: 13, weight: .bold))
+                    .lineLimit(1)
+                    .fixedSize()
+            }
+            .foregroundStyle(Theme.inkSecondary)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(store.currentItem.text)
+                .font(.system(size: 13.5, weight: .bold))
+                .foregroundStyle(Theme.inkPrimary)
+                .lineLimit(metrics.isCompactWidth ? 2 : 1)
+            if let source = store.currentItem.source {
+                PracticeAttributionView(source: source, isLink: true)
+            }
+        }
+    }
+
+    private var editButton: some View {
+        Button(action: onOpenSentencePicker) {
+            Text(l10n.editPromptShort)
+                .font(.system(size: 11.5, weight: .bold))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .foregroundStyle(Theme.inkPrimary)
+                .padding(.horizontal, 9)
+                .frame(height: 30)
+                .background(Theme.surfaceCard)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func overlayButton(iconOnly: Bool) -> some View {
+        Button {
+            store.isCompareOverlayOn.toggle()
+        } label: {
+            Group {
+                if iconOnly {
+                    Image(systemName: store.isCompareOverlayOn ? "eye.fill" : "eye")
+                        .font(.system(size: 12, weight: .bold))
+                        .frame(width: 30, height: 30)
+                } else {
+                    Text(store.isCompareOverlayOn ? l10n.overlayOn : l10n.overlayOff)
+                        .font(.system(size: 11.5, weight: .bold))
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .padding(.horizontal, 9)
+                        .frame(height: 30)
+                }
+            }
+            .foregroundStyle(store.isCompareOverlayOn ? Theme.coral : Theme.inkPrimary)
+            .background(store.isCompareOverlayOn ? Theme.coralSoft : Theme.surfaceCard)
+            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .stroke(store.isCompareOverlayOn ? Theme.coralBorder : Theme.borderStrong, lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(store.isCompareOverlayOn ? l10n.overlayOn : l10n.overlayOff)
+    }
+
+    private var clearButton: some View {
+        Button(action: onClearCanvas) {
+            Image(systemName: "arrow.counterclockwise")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Theme.inkPrimary)
+                .frame(width: 30, height: 30)
+                .background(Theme.surfaceCard)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(l10n.clearCanvas)
+    }
+
+    /// 좁은 폭에서는 슬라이더가 줄 전체를 쓴다
+    private var fontSizeControl: some View {
+        HStack(spacing: 5) {
+            Text(l10n.fontSizeShort)
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Theme.inkPrimary)
+                .fixedSize()
+            Slider(value: $store.fontSize, in: 24...64, step: 1)
+                .frame(width: metrics.isCompactWidth ? nil : metrics.portraitSliderWidth)
+                .tint(Theme.sage)
+            Text("\(Int(store.fontSize))pt")
+                .font(.system(size: 12, weight: .heavy).monospacedDigit())
+                .foregroundStyle(Theme.sage)
+                .fixedSize()
+        }
+    }
+
+    private var opacityControl: some View {
+        HStack(spacing: 5) {
+            Text(l10n.guideOpacityShort)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(Theme.inkSecondary)
+                .fixedSize()
+            Slider(value: $store.guideOpacity, in: 0.08...0.60, step: 0.02)
+                .frame(width: metrics.isCompactWidth ? nil : metrics.portraitOpacitySliderWidth)
+                .tint(Theme.sage)
+            Text("\(Int(store.guideOpacity * 100))%")
+                .font(.system(size: 12, weight: .bold).monospacedDigit())
+                .foregroundStyle(Theme.inkPrimary)
+                .fixedSize()
+        }
+    }
+
+    private var paperMenu: some View {
+        Menu {
+            ForEach(PaperLayoutMode.allCases) { mode in
+                Button {
+                    store.paperMode = mode
+                } label: {
+                    Label(
+                        l10n.paperModeName(mode, practiceLanguage: store.practiceLanguage),
+                        systemImage: store.paperMode == mode ? "checkmark" : ""
+                    )
+                }
+            }
+            Divider()
+            ForEach(GuideFlowMode.allCases) { flow in
+                Button {
+                    store.guideFlowMode = flow
+                } label: {
+                    Label(
+                        l10n.guideFlowName(flow),
+                        systemImage: store.guideFlowMode == flow ? "checkmark" : ""
+                    )
+                }
+            }
+        } label: {
+            Text("\(l10n.paperModeName(store.paperMode, practiceLanguage: store.practiceLanguage)) ▾")
+                .font(.system(size: 11, weight: .bold))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .foregroundStyle(Theme.sage)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 6)
+                .background(Theme.sageSoft)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Theme.sage, lineWidth: 1))
+        }
+    }
+
+    private func fontButton(maxWidth: CGFloat) -> some View {
+        Button(action: onOpenFontManager) {
+            Text("\(activeFont.displayName) ▾")
+                .font(.system(size: 11, weight: .bold))
+                .foregroundStyle(Theme.inkPrimary)
+                .lineLimit(1)
+                .frame(maxWidth: maxWidth)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 6)
+                .background(Theme.surfaceSoft)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Theme.border, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
     }
 }

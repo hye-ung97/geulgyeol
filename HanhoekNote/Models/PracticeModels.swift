@@ -41,6 +41,8 @@ enum AppSection: String, CaseIterable, Identifiable {
     case home
     case basics
     case sentences
+    case longform
+    case longformPractice
     case practice
     case history
 

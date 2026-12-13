@@ -6,6 +6,7 @@ struct CustomTextSheetView: View {
     @ObservedObject var fontManager: FontManager
     var onApplied: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.windowSize) private var windowSize
 
     @State private var selectedTab: PracticeCategory = .custom
     @State private var inputText: String = ""
@@ -51,7 +52,37 @@ struct CustomTextSheetView: View {
             .padding(.bottom, 12)
             .overlay(alignment: .bottom) { Divider().overlay(Theme.border) }
 
-            // 탭 + 현재 연습 언어 스위처
+            // 탭 + 현재 연습 언어 스위처 (좁은 창: 탭은 가로로 밀어 보고 스위처는 아래 줄)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    categoryTabs
+                    Spacer()
+                    PracticeLanguageSwitcher(store: store, compact: true)
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        categoryTabs
+                    }
+                    PracticeLanguageSwitcher(store: store, compact: true)
+                        .fixedSize()
+                }
+            }
+
+            if selectedTab == .custom {
+                customInputBody
+            } else {
+                presetListBody
+            }
+        }
+        .padding(windowSize.isCompactWindow ? 16 : 28)
+        .background(Theme.surfacePaper)
+        .onAppear {
+            inputText = store.currentItem.text
+            pickedChars = store.currentItem.focusCharacters
+        }
+    }
+
+    private var categoryTabs: some View {
             HStack(spacing: 8) {
                 ForEach([PracticeCategory.custom, .basics, .batchim, .sentences]) { cat in
                     let active = selectedTab == cat
@@ -60,6 +91,8 @@ struct CustomTextSheetView: View {
                     } label: {
                         Text(l10n.categoryName(cat, practiceLanguage: store.practiceLanguage))
                             .font(.system(size: 12, weight: .bold))
+                            .lineLimit(1)
+                            .fixedSize()
                             .foregroundStyle(active ? Theme.sage : Theme.inkSecondary)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
@@ -72,22 +105,7 @@ struct CustomTextSheetView: View {
                     }
                     .buttonStyle(.plain)
                 }
-                Spacer()
-                PracticeLanguageSwitcher(store: store, compact: true)
             }
-
-            if selectedTab == .custom {
-                customInputBody
-            } else {
-                presetListBody
-            }
-        }
-        .padding(28)
-        .background(Theme.surfacePaper)
-        .onAppear {
-            inputText = store.currentItem.text
-            pickedChars = store.currentItem.focusCharacters
-        }
     }
 
     private var customInputBody: some View {
@@ -168,11 +186,31 @@ struct CustomTextSheetView: View {
 
             Spacer()
 
-            HStack {
-                Text(l10n.customAutoSaveHint)
-                    .font(.system(size: 12))
-                    .foregroundStyle(Theme.inkSecondary)
-                Spacer()
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    Text(l10n.customAutoSaveHint)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Theme.inkSecondary)
+                        .fixedSize()
+                    Spacer()
+                    bottomButtons
+                }
+                VStack(alignment: .trailing, spacing: 10) {
+                    Text(l10n.customAutoSaveHint)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Theme.inkSecondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    bottomButtons
+                }
+            }
+            .padding(.top, 12)
+            .overlay(alignment: .top) { Divider().overlay(Theme.border) }
+        }
+    }
+
+    private var bottomButtons: some View {
+            HStack(spacing: 8) {
                 Button(l10n.cancel) { dismiss() }
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Theme.inkPrimary)
@@ -190,6 +228,8 @@ struct CustomTextSheetView: View {
                 } label: {
                     Text(l10n.applyCustomCTA)
                         .font(.system(size: 13, weight: .bold))
+                        .lineLimit(1)
+                        .fixedSize()
                         .foregroundStyle(Theme.surfacePaper)
                         .padding(.horizontal, 18)
                         .frame(height: 38)
@@ -199,9 +239,6 @@ struct CustomTextSheetView: View {
                 .buttonStyle(.plain)
                 .disabled(inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
-            .padding(.top, 12)
-            .overlay(alignment: .top) { Divider().overlay(Theme.border) }
-        }
     }
 
     private var presetListBody: some View {

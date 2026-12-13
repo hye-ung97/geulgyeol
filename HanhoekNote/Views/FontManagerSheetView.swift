@@ -7,6 +7,7 @@ struct FontManagerSheetView: View {
     @ObservedObject var fontManager: FontManager
     var previewText: String
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.windowSize) private var windowSize
 
     @State private var browsingLanguage: PracticeLanguage = .korean
     @State private var isShowingImporter = false
@@ -33,74 +34,32 @@ struct FontManagerSheetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            // 헤더
-            HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(l10n.fontSheetTitle)
-                        .font(.system(size: 19, weight: .heavy))
-                        .foregroundStyle(Theme.inkPrimary)
-                    Text(l10n.fontSheetSub)
-                        .font(.system(size: 12))
-                        .foregroundStyle(Theme.inkSecondary)
+            // 헤더 (좁은 창: 제목 아래에 버튼 줄)
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    sheetTitleBlock
+                    Spacer()
+                    headerButtons
                 }
-                Spacer()
-                HStack(spacing: 8) {
-                    Button {
-                        isShowingImporter = true
-                    } label: {
-                        Text(l10n.importFontCTA)
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(Theme.surfacePaper)
-                            .padding(.horizontal, 14)
-                            .frame(height: 34)
-                            .background(Theme.sage)
-                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-
-                    Button(l10n.close) { dismiss() }
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .padding(.horizontal, 14)
-                        .frame(height: 34)
-                        .background(Theme.surfaceCard)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
-                        .buttonStyle(.plain)
+                VStack(alignment: .leading, spacing: 12) {
+                    sheetTitleBlock
+                    headerButtons
                 }
             }
             .padding(.bottom, 12)
             .overlay(alignment: .bottom) { Divider().overlay(Theme.border) }
 
-            // 언어 탭 + 미리보기 문장 바
-            HStack(spacing: 12) {
-                HStack(spacing: 4) {
-                    languageTab(.korean, label: l10n.t("한글 (\(fontManager.koreanBundledFonts.count))", "Korean (\(fontManager.koreanBundledFonts.count))"))
-                    languageTab(.english, label: "English (\(fontManager.englishBundledFonts.count))")
+            // 언어 탭 + 미리보기 문장 바 (좁은 창: 위아래로)
+            if windowSize.isCompactWindow {
+                VStack(alignment: .leading, spacing: 10) {
+                    languageTabs
+                    previewBar
                 }
-                .padding(3)
-                .background(Theme.surfaceSoft)
-                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(Theme.border, lineWidth: 1))
-
-                HStack {
-                    Text(l10n.previewLabel)
-                        .font(.system(size: 12))
-                        .foregroundStyle(Theme.inkSecondary)
-                    Text(effectivePreviewText)
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Theme.inkPrimary)
-                        .lineLimit(1)
-                    Spacer()
-                    Text(l10n.liveApplyBadge)
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(Theme.sage)
+            } else {
+                HStack(spacing: 12) {
+                    languageTabs
+                    previewBar
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 9)
-                .background(Theme.surfaceSoft)
-                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(Theme.border, lineWidth: 1))
             }
 
             if let errorMsg = fontManager.lastErrorMessage {
@@ -121,7 +80,7 @@ struct FontManagerSheetView: View {
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(Theme.inkSecondary)
 
-                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: windowSize.isCompactWindow ? 1 : 2), spacing: 12) {
                             ForEach(bundled) { font in
                                 fontCard(font)
                             }
@@ -202,7 +161,7 @@ struct FontManagerSheetView: View {
                 }
             }
         }
-        .padding(28)
+        .padding(windowSize.isCompactWindow ? 16 : 28)
         .background(Theme.surfacePaper)
         .onAppear {
             browsingLanguage = store.practiceLanguage
@@ -236,6 +195,81 @@ struct FontManagerSheetView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+
+    private var sheetTitleBlock: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(l10n.fontSheetTitle)
+                .font(.system(size: 19, weight: .heavy))
+                .foregroundStyle(Theme.inkPrimary)
+            Text(l10n.fontSheetSub)
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var headerButtons: some View {
+        HStack(spacing: 8) {
+            Button {
+                isShowingImporter = true
+            } label: {
+                Text(l10n.importFontCTA)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Theme.surfacePaper)
+                    .padding(.horizontal, 14)
+                    .frame(height: 34)
+                    .background(Theme.sage)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            }
+            .buttonStyle(.plain)
+
+            Button(l10n.close) { dismiss() }
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Theme.inkPrimary)
+                .padding(.horizontal, 14)
+                .frame(height: 34)
+                .background(Theme.surfaceCard)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.borderStrong, lineWidth: 1))
+                .buttonStyle(.plain)
+        }
+    }
+
+    private var languageTabs: some View {
+        HStack(spacing: 4) {
+            languageTab(.korean, label: l10n.t("한글 (\(fontManager.koreanBundledFonts.count))", "Korean (\(fontManager.koreanBundledFonts.count))"))
+            languageTab(.english, label: "English (\(fontManager.englishBundledFonts.count))")
+        }
+        .padding(3)
+        .background(Theme.surfaceSoft)
+        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(Theme.border, lineWidth: 1))
+    }
+
+    private var previewBar: some View {
+        HStack {
+            Text(l10n.previewLabel)
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.inkSecondary)
+                .fixedSize()
+            Text(effectivePreviewText)
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Theme.inkPrimary)
+                .lineLimit(1)
+            Spacer()
+            Text(l10n.liveApplyBadge)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(Theme.sage)
+                .fixedSize()
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
+        .background(Theme.surfaceSoft)
+        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(Theme.border, lineWidth: 1))
     }
 
     private func fontCard(_ font: PracticeFont) -> some View {

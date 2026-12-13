@@ -1,0 +1,80 @@
+# 글결 1.0 출시 체크리스트
+
+등록할 글은 [listing.md](listing.md)에 있어요. 위에서부터 차례로 진행해요.
+
+## 1. 앱 설정 (끝남)
+
+- [x] **iPad 전용**: `TARGETED_DEVICE_FAMILY = 2`. iPhone에서는 홈 화면이 오른쪽으로 잘리고 버튼 글자가 세로로 깨져서 1.0에서는 뺐어요. iPhone 지원은 나중에 업데이트로 더할 수 있어요.
+- [x] **번들 ID**: `com.hanhoek.note.hyung` → `app.geulgyeol.ios` (멍타임 `app.mongtime.ios`와 같은 형식). 예전 ID로 설치한 개발용 앱의 기록은 새 앱으로 넘어오지 않아요.
+- [x] **개인정보 매니페스트** `HanhoekNote/PrivacyInfo.xcprivacy`: 추적 없음, 수집 데이터 없음, UserDefaults 사용 사유 `CA92.1`(앱 자체 설정 저장).
+- [x] **수출 규정**: Info.plist `ITSAppUsesNonExemptEncryption = NO`. 업로드할 때마다 암호화 질문을 받지 않아요.
+- [x] **버전**: Info.plist가 빌드 설정의 `MARKETING_VERSION`(1.0) · `CURRENT_PROJECT_VERSION`(1)을 따라요. 다시 올릴 때마다 Xcode의 Build 숫자를 하나씩 올려요.
+- [x] **앱 정보 화면** (`Views/AppInfoSheetView.swift`): 개인정보 처리방침 · 지원 · 문의 메일 · 글귀 출처 · 글꼴 라이선스. 심사 지침 5.1.1에 따라 앱 안에서도 개인정보 처리방침에 갈 수 있어야 해요. 가로는 사이드바의 ‘앱 정보’, 세로는 홈 상단 ⓘ 버튼.
+- [x] **글꼴 라이선스**: 21종 모두 SIL OFL 1.1(파일 안의 메타데이터로 확인). `Resources/Fonts/OFL.txt`에 21종 저작권 표시를 모두 적었어요(전에는 고운바탕만 있었어요).
+- [x] **글귀 저작권**: Robert Frost 「Stopping by Woods」(1923)는 미국에서는 저작권이 끝났지만 작가가 1963년에 사망해서 한국 · EU에서는 2033년까지 보호돼요. 셰익스피어 소네트 18번으로 바꿨어요. 나머지 한국 작가(윤동주 · 이효석 · 김유정 · 이육사 · 김영랑 · 김소월 · 정지용)는 모두 1950년이나 그 전에 사망해서 보호 기간이 끝났고, 영어 작품(셰익스피어 · 워즈워스 · 에머슨 · 소로 · 디킨슨)은 모두 1900년 이전 작품이에요.
+- [x] **번역문 다시 쓰기**: 『논어』 · 『도덕경』 · 에머슨 문장 5개를 출처가 분명하지 않은 번역 대신 원문에서 새로 옮겼어요. 출처가 불분명한 영어 명언 하나는 소로 『월든』의 "Simplify, simplify."로 바꿨어요. 근거는 [docs/content-sources.md](../docs/content-sources.md).
+- [x] **좁은 창 대응**: Split View · Slide Over · 창 크기 조절로 좁아진 창(320pt까지)에서도 화면이 깨지지 않아요. 사이드바는 가로 1000pt 이상인 창에서만 써요. 시뮬레이터에서 320 · 375 · 507 · 600 · 744 · 834pt 폭, 800×600 · 1000×700 창으로 확인했어요.
+- [x] Release 빌드: 경고 없이 성공 (Xcode 27.2).
+
+## 2. 웹페이지 (개인정보 처리방침 · 지원)
+
+`site/`의 `index.html` · `privacy.html` · `support.html`을 GitHub Actions(`.github/workflows/pages.yml`)가 GitHub Pages에 올려요. 멍타임과 같은 방식이에요.
+
+- [ ] 저장소를 공개로 전환 (비공개 저장소에서는 유료 플랜이어야 Pages를 쓸 수 있어요)
+  `gh repo edit hye-ung97/geulgyeol --visibility public --accept-visibility-change-consequences`
+- [ ] Pages 소스를 GitHub Actions로 설정
+  `gh api -X POST repos/hye-ung97/geulgyeol/pages -f build_type=workflow`
+- [ ] `main`에 푸시한 뒤 아래 세 주소가 열리는지 확인
+  - https://hye-ung97.github.io/geulgyeol/
+  - https://hye-ung97.github.io/geulgyeol/privacy.html
+  - https://hye-ung97.github.io/geulgyeol/support.html
+
+## 3. App Store Connect
+
+- [ ] **신규 앱**: 플랫폼 iOS · 이름 `글결` · 기본 언어 한국어 · 번들 ID `app.geulgyeol.ios` · SKU `geulgyeol-ios` · 사용자 액세스 전체.
+  번들 ID가 목록에 없으면 먼저 [Identifiers](https://developer.apple.com/account/resources/identifiers/list)에서 등록하거나, Xcode에서 한 번 아카이브하면 자동 서명이 등록해 줘요.
+  ‘글결’이라는 이름을 이미 다른 앱이 쓰고 있으면 여기서 막혀요. 그때는 listing.md의 대체 이름을 써요.
+- [ ] **앱 정보**: 부제, 카테고리(교육 / 라이프스타일), 개인정보 처리방침 URL, 영어(미국) 현지화 추가.
+- [ ] **앱이 수집하는 개인정보**: ‘데이터를 수집하지 않음’.
+- [ ] **연령 등급** 설문: 모든 항목 ‘없음’ → 4+.
+- [ ] **가격 및 사용 가능 여부**: 무료, 출시 국가(EU 제외 또는 DSA 거래자 정보 제출).
+- [ ] **버전 1.0**: 프로모션 텍스트 · 설명 · 키워드 · 지원 URL · 마케팅 URL · 저작권 (listing.md에서 복사).
+
+## 4. 스크린샷 (iPad 13형)
+
+2064×2752(세로) 또는 2752×2064(가로) PNG, 1~10장. 13형 시뮬레이터(iPad Pro 13-inch)에서 찍으면 그대로 이 크기예요. 실제 기기 13형 iPad에서 찍어도 같아요.
+심사 지침 2.3.3: 실제로 앱을 쓰는 화면이어야 해요(타이틀 화면이나 스플래시만 있으면 안 돼요). 획이 들어간 연습 화면이 잘 보이게 찍어요.
+
+추천 순서:
+1. 연습 화면: 오늘의 문장을 Apple Pencil로 쓰고 있는 모습
+2. 긴 글 필사: 「별 헤는 밤」 같은 시를 한 연 쓰는 중
+3. 홈: 오늘의 5분 필사와 추천 코스
+4. 기초 획 · 받침 균형 코스 목록
+5. 글꼴 관리: 한글 13종 · 영문 8종 미리보기
+6. 연습 기록 갤러리: 전/후 비교
+7. 영어 모드: 4선 가이드와 필기체
+
+## 5. 업로드와 실기기 테스트
+
+- [ ] 변경 사항 커밋 · 푸시
+- [ ] Xcode → 대상 ‘Any iOS Device (arm64)’ → Product → Archive → Distribute App → App Store Connect → Upload
+- [ ] TestFlight 내부 테스트로 **실제 iPad**에 설치해서 확인:
+  - [ ] Apple Pencil 필기 · 필압, 손바닥 터치 무시 켜고 끄기, 손가락 입력
+  - [ ] 가로 · 세로 회전, iPad mini 크기부터 13형까지
+  - [ ] **창 크기 줄이기**(Split View · Slide Over · 창 크기 조절): 시뮬레이터에서는 확인했어요. 실제 iPad에서 창을 좁혔다 넓혔다 하며 필기 중인 획과 시트가 그대로인지 봐요.
+  - [ ] 기록 저장 → 기록 갤러리 → ‘사진 앱에 저장’ 권한 팝업과 저장
+  - [ ] 파일 앱에서 .ttf · .otf 글꼴 가져오기, 지우기
+  - [ ] 긴 글 필사 진행 상황이 앱을 다시 열어도 남는지
+  - [ ] 기기 언어를 영어로 바꿨을 때 화면 문구
+  - [ ] 앱 정보 → 개인정보 처리방침 · 지원 · 메일 링크가 열리는지
+
+## 6. 심사 제출
+
+- [ ] **심사 영상**: 실제 iPad에서 iOS 기본 화면 기록으로 촬영. 홈 화면에서 앱 아이콘을 누르는 순간부터 시작해요. 순서: 앱 실행 → 오늘의 문장 쓰기 → 기록 저장 → 기록 갤러리 → 긴 글 필사 → 글꼴 바꾸기 · 가져오기 → 앱 정보.
+- [ ] **앱 심사 정보**: 연락처, 로그인 필요 없음, 메모에 listing.md의 심사 메모(기기 · OS · 파일명 채우기), 영상 첨부.
+- [ ] 빌드 선택 → 심사에 추가 → 제출.
+
+## 남은 위험
+
+- **앱 이름 중복**: ‘글결’은 신규 앱을 만들 때 확인돼요.
+- **앱 아이콘**: 지금 아이콘은 `icon-4a-plus-ribbon` 시안이에요(1024×1024, 투명도 없음 — 규격 맞음). 아이콘을 또 바꾸면 `AppIcon.png`, `BrandMark`, `site/icon-192.png` · `site/apple-touch-icon.png`를 함께 바꿔요.
