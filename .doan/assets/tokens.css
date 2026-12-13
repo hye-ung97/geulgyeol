@@ -1,0 +1,61 @@
+/* ==========================================================================
+   세이지 크림 필사 스터디 노트 — 공용 디자인 토큰 (제안 시안 기준 · 코드 미반영)
+   ========================================================================== */
+
+:root {
+  /* Surface & Paper */
+  --color-bg-linen: #EBEFE7;
+  --color-bg-canvas-board: #E4E6E0;
+  --color-surface-paper: #FCFBF7;
+  --color-surface-card: #FFFFFF;
+  --color-surface-soft: #F3F5EE;
+
+  /* Borders & Paper Grid */
+  --color-border: #D4DDD1;
+  --color-border-strong: #C2CEBF;
+  --color-grid-outer: #C8D5C7;
+  --color-grid-inner: #DDE7DC;
+  --color-rule-line: #C9D5C8;
+  --color-rule-mid: #E4ECE3;
+
+  /* Ink & Text */
+  --color-ink-primary: #1F2621;
+  --color-ink-secondary: #556359;
+  --color-ink-subtle: #7B8A7F;
+
+  /* Brand & Semantic Accents */
+  --color-sage: #2B5942;
+  --color-sage-hover: #234936;
+  --color-sage-soft: #E3EEE7;
+  --color-sage-track: #DFEAE2;
+
+  --color-coral: #C95B40;
+  --color-coral-soft: #FCECE7;
+  --color-coral-border: #EBB5A6;
+
+  --color-butter: #FAF0CE;
+  --color-butter-ink: #6A5212;
+
+  /* Fountain Pen Ink Swatches */
+  --ink-forest: #2B5942;
+  --ink-charcoal: #1F2621;
+  --ink-navy: #2C3F69;
+  --ink-terracotta: #C95B40;
+
+  /* Typography */
+  --font-ui: "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-practice-serif: "AppleMyungjo", Georgia, serif;
+  --font-practice-sans: "Apple SD Gothic Neo", sans-serif;
+
+  /* Radii */
+  --radius-frame: 26px;
+  --radius-sheet: 22px;
+  --radius-widget: 18px;
+  --radius-cell: 15px;
+  --radius-control: 11px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-frame: 0 22px 52px rgba(24, 34, 28, 0.14), 0 2px 8px rgba(24, 34, 28, 0.07);
+  --shadow-modal: 0 24px 56px rgba(22, 32, 26, 0.22), 0 4px 12px rgba(22, 32, 26, 0.10);
+}

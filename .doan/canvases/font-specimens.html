@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="doan:canvas" content="font-specimens">
+  <meta name="doan:width" content="2460">
+  <title>무료 한글 손글씨 폰트 견본집 (OFL 1.1 · 후보 10종 + 기존 4종)</title>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <style>
+    @font-face { font-family: "SampleGaegu"; src: url("../assets/font-samples/Gaegu-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleSingleDay"; src: url("../assets/font-samples/SingleDay-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleCuteFont"; src: url("../assets/font-samples/CuteFont-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleHiMelody"; src: url("../assets/font-samples/HiMelody-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleGamjaFlower"; src: url("../assets/font-samples/GamjaFlower-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleDongle"; src: url("../assets/font-samples/Dongle-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleNanumBrush"; src: url("../assets/font-samples/NanumBrushScript-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleYeonSung"; src: url("../assets/font-samples/YeonSung-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleGrandiflora"; src: url("../assets/font-samples/GrandifloraOne-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SamplePoorStory"; src: url("../assets/font-samples/PoorStory-Regular.ttf") format("truetype"); }
+
+    @font-face { font-family: "SampleGowunBatang"; src: url("../assets/font-samples/GowunBatang-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleNanumPen"; src: url("../assets/font-samples/NanumPenScript-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleGowunDodum"; src: url("../assets/font-samples/GowunDodum-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SampleNanumMyeongjo"; src: url("../assets/font-samples/NanumMyeongjo-Regular.ttf") format("truetype"); }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--color-bg-canvas-board);
+      color: var(--color-ink-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      padding: 44px 60px 88px;
+      width: 2460px;
+    }
+
+    .board-header {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--color-border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .board-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .board-sub {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--color-ink-secondary);
+      line-height: 1.5;
+    }
+
+    .board-meta {
+      text-align: right;
+      font-size: 13px;
+      color: var(--color-ink-secondary);
+      line-height: 1.6;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .slot {
+      padding-top: 44px;
+    }
+
+    .group-sheet {
+      background: var(--color-bg-linen);
+      border: 1px solid var(--color-border-strong);
+      border-radius: 26px;
+      padding: 32px 36px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .group-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--color-ink-primary);
+    }
+
+    .group-sub {
+      font-size: 13px;
+      color: var(--color-ink-secondary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .specimen-card {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .specimen-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .specimen-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .num-badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--color-sage);
+      color: var(--color-surface-paper);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-badge.installed {
+      background: var(--color-butter);
+      color: var(--color-butter-ink);
+    }
+
+    .specimen-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-ink-primary);
+    }
+
+    .specimen-eng {
+      font-size: 12px;
+      color: var(--color-ink-subtle);
+      font-weight: 600;
+    }
+
+    .specimen-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--color-sage-soft);
+      color: var(--color-sage);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .specimen-body {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .cell-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-cell {
+      height: 88px;
+      border-radius: 13px;
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-grid-outer);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-cell::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      bottom: 9px;
+      left: 50%;
+      border-left: 1px dashed var(--color-grid-inner);
+    }
+
+    .mini-cell::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      top: 50%;
+      border-top: 1px dashed var(--color-grid-inner);
+    }
+
+    .cell-char {
+      font-size: 54px;
+      line-height: 1;
+      color: var(--color-ink-primary);
+      position: relative;
+      z-index: 1;
+    }
+
+    .line-samples {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ruled-sample {
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--color-rule-line);
+      font-size: 32px;
+      line-height: 1.25;
+      color: var(--color-ink-primary);
+      letter-spacing: 0.03em;
+    }
+
+    .ruled-sub {
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--color-grid-outer);
+      font-size: 21px;
+      line-height: 1.3;
+      color: var(--color-ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .specimen-desc {
+      font-size: 12px;
+      color: var(--color-ink-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .proposal-note {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--color-ink-secondary);
+    }
+
+    .not-in-code-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--color-ink-primary);
+      color: var(--color-surface-paper);
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="board-header">
+    <div>
+      <h1 class="board-title">무료 한글 손글씨 폰트 견본집 (SIL OFL 1.1 · 앱 임베딩 100% 허용)</h1>
+      <p class="board-sub">실제 .ttf 폰트 파일로 렌더링한 견본입니다. 번호(#1~#10) 중 마음에 드는 글씨체를 골라주시면 앱에 바로 탑재해 드립니다.</p>
+    </div>
+    <div class="board-meta">
+      신규 후보 10종 (코드 미반영) + 기존 탑재 4종 비교<br>
+      모든 폰트 실제 파일 렌더링
+    </div>
+  </header>
+
+  <main class="stack">
+
+    <!-- ===================================================================
+         그룹 1: 자연스러운 펜 / 볼펜 손글씨 6종 (#1 ~ #6)
+         =================================================================== -->
+    <div class="slot">
+      <section class="group-sheet" data-doan-frame="specimens-pen" data-doan-title="후보 그룹 1 · 자연스러운 펜/볼펜 손글씨 6종 (#1~#6)">
+        <div class="group-head">
+          <h2 class="group-title">후보 그룹 1 · 자연스러운 펜 / 볼펜 손글씨 6종</h2>
+          <span class="group-sub">굿노트 필기 · 다이어리 · 일상 문장 연습에 잘 어울리는 손글씨</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- #1 Gaegu -->
+          <article class="specimen-card" data-doan-id="font-card-1">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#1</span>
+                <span class="specimen-name">개구체</span>
+                <span class="specimen-eng">Gaegu</span>
+              </div>
+              <span class="specimen-tag">또박또박 편안한 펜글씨 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGaegu';">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGaegu';">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGaegu';">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleGaegu'; font-size: 36px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleGaegu'; font-size: 24px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>과하게 꾸미지 않은 자연스러운 손글씨 — 현실 종이 교정에도 아주 무난함</span><span>OFL 1.1</span></div>
+          </article>
+
+          <!-- #2 Single Day -->
+          <article class="specimen-card" data-doan-id="font-card-2">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#2</span>
+                <span class="specimen-name">싱글데이</span>
+                <span class="specimen-eng">Single Day</span>
+              </div>
+              <span class="specimen-tag">사인펜 깔끔 손글씨 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleSingleDay';">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleSingleDay';">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleSingleDay';">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleSingleDay'; font-size: 34px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleSingleDay'; font-size: 23px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>단정하면서도 둥글게 이어지는 사인펜 느낌 — 굿노트 노트 필기에 높은 가독성</span><span>OFL 1.1</span></div>
+          </article>
+
+          <!-- #3 Cute Font -->
+          <article class="specimen-card" data-doan-id="font-card-3">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#3</span>
+                <span class="specimen-name">큐트폰트</span>
+                <span class="specimen-eng">Cute Font</span>
+              </div>
+              <span class="specimen-tag">가늘고 여리여리 펜글씨 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleCuteFont'; font-size: 66px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleCuteFont'; font-size: 66px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleCuteFont'; font-size: 66px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleCuteFont'; font-size: 42px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleCuteFont'; font-size: 28px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>얇은 볼펜(0.38mm)으로 세로로 길쭉하게 쓴 다이어리 감성 손글씨</span><span>OFL 1.1</span></div>
+          </article>
+
+          <!-- #4 Hi Melody -->
+          <article class="specimen-card" data-doan-id="font-card-4">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#4</span>
+                <span class="specimen-name">하이멜로디</span>
+                <span class="specimen-eng">Hi Melody</span>
+              </div>
+              <span class="specimen-tag">경쾌한 아기자기 펜글씨 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleHiMelody'; font-size: 60px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleHiMelody'; font-size: 60px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleHiMelody'; font-size: 60px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleHiMelody'; font-size: 38px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleHiMelody'; font-size: 26px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>살짝 기울어진 경쾌한 리듬 — 가볍고 귀여운 다꾸 스타일 손글씨</span><span>OFL 1.1</span></div>
+          </article>
+
+          <!-- #5 Gamja Flower -->
+          <article class="specimen-card" data-doan-id="font-card-5">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#5</span>
+                <span class="specimen-name">감자꽃체</span>
+                <span class="specimen-eng">Gamja Flower</span>
+              </div>
+              <span class="specimen-tag">따뜻한 일기장 손글씨 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGamjaFlower'; font-size: 58px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGamjaFlower'; font-size: 58px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGamjaFlower'; font-size: 58px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleGamjaFlower'; font-size: 36px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleGamjaFlower'; font-size: 24px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>동글동글 포근하고 넉넉한 폭 — 손힘이 덜 들어가고 따라 쓰기 편안함</span><span>OFL 1.1</span></div>
+          </article>
+
+          <!-- #6 Dongle -->
+          <article class="specimen-card" data-doan-id="font-card-6">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#6</span>
+                <span class="specimen-name">동글체</span>
+                <span class="specimen-eng">Dongle</span>
+              </div>
+              <span class="specimen-tag">둥근 정자 손글씨 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleDongle'; font-size: 72px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleDongle'; font-size: 72px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleDongle'; font-size: 72px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleDongle'; font-size: 46px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleDongle'; font-size: 30px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>모서리가 둥글고 정돈된 귀여운 정자체 — 글자 크기 균일하게 잡기 좋음</span><span>OFL 1.1</span></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <span class="not-in-code-tag">후보 견본 — 코드 미반영 (not in code)</span>
+        원하시는 번호(#1~#6)를 골라주시면 앱 내 <code>HanhoekNote/Resources/Fonts/</code>에 정식 번들링해 드립니다.
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         그룹 2: 만년필 · 붓펜 & 감성 필사체 4종 (#7 ~ #10)
+         =================================================================== -->
+    <div class="slot">
+      <section class="group-sheet" data-doan-frame="specimens-brush-editorial" data-doan-title="후보 그룹 2 · 만년필/붓펜 &amp; 감성 필사체 4종 (#7~#10)">
+        <div class="group-head">
+          <h2 class="group-title">후보 그룹 2 · 만년필 · 붓펜 &amp; 감성 필사체 4종</h2>
+          <span class="group-sub">Apple Pencil 만년필 필압·각도 변화를 가장 멋지게 살릴 수 있는 서체</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- #7 Nanum Brush Script -->
+          <article class="specimen-card" data-doan-id="font-card-7">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#7</span>
+                <span class="specimen-name">나눔손글씨 붓</span>
+                <span class="specimen-eng">Nanum Brush Script</span>
+              </div>
+              <span class="specimen-tag">필압 강약 붓펜 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumBrush'; font-size: 62px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumBrush'; font-size: 62px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumBrush'; font-size: 62px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleNanumBrush'; font-size: 40px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleNanumBrush'; font-size: 27px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>획의 굵기 강약이 자연스럽게 살아 있어 Apple Pencil 만년필 연습에 최고</span><span>OFL 1.1</span></div>
+          </article>
+
+          <!-- #8 Yeon Sung -->
+          <article class="specimen-card" data-doan-id="font-card-8">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#8</span>
+                <span class="specimen-name">연성체</span>
+                <span class="specimen-eng">Yeon Sung</span>
+              </div>
+              <span class="specimen-tag">단아한 캘리 붓글씨 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleYeonSung'; font-size: 56px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleYeonSung'; font-size: 56px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleYeonSung'; font-size: 56px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleYeonSung'; font-size: 36px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleYeonSung'; font-size: 24px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>한글 고유의 붓끝 맺힘이 살아있는 차분하고 기품 있는 필사 서체</span><span>OFL 1.1</span></div>
+          </article>
+
+          <!-- #9 Grandiflora One -->
+          <article class="specimen-card" data-doan-id="font-card-9">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#9</span>
+                <span class="specimen-name">능소화체</span>
+                <span class="specimen-eng">Grandiflora One</span>
+              </div>
+              <span class="specimen-tag">우아한 세필 필사 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGrandiflora'; font-size: 54px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGrandiflora'; font-size: 54px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGrandiflora'; font-size: 54px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleGrandiflora'; font-size: 32px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleGrandiflora'; font-size: 21px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>가는 만년필(EF/F촉)로 정갈하게 시구를 필사하는 감성 서체</span><span>OFL 1.1</span></div>
+          </article>
+
+          <!-- #10 Poor Story -->
+          <article class="specimen-card" data-doan-id="font-card-10">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge">#10</span>
+                <span class="specimen-name">서툰이야기</span>
+                <span class="specimen-eng">Poor Story</span>
+              </div>
+              <span class="specimen-tag">아날로그 동화 손글씨 · OFL</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SamplePoorStory'; font-size: 56px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SamplePoorStory'; font-size: 56px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SamplePoorStory'; font-size: 56px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SamplePoorStory'; font-size: 34px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SamplePoorStory'; font-size: 22px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+            <div class="specimen-desc"><span>정직하고 따뜻한 연필 손글씨 느낌 — 부드러운 한글 균형 연습에 적합</span><span>OFL 1.1</span></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <span class="not-in-code-tag">후보 견본 — 코드 미반영 (not in code)</span>
+        #7~#10 중 원하시는 서체를 고르시면 기존 폰트와 함께 바로 앱에 추가합니다.
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         비교용: 현재 앱에 이미 탑재된 기본 4종
+         =================================================================== -->
+    <div class="slot">
+      <section class="group-sheet" data-doan-frame="specimens-current" data-doan-title="비교용 · 현재 앱 탑재 기본 4종">
+        <div class="group-head">
+          <h2 class="group-title">비교용 · 현재 앱에 탑재된 기본 4종</h2>
+          <span class="group-sub">신규 후보 10종과 나란히 놓고 스타일 중복 여부를 비교해 보세요</span>
+        </div>
+
+        <div class="cards-grid">
+          <article class="specimen-card" data-doan-id="font-curr-1">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge installed">탑재됨</span>
+                <span class="specimen-name">고운바탕 손글씨</span>
+                <span class="specimen-eng">Gowun Batang</span>
+              </div>
+              <span class="specimen-tag">정갈한 명조</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGowunBatang';">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGowunBatang';">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGowunBatang';">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleGowunBatang'; font-size: 30px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleGowunBatang'; font-size: 20px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen-card" data-doan-id="font-curr-2">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge installed">탑재됨</span>
+                <span class="specimen-name">나눔손글씨 펜</span>
+                <span class="specimen-eng">Nanum Pen Script</span>
+              </div>
+              <span class="specimen-tag">자연스러운 펜글씨</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumPen'; font-size: 62px;">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumPen'; font-size: 62px;">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumPen'; font-size: 62px;">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleNanumPen'; font-size: 40px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleNanumPen'; font-size: 27px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen-card" data-doan-id="font-curr-3">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge installed">탑재됨</span>
+                <span class="specimen-name">고운돋움 정자체</span>
+                <span class="specimen-eng">Gowun Dodum</span>
+              </div>
+              <span class="specimen-tag">또박또박 정자체</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGowunDodum';">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGowunDodum';">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleGowunDodum';">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleGowunDodum'; font-size: 30px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleGowunDodum'; font-size: 20px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen-card" data-doan-id="font-curr-4">
+            <div class="specimen-head">
+              <div class="specimen-name-wrap">
+                <span class="num-badge installed">탑재됨</span>
+                <span class="specimen-name">나눔명조 필사체</span>
+                <span class="specimen-eng">Nanum Myeongjo</span>
+              </div>
+              <span class="specimen-tag">단정한 필사 명조</span>
+            </div>
+            <div class="specimen-body">
+              <div class="cell-trio">
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumMyeongjo';">봄</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumMyeongjo';">마</span></div>
+                <div class="mini-cell"><span class="cell-char" style="font-family: 'SampleNanumMyeongjo';">음</span></div>
+              </div>
+              <div class="line-samples">
+                <div class="ruled-sample" style="font-family: 'SampleNanumMyeongjo'; font-size: 30px;">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+                <div class="ruled-sub" style="font-family: 'SampleNanumMyeongjo'; font-size: 20px;">다람쥐 헌 쳇바퀴에 타고파 · 2026년 12월 13일</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</body>
+</html>

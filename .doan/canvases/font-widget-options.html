@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="doan:canvas" content="font-widget-options">
+  <meta name="doan:width" content="1560">
+  <title>좌측 '연습 글꼴' 위젯 개선 시안 3종</title>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--color-bg-canvas-board);
+      color: var(--color-ink-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      padding: 44px 70px 88px;
+      width: 1560px;
+    }
+
+    .board-header {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--color-border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .board-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .board-sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--color-ink-secondary);
+      line-height: 1.5;
+    }
+
+    .board-meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--color-ink-secondary);
+      line-height: 1.6;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 440px 440px 440px;
+      column-gap: 50px;
+      align-items: start;
+    }
+
+    .slot {
+      padding-top: 44px;
+    }
+
+    .sidebar-shell {
+      width: 440px;
+      background: var(--color-bg-linen);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .b-widget {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-widget);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .b-whead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .b-wtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-ink-primary);
+    }
+
+    .b-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-sage);
+    }
+
+    .b-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .b-chip {
+      padding: 8px 8px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-soft);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-ink-secondary);
+      text-align: center;
+    }
+
+    .b-chip.active {
+      background: var(--color-sage-soft);
+      border-color: var(--color-sage);
+      color: var(--color-sage);
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    /* Option A: 현재 사용 중 강조 카드 + 빠른 후보 2개 + 전체 보기 */
+    .a-active-card {
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: var(--color-sage-soft);
+      border: 1.5px solid var(--color-sage);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .a-active-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--color-sage);
+      color: var(--color-surface-paper);
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .a-active-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-ink-primary);
+    }
+
+    .a-active-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--color-ink-secondary);
+    }
+
+    .a-sample-pill {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-sage);
+    }
+
+    .a-sub-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-ink-subtle);
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    .a-cand-row {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .a-footer-btn {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-ink-primary);
+    }
+
+    /* Option B: 현재 글꼴 프리뷰 선택기 + 2x2 퀵 칩 */
+    .b-preview-selector {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-sage);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .b-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .b-preview-sample {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--color-ink-primary);
+      letter-spacing: 0.03em;
+    }
+
+    .b-change-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--color-sage-soft);
+      color: var(--color-sage);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .b-quick-chip {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-card);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .b-quick-chip.more {
+      border-style: dashed;
+      background: var(--color-surface-soft);
+      color: var(--color-sage);
+      font-weight: 700;
+      justify-content: center;
+    }
+
+    /* Option C: 인라인 펼치기/접기(아코디언) + 현재 선택 최상단 고정 */
+    .c-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .c-item {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .c-item.active {
+      background: var(--color-sage-soft);
+      border: 1.5px solid var(--color-sage);
+    }
+
+    .c-toggle-bar {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-sage);
+    }
+
+    .c-expanded-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 13px;
+      background: var(--color-surface-soft);
+      border: 1px dashed var(--color-border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .c-state-caption {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-ink-secondary);
+      margin-bottom: 2px;
+    }
+
+    /* Proposal Note */
+    .proposal-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--color-ink-secondary);
+    }
+
+    .not-in-code-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--color-ink-primary);
+      color: var(--color-surface-paper);
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .proposal-note strong {
+      color: var(--color-ink-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="board-header">
+    <div>
+      <h1 class="board-title">좌측 '연습 글꼴' 위젯 개선 시안 3종</h1>
+      <p class="board-sub">공통 해결: 관리 시트에서 3번째 이상 폰트('고운돋움 정자체')나 내 폰트를 선택해도 좌측 위젯에 <strong>현재 사용 중인 글꼴이 항상 최상단에 명확히 표시</strong>됩니다.</p>
+    </div>
+    <div class="board-meta">
+      기준 아이덴티티: 세이지 크림 필사 스터디 노트 (tokens.css)<br>
+      제안 시안 · 코드 미반영 (not in code)
+    </div>
+  </header>
+
+  <main class="opt-grid">
+
+    <!-- ===================================================================
+         옵션 A: 현재 사용 중 강조 카드 + 최근/추천 2개 + 전체 보기
+         =================================================================== -->
+    <div class="slot">
+      <section class="sidebar-shell" data-doan-frame="font-opt-a" data-doan-title="옵션 A · 현재 글꼴 강조 + 최근 후보 2개">
+        <div class="b-widget" data-doan-id="opt-a-widget">
+          <div>
+            <div class="b-whead"><span class="b-wtitle">연습지 구성</span></div>
+            <div class="b-grid-2">
+              <div class="b-chip active">칸 + 문장</div>
+              <div class="b-chip">원고지 칸만</div>
+              <div class="b-chip">줄노트만</div>
+              <div class="b-chip">빈 연습지</div>
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div data-doan-id="opt-a-font-area">
+            <div class="b-whead">
+              <span class="b-wtitle">연습 글꼴</span>
+              <span class="b-link">전체 5종 ›</span>
+            </div>
+
+            <!-- 항상 내가 선택한 글꼴을 맨 위에 강조 표시 -->
+            <div class="a-active-card">
+              <div>
+                <span class="a-active-badge">현재 사용 중</span>
+                <div class="a-active-name">고운돋움 정자체</div>
+                <div class="a-active-sub">또박또박 정자체 · OFL</div>
+              </div>
+              <div class="a-sample-pill">가나다</div>
+            </div>
+
+            <div class="a-sub-label">빠른 전환 (최근 · 추천)</div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div class="a-cand-row">
+                <span style="font-family: var(--font-practice-serif); font-weight: 700;">고운바탕 손글씨</span>
+                <span style="font-size: 11px; color: var(--color-ink-subtle);">최근 사용</span>
+              </div>
+              <div class="a-cand-row">
+                <span style="font-weight: 600;">나눔손글씨 펜</span>
+                <span style="font-size: 11px; color: var(--color-ink-subtle);">추천</span>
+              </div>
+            </div>
+
+            <div class="a-footer-btn">
+              <span>더 많은 글꼴 · 내 폰트 추가</span>
+              <span style="color: var(--color-sage);">더보기 →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <div class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</div>
+        <div><strong>옵션 A · 정보 위계 강화 (현재 강조 + 최근 2개)</strong></div>
+        <div>어떤 폰트를 고르든 맨 위 세이지 카드에 현재 글꼴과 '가나다' 샘플이 고정 노출됩니다. 바로 아래 최근/추천 2개로 1탭 전환하고, 하단 '더보기'로 전체 시트를 엽니다.</div>
+        <div style="margin-top: 6px; font-size: 11.5px;">표시 상태: 3번째 폰트 선택됨 · 생략 상태: 커스텀 폰트 0개일 때, 더보기 시트 열림</div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         옵션 B: 현재 글꼴 프리뷰 선택기 + 2×2 퀵 후보 칩
+         =================================================================== -->
+    <div class="slot">
+      <section class="sidebar-shell" data-doan-frame="font-opt-b" data-doan-title="옵션 B · 프리뷰 카드 + 2×2 퀵 칩">
+        <div class="b-widget" data-doan-id="opt-b-widget">
+          <div>
+            <div class="b-whead"><span class="b-wtitle">연습지 구성</span></div>
+            <div class="b-grid-2">
+              <div class="b-chip active">칸 + 문장</div>
+              <div class="b-chip">원고지 칸만</div>
+              <div class="b-chip">줄노트만</div>
+              <div class="b-chip">빈 연습지</div>
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div data-doan-id="opt-b-font-area">
+            <div class="b-whead">
+              <span class="b-wtitle">연습 글꼴</span>
+              <span style="font-size: 11px; color: var(--color-ink-subtle);">총 5개 보유</span>
+            </div>
+
+            <!-- 현재 선택한 글꼴 프리뷰 카드 (탭하면 전체 글꼴 시트) -->
+            <div class="b-preview-selector">
+              <div class="b-preview-top">
+                <span style="font-size: 12px; font-weight: 800; color: var(--color-sage);">고운돋움 정자체</span>
+                <span class="b-change-pill">변경 ▾</span>
+              </div>
+              <div class="b-preview-sample">천천히 쓴 글씨에는</div>
+            </div>
+
+            <!-- 나머지 후보를 2×2 그리드로 콤팩트하게 배치 -->
+            <div class="b-grid-2" style="margin-top: 10px;">
+              <div class="b-quick-chip"><span style="font-family: var(--font-practice-serif);">고운바탕</span></div>
+              <div class="b-quick-chip"><span>나눔펜</span></div>
+              <div class="b-quick-chip"><span style="font-family: var(--font-practice-serif);">나눔명조</span></div>
+              <div class="b-quick-chip more">+ 더보기 · 추가</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <div class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</div>
+        <div><strong>옵션 B · 공간 밀도 최적화 (프리뷰 + 2×2 퀵 칩)</strong></div>
+        <div>위젯의 '연습지 구성' 2×2 칩 리듬을 그대로 이어받아 세로 공간을 가장 적게 차지합니다. iPad mini 가로에서도 스크롤 없이 한눈에 4개 글꼴과 '+ 더보기'가 다 보입니다.</div>
+        <div style="margin-top: 6px; font-size: 11.5px;">표시 상태: 현재 선택 프리뷰 + 나머지 3종 칩 + 더보기 · 생략 상태: 커스텀 폰트 많을 때의 전체 시트</div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         옵션 C: 현재 선택 최상단 고정 + 사이드바 내 인라인 펼치기(더보기 ▾)
+         =================================================================== -->
+    <div class="slot">
+      <section class="sidebar-shell" data-doan-frame="font-opt-c" data-doan-title="옵션 C · 인라인 더보기(아코디언) 펼치기">
+        <div class="b-widget" data-doan-id="opt-c-widget">
+          <div>
+            <div class="b-whead"><span class="b-wtitle">연습지 구성</span></div>
+            <div class="b-grid-2">
+              <div class="b-chip active">칸 + 문장</div>
+              <div class="b-chip">원고지 칸만</div>
+              <div class="b-chip">줄노트만</div>
+              <div class="b-chip">빈 연습지</div>
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div data-doan-id="opt-c-font-area">
+            <div class="b-whead">
+              <span class="b-wtitle">연습 글꼴</span>
+              <span class="b-link">+ 내 폰트</span>
+            </div>
+
+            <!-- 기본(접힘) 상태: 내가 고른 글꼴이 무조건 1번 + 2번 후보 -->
+            <div class="c-list">
+              <div class="c-item active">
+                <span style="font-weight: 800; color: var(--color-sage);">고운돋움 정자체</span>
+                <span style="font-size: 11px; font-weight: 700; color: var(--color-sage);">사용 중</span>
+              </div>
+              <div class="c-item">
+                <span style="font-family: var(--font-practice-serif); font-weight: 700;">고운바탕 손글씨</span>
+                <span style="font-size: 11px; color: var(--color-ink-secondary);">선택</span>
+              </div>
+            </div>
+
+            <div class="c-toggle-bar">
+              <span>다른 글꼴 3개 더보기</span>
+              <span>펼치기 ▾</span>
+            </div>
+
+            <!-- 펼쳤을 때 미리보기 상태 -->
+            <div class="c-expanded-box">
+              <div class="c-state-caption">▾ '더보기' 탭 시 사이드바 안에서 바로 펼쳐짐</div>
+              <div class="c-item">
+                <span style="font-weight: 600;">나눔손글씨 펜</span>
+                <span style="font-size: 11px; color: var(--color-ink-secondary);">선택</span>
+              </div>
+              <div class="c-item">
+                <span style="font-family: var(--font-practice-serif); font-weight: 600;">나눔명조 필사체</span>
+                <span style="font-size: 11px; color: var(--color-ink-secondary);">선택</span>
+              </div>
+              <div class="c-item" style="border-style: dashed;">
+                <span style="font-weight: 600; color: var(--color-sage);">온글잎_내손글씨</span>
+                <span style="font-size: 11px; color: var(--color-ink-subtle);">내 폰트</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <div class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</div>
+        <div><strong>옵션 C · 점진적 공개 (인라인 펼치기/접기)</strong></div>
+        <div>별도 팝업을 띄우지 않고도 '더보기 ▾'를 누르면 사이드바 안에서 나머지 폰트가 즉시 펼쳐집니다. 선택한 폰트는 자동으로 1번 자리로 올라와 항상 보입니다.</div>
+        <div style="margin-top: 6px; font-size: 11.5px;">표시 상태: 접힘(상단) + 펼침(점선 박스) 동시 표현 · 생략 상태: '+ 내 폰트' 관리 시트</div>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

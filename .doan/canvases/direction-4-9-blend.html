@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="doan:canvas" content="direction-4-9-blend">
+  <meta name="doan:width" content="2120">
+  <title>시안 4 + 9 조합안 — 세이지 크림 필사 스터디 노트</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #E4E6E0;
+      color: #1F2621;
+      font-family: "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 44px 60px 88px;
+      width: 2120px;
+    }
+
+    .board-header {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #C8CCC2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .board-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1A211C;
+    }
+
+    .board-sub {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #4E5951;
+      line-height: 1.5;
+    }
+
+    .board-meta {
+      text-align: right;
+      font-size: 13px;
+      color: #566159;
+      line-height: 1.6;
+    }
+
+    .layout-columns {
+      display: grid;
+      grid-template-columns: 1160px 780px;
+      column-gap: 60px;
+      align-items: start;
+    }
+
+    .left-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .slot {
+      padding-top: 44px;
+    }
+
+    .ipad-frame {
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 22px 52px rgba(24, 34, 28, 0.14), 0 2px 8px rgba(24, 34, 28, 0.07);
+    }
+
+    .proposal-note {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: #F4F5F0;
+      border: 1px solid #D0D6CC;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #2B332D;
+    }
+
+    .proposal-note-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .not-in-code-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #233329;
+      color: #F7F9F5;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .proposal-note-ref {
+      font-weight: 700;
+      color: #1A211C;
+    }
+
+    .proposal-note-states {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #536057;
+    }
+
+    /* =====================================================================
+       SHARED 4+9 BLEND DESIGN LANGUAGE
+       4번의 따뜻한 세이지/크림 필사 감성 + 9번의 산뜻한 모듈형 위젯/슬라이더 UX
+       ===================================================================== */
+    .blend {
+      --bg-linen: #EBEFE7;
+      --card: #FCFBF7;
+      --soft: #F3F5EE;
+      --border: #D4DDD1;
+      --border-strong: #C2CEBF;
+      --ink: #1F2621;
+      --ink-muted: #556359;
+      --sage: #2B5942;
+      --sage-soft: #E3EEE7;
+      --coral: #C95B40;
+      --coral-soft: #FCECE7;
+      --butter: #FAF0CE;
+      --butter-ink: #6A5212;
+      --indigo-ink: #2C3F69;
+
+      background: var(--bg-linen);
+      color: var(--ink);
+    }
+
+    /* ---------- Landscape (1160 x 800) ---------- */
+    .blend-land {
+      width: 1160px;
+      height: 800px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 318px 1fr;
+      gap: 20px;
+    }
+
+    .b-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .b-widget {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .b-whead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .b-wtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .b-butter-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--butter);
+      color: var(--butter-ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .b-quote-text {
+      font-family: "AppleMyungjo", Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .b-quote-foot {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .b-quote-cta {
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .b-size-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .b-size-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .b-step {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-size-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--sage);
+      font-variant-numeric: tabular-nums;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .b-track {
+      height: 7px;
+      border-radius: 7px;
+      background: #DFEAE2;
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .b-fill {
+      height: 7px;
+      border-radius: 7px;
+      background: var(--sage);
+    }
+
+    .b-knob {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--sage);
+      position: absolute;
+      top: -5px;
+    }
+
+    .b-opacity-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .b-opacity-head strong {
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .b-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .b-chip {
+      padding: 9px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .b-chip.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    .b-font-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .b-font-item {
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .b-font-item.active {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    .b-font-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .b-font-item.active .b-font-name {
+      color: var(--sage);
+    }
+
+    .b-font-tag {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .b-add-font {
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .b-add-font strong {
+      color: var(--sage);
+    }
+
+    /* Right sheet */
+    .b-sheet {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .b-sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .b-sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .b-sheet-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .b-btn-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .b-btn {
+      height: 35px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .b-btn.coral {
+      background: var(--coral-soft);
+      border-color: #EBB5A6;
+      color: var(--coral);
+    }
+
+    .b-btn.sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #F7FAF8;
+    }
+
+    .b-sec-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .b-cells-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .b-cell {
+      height: 132px;
+      border-radius: 15px;
+      border: 1.5px solid #C8D5C7;
+      background: #FFFFFF;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-cell::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 50%;
+      border-left: 1px dashed #DDE7DC;
+    }
+
+    .b-cell::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 50%;
+      border-top: 1px dashed #DDE7DC;
+    }
+
+    .b-cell-step {
+      position: absolute;
+      top: 7px;
+      left: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #7D8C81;
+    }
+
+    .b-char {
+      font-family: "AppleMyungjo", Georgia, serif;
+      font-size: 72px;
+      line-height: 1;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .b-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .b-lines {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .b-line {
+      height: 70px;
+      border-bottom: 1.5px solid #C9D5C8;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 9px;
+      position: relative;
+    }
+
+    .b-line::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 34px;
+      border-top: 1px dashed #E4ECE3;
+    }
+
+    .b-line-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 10px;
+      font-weight: 600;
+      color: #79887D;
+    }
+
+    .b-ltext {
+      font-family: "AppleMyungjo", Georgia, serif;
+      font-size: 33px;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .b-lwritten {
+      position: absolute;
+      left: 0;
+      bottom: 9px;
+      font-family: "AppleMyungjo", Georgia, serif;
+      font-size: 33px;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: var(--sage);
+      z-index: 2;
+    }
+
+    .b-lwritten.freehand {
+      left: 2px;
+      bottom: 7px;
+      letter-spacing: 0.075em;
+      transform: rotate(-0.3deg);
+    }
+
+    .b-toolbar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .b-tool-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .b-pen {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .b-pen.active {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .b-vsep {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+      margin: 0 6px;
+    }
+
+    .b-swatch {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px #B8C5B8;
+    }
+
+    .b-swatch.active {
+      box-shadow: 0 0 0 2px var(--sage);
+    }
+
+    .b-width-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+    }
+
+    .b-width-dot.active {
+      background: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    /* ---------- Portrait (780 x 1040) ---------- */
+    .blend-port {
+      width: 780px;
+      height: 1040px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bp-top-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bp-row1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bp-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .bp-slider-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bp-mini-track {
+      width: 96px;
+      height: 6px;
+      border-radius: 6px;
+      background: #DFEAE2;
+      position: relative;
+    }
+
+    .bp-mini-fill {
+      height: 6px;
+      border-radius: 6px;
+      background: var(--sage);
+    }
+
+    .bp-mini-knob {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid var(--sage);
+      position: absolute;
+      top: -4px;
+    }
+
+    .bp-sheet {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bp-cells-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .bp-cell {
+      height: 138px;
+      border-radius: 15px;
+      border: 1.5px solid #C8D5C7;
+      background: #FFFFFF;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bp-cell::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 50%;
+      border-left: 1px dashed #DDE7DC;
+    }
+
+    .bp-cell::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 50%;
+      border-top: 1px dashed #DDE7DC;
+    }
+
+    .bp-lines {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bp-line {
+      height: 76px;
+      border-bottom: 1.5px solid #C9D5C8;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 10px;
+      position: relative;
+    }
+
+    .bp-line::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 38px;
+      border-top: 1px dashed #E4ECE3;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="board-header">
+    <div>
+      <h1 class="board-title">시안 4 + 9 조합안 — 세이지 크림 필사 스터디 노트</h1>
+      <p class="board-sub">4번의 따뜻한 세이지·크림 필사 감성과 9번의 산뜻한 위젯 사이드바·대형 글씨 크기 슬라이더·직관적 연습지 전환 UX를 하나로 결합한 시안입니다.</p>
+    </div>
+    <div class="board-meta">
+      제안 시안 · 코드 미반영 (not in code)<br>
+      가로(칸+문장) · 세로(반응형) · 줄노트 전용 3가지 상태
+    </div>
+  </header>
+
+  <div class="layout-columns">
+    <div class="left-stack">
+
+      <!-- =================================================================
+           프레임 1: 가로 메인 화면 (칸 교정 + 문장 줄노트 혼합)
+           ================================================================= -->
+      <div class="slot">
+        <section class="ipad-frame blend blend-land" data-doan-frame="blend-landscape" data-doan-title="조합안 메인 · iPad 가로 (칸 + 문장)">
+          <aside class="b-side" data-doan-id="bl-side">
+            <div class="b-widget" data-doan-id="bl-quote-widget">
+              <div class="b-whead">
+                <span class="b-butter-pill">오늘의 5분 필사</span>
+                <span style="font-size: 11px; color: #556359;">12월 13일 · 4일째</span>
+              </div>
+              <div class="b-quote-text">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+              <div class="b-quote-foot">
+                <span>원하는 문장으로 바꾸기</span>
+                <span class="b-quote-cta">직접 입력 →</span>
+              </div>
+            </div>
+
+            <div class="b-widget" data-doan-id="bl-size-widget">
+              <div class="b-size-row">
+                <span class="b-wtitle">글씨 크기</span>
+                <div class="b-size-right">
+                  <span class="b-step">-</span>
+                  <span class="b-size-val">36pt</span>
+                  <span class="b-step">+</span>
+                </div>
+              </div>
+              <div class="b-track">
+                <div class="b-fill" style="width: 62%;"></div>
+                <div class="b-knob" style="left: 58%;"></div>
+              </div>
+
+              <div class="b-opacity-head">
+                <span>가이드 투명도</span>
+                <strong>28%</strong>
+              </div>
+              <div class="b-track" style="margin-bottom: 0;">
+                <div class="b-fill" style="width: 34%;"></div>
+                <div class="b-knob" style="left: 30%;"></div>
+              </div>
+            </div>
+
+            <div class="b-widget" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;" data-doan-id="bl-mode-widget">
+              <div>
+                <div class="b-whead" style="margin-bottom: 8px;">
+                  <span class="b-wtitle">연습지 구성</span>
+                </div>
+                <div class="b-grid-2">
+                  <div class="b-chip active">칸 + 문장</div>
+                  <div class="b-chip">원고지 칸만</div>
+                  <div class="b-chip">줄노트만</div>
+                  <div class="b-chip">빈 연습지</div>
+                </div>
+
+                <div class="b-whead" style="margin-top: 14px; margin-bottom: 8px;">
+                  <span class="b-wtitle">가이드 흐름</span>
+                </div>
+                <div class="b-grid-2">
+                  <div class="b-chip active">점점 흐리게</div>
+                  <div class="b-chip">전체 동일</div>
+                </div>
+
+                <div class="b-whead" style="margin-top: 14px; margin-bottom: 8px;">
+                  <span class="b-wtitle">연습 글꼴</span>
+                </div>
+                <div class="b-font-stack">
+                  <div class="b-font-item active">
+                    <span class="b-font-name" style="font-family: 'AppleMyungjo', Georgia, serif;">고운바탕 손글씨</span>
+                    <span class="b-font-tag">사용 중</span>
+                  </div>
+                  <div class="b-font-item">
+                    <span class="b-font-name">나눔손글씨 펜</span>
+                    <span class="b-font-tag">부드러운 필기</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="b-add-font">
+                <span>내 폰트 파일 추가</span>
+                <strong>+ .ttf / .otf</strong>
+              </div>
+            </div>
+          </aside>
+
+          <div class="b-sheet" data-doan-id="bl-sheet">
+            <div>
+              <div class="b-sheet-top">
+                <div>
+                  <div class="b-sheet-title">오늘의 글씨 노트</div>
+                  <div class="b-sheet-sub">낱글자 균형을 잡은 뒤 문장으로 이어 써보세요</div>
+                </div>
+                <div class="b-btn-row">
+                  <div class="b-btn coral" data-doan-id="bl-compare-btn">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M1.5 8C3 5 5.3 3.5 8 3.5C10.7 3.5 13 5 14.5 8C13 11 10.7 12.5 8 12.5C5.3 12.5 3 11 1.5 8Z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/></svg>
+                    <span>원본 겹쳐보기 켜짐</span>
+                  </div>
+                  <div class="b-btn" data-doan-id="bl-reset-btn">다시 쓰기</div>
+                  <div class="b-btn sage" data-doan-id="bl-save-btn">기록 저장</div>
+                </div>
+              </div>
+
+              <div style="margin-top: 16px;" data-doan-id="bl-word-section">
+                <div class="b-sec-label">
+                  <span>1단계 · 어려운 글자 칸 교정 (사분할)</span>
+                  <span style="font-weight: 500;">진하게 → 흐리게 → 원본 겹쳐보기</span>
+                </div>
+                <div class="b-cells-5">
+                  <div class="b-cell">
+                    <span class="b-cell-step">진하게</span>
+                    <span class="b-char" style="opacity: 0.28;">마</span>
+                    <svg class="b-svg-overlay" viewBox="0 0 140 132" fill="none">
+                      <path d="M34 38 H72 V82 H34 Z" stroke="#2B5942" stroke-width="3.8" stroke-linejoin="round"/>
+                      <path d="M94 26 V106 M94 64 H114" stroke="#2B5942" stroke-width="4.4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="b-cell">
+                    <span class="b-cell-step">흐리게</span>
+                    <span class="b-char" style="opacity: 0.14;">마</span>
+                  </div>
+                  <div class="b-cell">
+                    <span class="b-cell-step">진하게</span>
+                    <span class="b-char" style="opacity: 0.28;">음</span>
+                    <svg class="b-svg-overlay" viewBox="0 0 140 132" fill="none">
+                      <circle cx="70" cy="40" r="15" stroke="#2B5942" stroke-width="3.8"/>
+                      <path d="M36 68 H104 M46 82 H94 V108 H46 Z" stroke="#2B5942" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="b-cell">
+                    <span class="b-cell-step" style="color: #C95B40;">원본 대조</span>
+                    <span class="b-char" style="color: #C95B40; opacity: 0.30;">음</span>
+                    <svg class="b-svg-overlay" viewBox="0 0 140 132" fill="none">
+                      <circle cx="73" cy="42" r="15" stroke="#2B5942" stroke-width="3.8"/>
+                      <path d="M39 70 H106 M49 84 H97 V110 H49 Z" stroke="#2B5942" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="b-cell">
+                    <span class="b-cell-step">빈칸</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="b-lines" data-doan-id="bl-line-section">
+                <div class="b-sec-label" style="margin-bottom: -6px;">
+                  <span>2단계 · 문장 줄노트 이어쓰기</span>
+                  <span style="font-weight: 500;">Apple Pencil 필압 · 각도 반응 켜짐</span>
+                </div>
+                <div class="b-line">
+                  <span class="b-line-tag">1줄 · 진한 가이드 (28%)</span>
+                  <span class="b-ltext" style="opacity: 0.26;">천천히 쓴 글씨에는 그날의 마음이 남는다.</span>
+                  <span class="b-lwritten">천천히 쓴 글씨에는</span>
+                </div>
+                <div class="b-line">
+                  <span class="b-line-tag">2줄 · 흐린 가이드 (13%)</span>
+                  <span class="b-ltext" style="opacity: 0.13;">천천히 쓴 글씨에는 그날의 마음이 남는다.</span>
+                </div>
+                <div class="b-line">
+                  <span class="b-line-tag" style="color: #C95B40;">3줄 · 빈 줄 혼자 쓰기 + 원본 겹쳐보기</span>
+                  <span class="b-ltext" style="color: #C95B40; opacity: 0.28;">천천히 쓴 글씨에는 그날의 마음이 남는다.</span>
+                  <span class="b-lwritten freehand">천천히 쓴</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="b-toolbar" data-doan-id="bl-toolbar">
+              <div class="b-tool-group">
+                <div class="b-pen active">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M12.5 2.5L13.5 3.5L6 11L3 12L4 9L12.5 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>만년필</span>
+                </div>
+                <div class="b-pen">볼펜</div>
+                <div class="b-pen">연필</div>
+                <div class="b-pen">지우개</div>
+
+                <div class="b-vsep"></div>
+
+                <div class="b-width-dot"><span style="width: 5px; height: 5px; border-radius: 50%; background: #556359;"></span></div>
+                <div class="b-width-dot active"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2B5942;"></span></div>
+                <div class="b-width-dot"><span style="width: 11px; height: 11px; border-radius: 50%; background: #556359;"></span></div>
+              </div>
+
+              <div class="b-tool-group">
+                <span class="b-swatch active" style="background: #2B5942;"></span>
+                <span class="b-swatch" style="background: #1F2621;"></span>
+                <span class="b-swatch" style="background: #2C3F69;"></span>
+                <span class="b-swatch" style="background: #C95B40;"></span>
+                <div class="b-vsep"></div>
+                <div class="b-pen" style="padding: 0 8px;">실행취소</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="proposal-note">
+          <div class="proposal-note-head">
+            <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+            <span class="proposal-note-ref">조합안 메인 · iPad 가로 (칸 + 문장)</span>
+          </div>
+          <div>4번의 세이지·크림 필사 종이 감성 위에 9번의 둥근 모듈형 위젯 사이드바(대형 글씨 크기 슬라이더·2×2 연습지 전환·빠른 폰트 선택)와 코랄 원본 겹쳐보기 액션을 결합했습니다.</div>
+          <div class="proposal-note-states">표시 상태: 칸+문장 혼합, 글씨 크기 36pt(-/+ 조절), 원본 겹쳐보기 켜짐, 만년필 활성 · 생략 상태: 직접 입력 키보드 모달, 폰트 파일 피커, 저장 히스토리 갤러리</div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           프레임 3: 가로 줄노트 전용 모드 (문장 집중 연습)
+           ================================================================= -->
+      <div class="slot">
+        <section class="ipad-frame blend blend-land" data-doan-frame="blend-lined-only" data-doan-title="조합안 변형 · 줄노트 문장 집중 모드">
+          <aside class="b-side" data-doan-id="blo-side">
+            <div class="b-widget" data-doan-id="blo-quote-widget">
+              <div class="b-whead">
+                <span class="b-butter-pill">직접 입력한 문장</span>
+                <span style="font-size: 11px; color: #556359;">자유 연습</span>
+              </div>
+              <div class="b-quote-text">오늘도 내 속도로 단정하게 한 줄을 채워본다.</div>
+              <div class="b-quote-foot">
+                <span>문장 수정 · 붙여넣기</span>
+                <span class="b-quote-cta">편집 →</span>
+              </div>
+            </div>
+
+            <div class="b-widget" data-doan-id="blo-size-widget">
+              <div class="b-size-row">
+                <span class="b-wtitle">글씨 크기</span>
+                <div class="b-size-right">
+                  <span class="b-step">-</span>
+                  <span class="b-size-val">32pt</span>
+                  <span class="b-step">+</span>
+                </div>
+              </div>
+              <div class="b-track">
+                <div class="b-fill" style="width: 50%;"></div>
+                <div class="b-knob" style="left: 46%;"></div>
+              </div>
+
+              <div class="b-opacity-head">
+                <span>가이드 투명도</span>
+                <strong>24%</strong>
+              </div>
+              <div class="b-track" style="margin-bottom: 0;">
+                <div class="b-fill" style="width: 28%;"></div>
+                <div class="b-knob" style="left: 24%;"></div>
+              </div>
+            </div>
+
+            <div class="b-widget" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;" data-doan-id="blo-mode-widget">
+              <div>
+                <div class="b-whead" style="margin-bottom: 8px;">
+                  <span class="b-wtitle">연습지 구성</span>
+                </div>
+                <div class="b-grid-2">
+                  <div class="b-chip">칸 + 문장</div>
+                  <div class="b-chip">원고지 칸만</div>
+                  <div class="b-chip active">줄노트만</div>
+                  <div class="b-chip">빈 연습지</div>
+                </div>
+
+                <div class="b-whead" style="margin-top: 14px; margin-bottom: 8px;">
+                  <span class="b-wtitle">가이드 흐름</span>
+                </div>
+                <div class="b-grid-2">
+                  <div class="b-chip active">점점 흐리게</div>
+                  <div class="b-chip">전체 동일</div>
+                </div>
+
+                <div class="b-whead" style="margin-top: 14px; margin-bottom: 8px;">
+                  <span class="b-wtitle">연습 글꼴</span>
+                </div>
+                <div class="b-font-stack">
+                  <div class="b-font-item">
+                    <span class="b-font-name" style="font-family: 'AppleMyungjo', Georgia, serif;">고운바탕 손글씨</span>
+                    <span class="b-font-tag">명조</span>
+                  </div>
+                  <div class="b-font-item active">
+                    <span class="b-font-name">나눔손글씨 펜</span>
+                    <span class="b-font-tag">사용 중</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="b-add-font">
+                <span>내 폰트 파일 추가</span>
+                <strong>+ .ttf / .otf</strong>
+              </div>
+            </div>
+          </aside>
+
+          <div class="b-sheet" data-doan-id="blo-sheet">
+            <div>
+              <div class="b-sheet-top">
+                <div>
+                  <div class="b-sheet-title">줄노트 문장 연습</div>
+                  <div class="b-sheet-sub">굿노트 필기처럼 문장을 길게 이어 쓰는 실전 연습</div>
+                </div>
+                <div class="b-btn-row">
+                  <div class="b-btn">원본 겹쳐보기</div>
+                  <div class="b-btn">다시 쓰기</div>
+                  <div class="b-btn sage">기록 저장</div>
+                </div>
+              </div>
+
+              <div class="b-lines" style="margin-top: 24px; gap: 22px;" data-doan-id="blo-lines">
+                <div class="b-line" style="height: 78px;">
+                  <span class="b-line-tag">1줄 · 진한 가이드 (24%)</span>
+                  <span class="b-ltext" style="font-family: 'Apple SD Gothic Neo', sans-serif; font-size: 32px; opacity: 0.24;">오늘도 내 속도로 단정하게 한 줄을 채워본다.</span>
+                  <span class="b-lwritten" style="font-family: 'Apple SD Gothic Neo', sans-serif; font-size: 32px; color: #1F2621;">오늘도 내 속도로 단정하게</span>
+                </div>
+                <div class="b-line" style="height: 78px;">
+                  <span class="b-line-tag">2줄 · 흐린 가이드 (14%)</span>
+                  <span class="b-ltext" style="font-family: 'Apple SD Gothic Neo', sans-serif; font-size: 32px; opacity: 0.14;">오늘도 내 속도로 단정하게 한 줄을 채워본다.</span>
+                </div>
+                <div class="b-line" style="height: 78px;">
+                  <span class="b-line-tag">3줄 · 아주 흐린 가이드 (7%)</span>
+                  <span class="b-ltext" style="font-family: 'Apple SD Gothic Neo', sans-serif; font-size: 32px; opacity: 0.07;">오늘도 내 속도로 단정하게 한 줄을 채워본다.</span>
+                </div>
+                <div class="b-line" style="height: 78px;">
+                  <span class="b-line-tag">4줄 · 빈 줄 (혼자 쓰기)</span>
+                  <span style="font-size: 12px; color: #849287;">가이드 없이 써본 뒤 상단 '원본 겹쳐보기'로 대조하세요</span>
+                </div>
+                <div class="b-line" style="height: 78px;">
+                  <span class="b-line-tag">5줄 · 빈 줄 (혼자 쓰기)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="b-toolbar" data-doan-id="blo-toolbar">
+              <div class="b-tool-group">
+                <div class="b-pen active">만년필</div>
+                <div class="b-pen">볼펜</div>
+                <div class="b-pen">연필</div>
+                <div class="b-pen">지우개</div>
+                <div class="b-vsep"></div>
+                <div class="b-width-dot"><span style="width: 5px; height: 5px; border-radius: 50%; background: #556359;"></span></div>
+                <div class="b-width-dot active"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2B5942;"></span></div>
+                <div class="b-width-dot"><span style="width: 11px; height: 11px; border-radius: 50%; background: #556359;"></span></div>
+              </div>
+              <div class="b-tool-group">
+                <span class="b-swatch" style="background: #2B5942;"></span>
+                <span class="b-swatch active" style="background: #1F2621;"></span>
+                <span class="b-swatch" style="background: #2C3F69;"></span>
+                <span class="b-swatch" style="background: #C95B40;"></span>
+                <div class="b-vsep"></div>
+                <div class="b-pen" style="padding: 0 8px;">실행취소</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="proposal-note">
+          <div class="proposal-note-head">
+            <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+            <span class="proposal-note-ref">조합안 변형 · 줄노트 문장 집중 모드</span>
+          </div>
+          <div>좌측 '연습지 구성'에서 줄노트만을 선택했을 때의 화면. 굿노트 실전 필기처럼 5줄이 단계별(24% → 14% → 7% → 빈 줄)로 펼쳐집니다.</div>
+          <div class="proposal-note-states">표시 상태: 줄노트 전용, 나눔손글씨 펜(32pt), 먹색 만년필 활성, 원본 겹쳐보기 꺼짐 · 생략 상태: 원고지 칸만 전용 화면</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =================================================================
+         프레임 2: 세로 반응형 화면 (780 x 1040)
+         ================================================================= -->
+    <div class="slot">
+      <section class="ipad-frame blend blend-port" data-doan-frame="blend-portrait" data-doan-title="조합안 반응형 · iPad 세로 (780×1040)">
+        <div class="bp-top-bar" data-doan-id="bp-top-bar">
+          <div class="bp-row1">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="b-butter-pill">오늘의 5분 필사</span>
+              <span style="font-size: 14px; font-weight: 800; color: #1F2621;">천천히 쓴 글씨에는 그날의 마음이 남는다.</span>
+            </div>
+            <div class="b-btn-row">
+              <div class="b-btn" style="height: 30px; padding: 0 10px;">문장 편집</div>
+              <div class="b-btn coral" style="height: 30px; padding: 0 10px;">원본 겹쳐보기</div>
+            </div>
+          </div>
+
+          <div class="bp-row2">
+            <div class="bp-slider-inline" data-doan-id="bp-size-ctrl">
+              <strong style="color: #1F2621;">글씨 크기</strong>
+              <span class="b-step" style="width: 22px; height: 22px; font-size: 13px;">-</span>
+              <div class="bp-mini-track"><div class="bp-mini-fill" style="width: 62%;"></div><div class="bp-mini-knob" style="left: 58%;"></div></div>
+              <span class="b-step" style="width: 22px; height: 22px; font-size: 13px;">+</span>
+              <strong style="color: #2B5942;">36pt</strong>
+            </div>
+
+            <div class="bp-slider-inline">
+              <span>투명도</span>
+              <div class="bp-mini-track" style="width: 64px;"><div class="bp-mini-fill" style="width: 34%;"></div><div class="bp-mini-knob" style="left: 28%;"></div></div>
+              <strong style="color: #1F2621;">28%</strong>
+            </div>
+
+            <div class="b-btn-row">
+              <div class="b-chip active" style="padding: 6px 10px; font-size: 11px;">칸 + 문장</div>
+              <div class="b-chip" style="padding: 6px 10px; font-size: 11px;">고운바탕 ▾</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bp-sheet" data-doan-id="bp-sheet">
+          <div>
+            <div class="b-sec-label">
+              <span>1단계 · 낱글자 칸 교정 (사분할 4칸)</span>
+              <span style="font-weight: 500;">세로 모드 자동 재배치</span>
+            </div>
+            <div class="bp-cells-4" data-doan-id="bp-cells">
+              <div class="bp-cell">
+                <span class="b-cell-step">진하게</span>
+                <span class="b-char" style="opacity: 0.28;">마</span>
+                <svg class="b-svg-overlay" viewBox="0 0 156 138" fill="none">
+                  <path d="M40 40 H80 V86 H40 Z" stroke="#2B5942" stroke-width="4.0" stroke-linejoin="round"/>
+                  <path d="M104 28 V110 M104 68 H124" stroke="#2B5942" stroke-width="4.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="bp-cell">
+                <span class="b-cell-step">흐리게</span>
+                <span class="b-char" style="opacity: 0.14;">마</span>
+              </div>
+              <div class="bp-cell">
+                <span class="b-cell-step">진하게</span>
+                <span class="b-char" style="opacity: 0.28;">음</span>
+              </div>
+              <div class="bp-cell">
+                <span class="b-cell-step">빈칸</span>
+              </div>
+            </div>
+
+            <div class="bp-lines" data-doan-id="bp-lines">
+              <div class="b-sec-label" style="margin-bottom: -6px;">
+                <span>2단계 · 문장 줄노트 이어쓰기 (세로 노트 5줄)</span>
+                <span style="font-weight: 500;">점점 흐리게</span>
+              </div>
+              <div class="bp-line">
+                <span class="b-line-tag">1줄 · 진하게 (28%)</span>
+                <span class="b-ltext" style="font-size: 31px; opacity: 0.26;">천천히 쓴 글씨에는 그날의 마음이 남는다.</span>
+                <span class="b-lwritten" style="font-size: 31px;">천천히 쓴 글씨에는</span>
+              </div>
+              <div class="bp-line">
+                <span class="b-line-tag">2줄 · 흐리게 (14%)</span>
+                <span class="b-ltext" style="font-size: 31px; opacity: 0.14;">천천히 쓴 글씨에는 그날의 마음이 남는다.</span>
+              </div>
+              <div class="bp-line">
+                <span class="b-line-tag">3줄 · 아주 흐리게 (7%)</span>
+                <span class="b-ltext" style="font-size: 31px; opacity: 0.07;">천천히 쓴 글씨에는 그날의 마음이 남는다.</span>
+              </div>
+              <div class="bp-line">
+                <span class="b-line-tag">4줄 · 빈 줄 (혼자 쓰기)</span>
+                <span style="font-size: 12px; color: #849287;">가이드 없이 직접 써보세요</span>
+              </div>
+              <div class="bp-line">
+                <span class="b-line-tag">5줄 · 빈 줄 (혼자 쓰기)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="b-toolbar" data-doan-id="bp-toolbar">
+            <div class="b-tool-group">
+              <div class="b-pen active">만년필</div>
+              <div class="b-pen">볼펜</div>
+              <div class="b-pen">연필</div>
+              <div class="b-pen">지우개</div>
+            </div>
+            <div class="b-tool-group">
+              <span class="b-swatch active" style="background: #2B5942;"></span>
+              <span class="b-swatch" style="background: #1F2621;"></span>
+              <span class="b-swatch" style="background: #2C3F69;"></span>
+              <span class="b-swatch" style="background: #C95B40;"></span>
+              <div class="b-vsep"></div>
+              <div class="b-pen" style="padding: 0 8px;">취소</div>
+              <div class="b-btn sage" style="height: 32px; padding: 0 11px;">저장</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <div class="proposal-note-head">
+          <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+          <span class="proposal-note-ref">조합안 반응형 · iPad 세로 (780×1040)</span>
+        </div>
+        <div>세로 회전 시 좌측 위젯이 상단 컴팩트 설정 바로 접혀 올라가고, 아래에 실제 노트 한 장 비율로 4칸 교정 + 5줄 문장 연습지가 시원하게 펼쳐집니다.</div>
+        <div class="proposal-note-states">표시 상태: 세로 반응형, 상단 글씨 크기/투명도 인라인 조절, 1줄 따라쓰기 진행 중 · 생략 상태: 폰트/용지 선택 팝오버 열림</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

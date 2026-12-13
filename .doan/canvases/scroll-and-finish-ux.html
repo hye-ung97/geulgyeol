@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="doan:canvas" content="scroll-and-finish-ux">
+  <meta name="doan:width" content="2480">
+  <title>추천안 시안 — 플로팅 버튼 제거 + 손가락 스크롤 &amp; 시트 끝 마무리 바</title>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--color-bg-canvas-board);
+      color: var(--color-ink-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      padding: 44px 60px 88px;
+      width: 2480px;
+    }
+
+    .board-header {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--color-border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .board-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .board-sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--color-ink-secondary);
+      line-height: 1.5;
+    }
+
+    .board-meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--color-ink-secondary);
+      line-height: 1.6;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1160px 1160px;
+      column-gap: 40px;
+      row-gap: 44px;
+      align-items: start;
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .slot {
+      padding-top: 44px;
+    }
+
+    .ipad-frame {
+      width: 1160px;
+      height: 800px;
+      background: var(--color-bg-linen);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .b-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .b-widget {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-widget);
+      padding: 15px 16px;
+    }
+
+    .b-whead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .b-wtitle {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .b-butter-pill {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--color-butter);
+      color: var(--color-butter-ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .b-quote-text {
+      font-family: var(--font-practice-serif);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--color-ink-primary);
+    }
+
+    .b-quote-foot {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      font-size: 12px;
+      color: var(--color-ink-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .b-track {
+      height: 7px;
+      border-radius: 7px;
+      background: var(--color-sage-track);
+      position: relative;
+      margin-bottom: 11px;
+    }
+
+    .b-fill {
+      height: 7px;
+      border-radius: 7px;
+      background: var(--color-sage);
+    }
+
+    .b-knob {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-surface-card);
+      border: 3px solid var(--color-sage);
+      position: absolute;
+      top: -4.5px;
+    }
+
+    .b-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .b-chip {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--color-ink-secondary);
+      text-align: center;
+    }
+
+    .b-chip.active {
+      background: var(--color-sage-soft);
+      border-color: var(--color-sage);
+      color: var(--color-sage);
+    }
+
+    .b-font-preview-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-sage);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .b-font-quick {
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-card);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-ink-secondary);
+      text-align: center;
+    }
+
+    .b-font-quick.more {
+      border-style: dashed;
+      background: var(--color-surface-soft);
+      color: var(--color-sage);
+      font-weight: 700;
+    }
+
+    /* Sheet */
+    .b-sheet {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sheet);
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .b-sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .sidebar-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-soft);
+      color: var(--color-ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-surface-card);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .b-btn.coral {
+      background: var(--color-coral-soft);
+      border-color: var(--color-coral-border);
+      color: var(--color-coral);
+    }
+
+    .b-btn.sage {
+      background: var(--color-sage);
+      border-color: var(--color-sage);
+      color: var(--color-surface-paper);
+    }
+
+    .scroll-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      padding: 16px 14px 8px 0;
+    }
+
+    .scrollbar-track {
+      position: absolute;
+      right: 0;
+      top: 16px;
+      bottom: 14px;
+      width: 4px;
+      border-radius: 4px;
+      background: var(--color-surface-soft);
+    }
+
+    .scrollbar-thumb {
+      width: 4px;
+      border-radius: 4px;
+      background: var(--color-border-strong);
+    }
+
+    .b-cells-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 11px;
+      margin-top: 9px;
+    }
+
+    .b-cell {
+      height: 124px;
+      border-radius: var(--radius-cell);
+      border: 1.5px solid var(--color-grid-outer);
+      background: var(--color-surface-card);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-cell::before {
+      content: "";
+      position: absolute;
+      top: 11px;
+      bottom: 11px;
+      left: 50%;
+      border-left: 1px dashed var(--color-grid-inner);
+    }
+
+    .b-cell::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      top: 50%;
+      border-top: 1px dashed var(--color-grid-inner);
+    }
+
+    .b-char {
+      font-family: var(--font-practice-serif);
+      font-size: 66px;
+      color: var(--color-ink-primary);
+      position: relative;
+      z-index: 1;
+    }
+
+    .b-line {
+      height: 74px;
+      border-bottom: 1.5px solid var(--color-rule-line);
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 9px;
+      position: relative;
+    }
+
+    .b-line::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 36px;
+      border-top: 1px dashed var(--color-rule-mid);
+    }
+
+    .b-ltext {
+      font-family: var(--font-practice-serif);
+      font-size: 36px;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--color-ink-primary);
+    }
+
+    .b-lwritten {
+      position: absolute;
+      left: 0;
+      bottom: 9px;
+      font-family: var(--font-practice-serif);
+      font-size: 36px;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--color-sage);
+    }
+
+    .bottom-fade-hint {
+      position: absolute;
+      left: 0;
+      right: 14px;
+      bottom: 0;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(252, 251, 247, 0), rgba(252, 251, 247, 0.94));
+      pointer-events: none;
+    }
+
+    /* Sheet End Finish Bar (in-flow at bottom of scroll, NOT floating!) */
+    .finish-bar {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .finish-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-ink-primary);
+    }
+
+    .finish-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--color-ink-secondary);
+    }
+
+    /* Toolbar */
+    .b-toolbar {
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .b-pen {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .b-pen.active {
+      background: var(--color-sage);
+      color: var(--color-surface-card);
+    }
+
+    .b-swatch {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid var(--color-surface-card);
+      box-shadow: 0 0 0 1px var(--color-border-strong);
+    }
+
+    .b-swatch.active {
+      box-shadow: 0 0 0 2px var(--color-sage);
+    }
+
+    .pencil-pill {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 9px;
+      background: var(--color-sage-soft);
+      border: 1px solid var(--color-sage);
+      color: var(--color-sage);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pencil-pill.touch {
+      background: var(--color-butter);
+      border-color: #D8C27A;
+      color: var(--color-butter-ink);
+    }
+
+    /* Frame 3: Exception Toolbar State */
+    .exception-card {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sheet);
+      padding: 26px 32px;
+      box-shadow: var(--shadow-frame);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .toolbar-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .tb-demo-box {
+      background: var(--color-bg-linen);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proposal-note {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--color-ink-secondary);
+    }
+
+    .not-in-code-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--color-ink-primary);
+      color: var(--color-surface-paper);
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .proposal-note strong {
+      color: var(--color-ink-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="board-header">
+    <div>
+      <h1 class="board-title">추천안 시안 — 플로팅 ▲/▼ 제거 + 손가락 스크롤 &amp; 시트 끝 마무리 바</h1>
+      <p class="board-sub">필기 동선을 가리는 플로팅 버튼을 없애 종이 여백을 100% 확보하고, 손가락 스크롤과 마지막 줄 아래 자연스러운 마무리 액션으로 연습 흐름을 완성합니다.</p>
+    </div>
+    <div class="board-meta">
+      기준 아이덴티티: 세이지 크림 필사 스터디 노트 (옵션 B 폰트 위젯 포함)<br>
+      제안 시안 · 코드 미반영 (not in code)
+    </div>
+  </header>
+
+  <main class="grid-2">
+
+    <!-- ===================================================================
+         상태 1: 연습 중 화면 (플로팅 버튼 제거, 100% 깨끗한 종이 + 스크롤 단서)
+         =================================================================== -->
+    <div class="slot">
+      <section class="ipad-frame" data-doan-frame="ux-clean-writing" data-doan-title="상태 1 · 연습 중 (플로팅 버튼 제거 · 종이 100% 개방)">
+        <aside class="b-side" data-doan-id="ux1-side">
+          <div class="b-widget">
+            <div class="b-whead">
+              <span style="font-size: 12px; font-weight: 700; color: var(--color-ink-secondary);">‹ 홈으로</span>
+              <span class="b-butter-pill">오늘의 5분 필사</span>
+            </div>
+            <div class="b-quote-text">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+            <div class="b-quote-foot"><span>다른 문장 · 직접 입력</span><strong style="color: var(--color-sage);">바꾸기 →</strong></div>
+          </div>
+
+          <div class="b-widget">
+            <div class="b-whead">
+              <span class="b-wtitle">글씨 크기</span>
+              <strong style="font-size: 17px; color: var(--color-sage);">44pt</strong>
+            </div>
+            <div class="b-track"><div class="b-fill" style="width: 66%;"></div><div class="b-knob" style="left: 62%;"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--color-ink-secondary); margin-bottom: 6px;">
+              <span>가이드 투명도</span><strong style="color: var(--color-ink-primary);">28%</strong>
+            </div>
+            <div class="b-track" style="margin-bottom: 0;"><div class="b-fill" style="width: 34%;"></div><div class="b-knob" style="left: 30%;"></div></div>
+          </div>
+
+          <div class="b-widget" style="flex: 1;">
+            <div class="b-whead"><span class="b-wtitle">연습지 구성</span></div>
+            <div class="b-grid-2">
+              <div class="b-chip active">칸 + 문장</div>
+              <div class="b-chip">원고지 칸만</div>
+              <div class="b-chip">줄노트만</div>
+              <div class="b-chip">빈 연습지</div>
+            </div>
+            <div class="b-whead" style="margin-top: 12px; margin-bottom: 6px;">
+              <span class="b-wtitle">연습 글꼴</span>
+              <span style="font-size: 11px; color: var(--color-ink-subtle);">총 5개 보유</span>
+            </div>
+            <div class="b-font-preview-card">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--color-sage);">
+                <span>고운바탕 손글씨</span>
+                <span style="padding: 1px 6px; border-radius: 5px; background: var(--color-sage-soft);">변경 ▾</span>
+              </div>
+              <div style="font-family: var(--font-practice-serif); font-size: 15px;">천천히 쓴 글씨에는</div>
+            </div>
+            <div class="b-grid-2" style="margin-top: 7px;">
+              <div class="b-font-quick">나눔손글씨</div>
+              <div class="b-font-quick">고운돋움</div>
+              <div class="b-font-quick" style="font-family: var(--font-practice-serif);">나눔명조</div>
+              <div class="b-font-quick more">+ 더보기 · 추가</div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="b-sheet" data-doan-id="ux1-sheet">
+          <div class="b-sheet-top">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="sidebar-toggle-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M6 3V13" stroke="currentColor" stroke-width="1.4"/></svg>
+              </span>
+              <div>
+                <div style="font-size: 15px; font-weight: 800;">오늘의 글씨 노트</div>
+                <div style="font-size: 11.5px; color: var(--color-ink-secondary);">펜슬로 쓰고 손가락으로 위·아래 스크롤하세요</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 7px;">
+              <span class="b-btn">원본 겹쳐보기</span>
+              <span class="b-btn">다시 쓰기</span>
+              <span class="b-btn sage">기록 저장</span>
+            </div>
+          </div>
+
+          <div class="scroll-viewport" data-doan-id="ux1-scroll-area">
+            <!-- 우측 은은한 스크롤 인디케이터 (상단 위치) -->
+            <div class="scrollbar-track"><div class="scrollbar-thumb" style="height: 150px; margin-top: 6px;"></div></div>
+
+            <div style="font-size: 12px; font-weight: 700; color: var(--color-ink-secondary); display: flex; justify-content: space-between;">
+              <span>1단계 · 핵심 글자 칸 교정 (사분할)</span>
+              <span style="font-weight: 500; color: var(--color-ink-subtle);">플로팅 버튼 없음 · 오른손 방해 0</span>
+            </div>
+            <div class="b-cells-5">
+              <div class="b-cell"><span class="b-char" style="opacity: 0.28;">마</span></div>
+              <div class="b-cell"><span class="b-char" style="opacity: 0.14;">마</span></div>
+              <div class="b-cell"><span class="b-char" style="opacity: 0.28;">음</span></div>
+              <div class="b-cell"><span class="b-char" style="opacity: 0.14;">음</span></div>
+              <div class="b-cell"></div>
+            </div>
+
+            <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-ink-secondary); display: flex; justify-content: space-between;">
+                <span>2단계 · 진한 가이드 따라쓰기 (28%)</span>
+                <span style="font-weight: 500; color: var(--color-ink-subtle);">44pt · 2줄 자동 나눔</span>
+              </div>
+              <div class="b-line">
+                <span class="b-ltext" style="opacity: 0.26;">천천히 쓴 글씨에는</span>
+                <span class="b-lwritten">천천히 쓴 글씨에는</span>
+              </div>
+              <div class="b-line">
+                <span class="b-ltext" style="opacity: 0.26;">그날의 마음이 남는다.</span>
+                <span class="b-lwritten">그날의 마음이</span>
+              </div>
+
+              <!-- 자연스럽게 다음 단계가 살짝 걸려 보여 스크롤 가능함을 직관적으로 암시 -->
+              <div style="margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--color-ink-secondary);">
+                3단계 · 흐린 가이드 따라쓰기 (13%)
+              </div>
+              <div class="b-line">
+                <span class="b-ltext" style="opacity: 0.13;">천천히 쓴 글씨에는</span>
+              </div>
+            </div>
+
+            <div class="bottom-fade-hint"></div>
+          </div>
+
+          <div class="b-toolbar" data-doan-id="ux1-toolbar">
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <span class="b-pen active">만년필</span>
+              <span class="b-pen">볼펜</span>
+              <span class="b-pen">연필</span>
+              <span class="b-pen">지우개</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span class="b-swatch active" style="background: var(--ink-forest);"></span>
+              <span class="b-swatch" style="background: var(--ink-charcoal);"></span>
+              <span class="b-swatch" style="background: var(--ink-navy);"></span>
+              <span class="b-swatch" style="background: var(--ink-terracotta);"></span>
+              <span class="pencil-pill">펜슬 전용 · 손가락 스크롤</span>
+              <span class="b-pen" style="padding: 0 6px;">실행취소</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+        <strong>상태 1 · 연습 중 화면</strong> — 우측 하단 플로팅 버튼을 제거해 오른손 필기 공간을 100% 비웠습니다. 우측 스크롤바와 하단에 살짝 걸친 3단계 줄로 "내리면 더 있다"는 단서를 자연스럽게 줍니다.
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         상태 2: 맨 아래까지 스크롤했을 때 (시트 끝 마무리 바)
+         =================================================================== -->
+    <div class="slot">
+      <section class="ipad-frame" data-doan-frame="ux-scrolled-bottom" data-doan-title="상태 2 · 마지막 줄까지 스크롤 (시트 끝 마무리 바)">
+        <aside class="b-side" data-doan-id="ux2-side">
+          <div class="b-widget">
+            <div class="b-whead">
+              <span style="font-size: 12px; font-weight: 700; color: var(--color-ink-secondary);">‹ 홈으로</span>
+              <span class="b-butter-pill">오늘의 5분 필사</span>
+            </div>
+            <div class="b-quote-text">천천히 쓴 글씨에는 그날의 마음이 남는다.</div>
+            <div class="b-quote-foot"><span>다른 문장 · 직접 입력</span><strong style="color: var(--color-sage);">바꾸기 →</strong></div>
+          </div>
+
+          <div class="b-widget">
+            <div class="b-whead">
+              <span class="b-wtitle">글씨 크기</span>
+              <strong style="font-size: 17px; color: var(--color-sage);">44pt</strong>
+            </div>
+            <div class="b-track"><div class="b-fill" style="width: 66%;"></div><div class="b-knob" style="left: 62%;"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--color-ink-secondary); margin-bottom: 6px;">
+              <span>가이드 투명도</span><strong style="color: var(--color-ink-primary);">28%</strong>
+            </div>
+            <div class="b-track" style="margin-bottom: 0;"><div class="b-fill" style="width: 34%;"></div><div class="b-knob" style="left: 30%;"></div></div>
+          </div>
+
+          <div class="b-widget" style="flex: 1;">
+            <div class="b-whead"><span class="b-wtitle">연습지 구성</span></div>
+            <div class="b-grid-2">
+              <div class="b-chip active">칸 + 문장</div>
+              <div class="b-chip">원고지 칸만</div>
+              <div class="b-chip">줄노트만</div>
+              <div class="b-chip">빈 연습지</div>
+            </div>
+            <div class="b-whead" style="margin-top: 12px; margin-bottom: 6px;">
+              <span class="b-wtitle">연습 글꼴</span>
+              <span style="font-size: 11px; color: var(--color-ink-subtle);">총 5개 보유</span>
+            </div>
+            <div class="b-font-preview-card">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--color-sage);">
+                <span>고운바탕 손글씨</span>
+                <span style="padding: 1px 6px; border-radius: 5px; background: var(--color-sage-soft);">변경 ▾</span>
+              </div>
+              <div style="font-family: var(--font-practice-serif); font-size: 15px;">천천히 쓴 글씨에는</div>
+            </div>
+            <div class="b-grid-2" style="margin-top: 7px;">
+              <div class="b-font-quick">나눔손글씨</div>
+              <div class="b-font-quick">고운돋움</div>
+              <div class="b-font-quick" style="font-family: var(--font-practice-serif);">나눔명조</div>
+              <div class="b-font-quick more">+ 더보기 · 추가</div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="b-sheet" data-doan-id="ux2-sheet">
+          <div class="b-sheet-top">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="sidebar-toggle-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M6 3V13" stroke="currentColor" stroke-width="1.4"/></svg>
+              </span>
+              <div>
+                <div style="font-size: 15px; font-weight: 800;">오늘의 글씨 노트</div>
+                <div style="font-size: 11.5px; color: var(--color-ink-secondary);">마지막 줄까지 모두 작성했습니다</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 7px;">
+              <span class="b-btn coral">겹쳐보기 켜짐</span>
+              <span class="b-btn">다시 쓰기</span>
+              <span class="b-btn sage">기록 저장</span>
+            </div>
+          </div>
+
+          <div class="scroll-viewport" data-doan-id="ux2-scroll-area">
+            <!-- 우측 스크롤 인디케이터 (최하단 위치) -->
+            <div class="scrollbar-track"><div class="scrollbar-thumb" style="height: 150px; margin-top: 410px;"></div></div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-ink-secondary);">
+                3단계 · 흐린 가이드 따라쓰기 (13%)
+              </div>
+              <div class="b-line">
+                <span class="b-ltext" style="opacity: 0.13;">그날의 마음이 남는다.</span>
+                <span class="b-lwritten">그날의 마음이 남는다.</span>
+              </div>
+
+              <div style="margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--color-coral);">
+                4단계 · 빈 줄 혼자 쓰기 + 원본 겹쳐보기
+              </div>
+              <div class="b-line">
+                <span class="b-ltext" style="color: var(--color-coral); opacity: 0.28;">천천히 쓴 글씨에는</span>
+                <span class="b-lwritten" style="left: 2px; bottom: 7px;">천천히 쓴 글씨에는</span>
+              </div>
+              <div class="b-line">
+                <span class="b-ltext" style="color: var(--color-coral); opacity: 0.28;">그날의 마음이 남는다.</span>
+                <span class="b-lwritten" style="left: 2px; bottom: 7px;">그날의 마음이 남는다.</span>
+              </div>
+
+              <!-- 시트 맨 아래에 자연스럽게 붙어 있는 마무리 바 (둥둥 떠있지 않음!) -->
+              <div class="finish-bar" data-doan-id="ux2-finish-bar">
+                <div>
+                  <div class="finish-title">이 문장 연습을 마치셨나요?</div>
+                  <div class="finish-sub">지금 쓴 노트를 기록에 남기거나 바로 다음 문장으로 이어갈 수 있어요</div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                  <span class="b-btn">맨 위로 ↑</span>
+                  <span class="b-btn">기록 저장</span>
+                  <span class="b-btn sage">다음 문장 연습 →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="b-toolbar" data-doan-id="ux2-toolbar">
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <span class="b-pen active">만년필</span>
+              <span class="b-pen">볼펜</span>
+              <span class="b-pen">연필</span>
+              <span class="b-pen">지우개</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span class="b-swatch active" style="background: var(--ink-forest);"></span>
+              <span class="b-swatch" style="background: var(--ink-charcoal);"></span>
+              <span class="b-swatch" style="background: var(--ink-navy);"></span>
+              <span class="b-swatch" style="background: var(--ink-terracotta);"></span>
+              <span class="pencil-pill">펜슬 전용 · 손가락 스크롤</span>
+              <span class="b-pen" style="padding: 0 6px;">실행취소</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+        <strong>상태 2 · 시트 끝 마무리 바</strong> — 마지막 빈 줄까지 쓰고 내려오면 종이 맨 아래에 <strong>맨 위로 ↑ / 기록 저장 / 다음 문장 연습 →</strong> 바가 자연스럽게 나타납니다.
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         상태 3: 예외 처리 — '펜슬+터치(손가락 필기)' 모드일 때만 하단 툴바에 ▲/▼ 자동 노출
+         =================================================================== -->
+    <div class="slot full-span">
+      <section class="exception-card" data-doan-frame="ux-finger-draw-toolbar" data-doan-title="상태 3 · 예외 처리 (손가락 필기 모드일 때만 툴바에 ▲/▼ 자동 표시)">
+        <div>
+          <h2 style="font-size: 18px; font-weight: 800;">예외 상태: Apple Pencil 없이 손가락으로 쓸 때만 ▲/▼ 스크롤 버튼 노출</h2>
+          <p style="margin-top: 4px; font-size: 13px; color: var(--color-ink-secondary);">평소(펜슬 전용)에는 캔버스와 툴바 모두 깔끔하게 유지하고, 손가락 필기(펜슬+터치)로 전환해 한 손가락 스크롤이 막힐 때만 하단 툴바에 작은 ▲/▼ 이동 버튼이 나타납니다.</p>
+        </div>
+
+        <div class="toolbar-compare-grid">
+          <div class="tb-demo-box" data-doan-id="ux3-normal">
+            <div style="font-size: 12px; font-weight: 700; color: var(--color-sage);">기본 상태 · Apple Pencil 전용 (손가락으로 자유롭게 스크롤)</div>
+            <div class="b-toolbar" style="margin-top: 0;">
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <span class="b-pen active">만년필</span>
+                <span class="b-pen">볼펜</span>
+                <span class="b-pen">연필</span>
+                <span class="b-pen">지우개</span>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <span class="b-swatch active" style="background: var(--ink-forest);"></span>
+                <span class="b-swatch" style="background: var(--ink-charcoal);"></span>
+                <span class="pencil-pill">펜슬 전용</span>
+                <span class="b-pen" style="padding: 0 6px;">실행취소</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tb-demo-box" data-doan-id="ux3-touch">
+            <div style="font-size: 12px; font-weight: 700; color: var(--color-butter-ink);">예외 상태 · 펜슬+터치 모드 (손가락 필기 중 → 툴바에 ▲/▼ 자동 표시)</div>
+            <div class="b-toolbar" style="margin-top: 0;">
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <span class="b-pen active">만년필</span>
+                <span class="b-pen">볼펜</span>
+                <span class="b-pen">연필</span>
+                <span class="b-pen">지우개</span>
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <span class="pencil-pill touch">펜슬+터치</span>
+                <span class="b-btn" style="height: 30px; padding: 0 9px; font-size: 11px;">▲</span>
+                <span class="b-btn" style="height: 30px; padding: 0 9px; font-size: 11px;">▼</span>
+                <span class="b-pen" style="padding: 0 6px;">취소</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+        <strong>상태 3 · 예외 처리 툴바</strong> — 평소엔 화면을 가리지 않고, 손가락 필기 모드에서만 하단 툴바 안쪽에 ▲/▼ 스크롤 보조 버튼이 나타나도록 깔끔하게 분리합니다.
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

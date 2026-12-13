@@ -1,0 +1,476 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA000101 /* HanhoekNoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000101 /* HanhoekNoteApp.swift */; };
+		AA000102 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000102 /* Theme.swift */; };
+		AA000103 /* PracticeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000103 /* PracticeModels.swift */; };
+		AA000104 /* PracticeCurriculum.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000104 /* PracticeCurriculum.swift */; };
+		AA000117 /* AppStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000117 /* AppStrings.swift */; };
+		AA000105 /* FontManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000105 /* FontManager.swift */; };
+		AA000106 /* PracticeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000106 /* PracticeStore.swift */; };
+		AA000107 /* PencilCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000107 /* PencilCanvasView.swift */; };
+		AA000108 /* PaperGuideOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000108 /* PaperGuideOverlay.swift */; };
+		AA000109 /* PenToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000109 /* PenToolbarView.swift */; };
+		AA000110 /* PracticeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000110 /* PracticeWidgets.swift */; };
+		AA000111 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000111 /* RootView.swift */; };
+		AA000112 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000112 /* HomeView.swift */; };
+		AA000113 /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000113 /* PracticeView.swift */; };
+		AA000114 /* CustomTextSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000114 /* CustomTextSheetView.swift */; };
+		AA000115 /* FontManagerSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000115 /* FontManagerSheetView.swift */; };
+		AA000116 /* HistoryGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000116 /* HistoryGalleryView.swift */; };
+		AA000201 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB000201 /* Assets.xcassets */; };
+		AA000202 /* GowunBatang-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000202 /* GowunBatang-Regular.ttf */; };
+		AA000203 /* NanumPenScript-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000203 /* NanumPenScript-Regular.ttf */; };
+		AA000204 /* GowunDodum-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000204 /* GowunDodum-Regular.ttf */; };
+		AA000205 /* NanumMyeongjo-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000205 /* NanumMyeongjo-Regular.ttf */; };
+		AA000206 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = BB000206 /* OFL.txt */; };
+		AA000207 /* Gaegu-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000207 /* Gaegu-Regular.ttf */; };
+		AA000208 /* CuteFont-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000208 /* CuteFont-Regular.ttf */; };
+		AA000209 /* HiMelody-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000209 /* HiMelody-Regular.ttf */; };
+		AA000210 /* GamjaFlower-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000210 /* GamjaFlower-Regular.ttf */; };
+		AA000211 /* Dongle-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000211 /* Dongle-Regular.ttf */; };
+		AA000212 /* NanumBrushScript-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000212 /* NanumBrushScript-Regular.ttf */; };
+		AA000213 /* YeonSung-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000213 /* YeonSung-Regular.ttf */; };
+		AA000214 /* GrandifloraOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000214 /* GrandifloraOne-Regular.ttf */; };
+		AA000215 /* PoorStory-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000215 /* PoorStory-Regular.ttf */; };
+		AA000216 /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000216 /* Caveat.ttf */; };
+		AA000217 /* PatrickHand-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000217 /* PatrickHand-Regular.ttf */; };
+		AA000218 /* Kalam-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000218 /* Kalam-Regular.ttf */; };
+		AA000219 /* ArchitectsDaughter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000219 /* ArchitectsDaughter-Regular.ttf */; };
+		AA000220 /* DancingScript.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000220 /* DancingScript.ttf */; };
+		AA000221 /* Sacramento-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000221 /* Sacramento-Regular.ttf */; };
+		AA000222 /* Parisienne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000222 /* Parisienne-Regular.ttf */; };
+		AA000223 /* GreatVibes-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB000223 /* GreatVibes-Regular.ttf */; };
+		AA000224 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = BB000224 /* InfoPlist.strings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BB000001 /* HanhoekNote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HanhoekNote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB000100 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB000101 /* HanhoekNoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanhoekNoteApp.swift; sourceTree = "<group>"; };
+		BB000102 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		BB000103 /* PracticeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModels.swift; sourceTree = "<group>"; };
+		BB000104 /* PracticeCurriculum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeCurriculum.swift; sourceTree = "<group>"; };
+		BB000117 /* AppStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStrings.swift; sourceTree = "<group>"; };
+		BB000105 /* FontManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontManager.swift; sourceTree = "<group>"; };
+		BB000106 /* PracticeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeStore.swift; sourceTree = "<group>"; };
+		BB000107 /* PencilCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilCanvasView.swift; sourceTree = "<group>"; };
+		BB000108 /* PaperGuideOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperGuideOverlay.swift; sourceTree = "<group>"; };
+		BB000109 /* PenToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenToolbarView.swift; sourceTree = "<group>"; };
+		BB000110 /* PracticeWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeWidgets.swift; sourceTree = "<group>"; };
+		BB000111 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		BB000112 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		BB000113 /* PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
+		BB000114 /* CustomTextSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTextSheetView.swift; sourceTree = "<group>"; };
+		BB000115 /* FontManagerSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontManagerSheetView.swift; sourceTree = "<group>"; };
+		BB000116 /* HistoryGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryGalleryView.swift; sourceTree = "<group>"; };
+		BB000201 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BB000202 /* GowunBatang-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GowunBatang-Regular.ttf"; sourceTree = "<group>"; };
+		BB000203 /* NanumPenScript-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NanumPenScript-Regular.ttf"; sourceTree = "<group>"; };
+		BB000204 /* GowunDodum-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GowunDodum-Regular.ttf"; sourceTree = "<group>"; };
+		BB000205 /* NanumMyeongjo-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NanumMyeongjo-Regular.ttf"; sourceTree = "<group>"; };
+		BB000206 /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL.txt; sourceTree = "<group>"; };
+		BB000207 /* Gaegu-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Gaegu-Regular.ttf"; sourceTree = "<group>"; };
+		BB000208 /* CuteFont-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CuteFont-Regular.ttf"; sourceTree = "<group>"; };
+		BB000209 /* HiMelody-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "HiMelody-Regular.ttf"; sourceTree = "<group>"; };
+		BB000210 /* GamjaFlower-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GamjaFlower-Regular.ttf"; sourceTree = "<group>"; };
+		BB000211 /* Dongle-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Dongle-Regular.ttf"; sourceTree = "<group>"; };
+		BB000212 /* NanumBrushScript-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NanumBrushScript-Regular.ttf"; sourceTree = "<group>"; };
+		BB000213 /* YeonSung-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YeonSung-Regular.ttf"; sourceTree = "<group>"; };
+		BB000214 /* GrandifloraOne-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GrandifloraOne-Regular.ttf"; sourceTree = "<group>"; };
+		BB000215 /* PoorStory-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PoorStory-Regular.ttf"; sourceTree = "<group>"; };
+		BB000216 /* Caveat.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Caveat.ttf"; sourceTree = "<group>"; };
+		BB000217 /* PatrickHand-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PatrickHand-Regular.ttf"; sourceTree = "<group>"; };
+		BB000218 /* Kalam-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Kalam-Regular.ttf"; sourceTree = "<group>"; };
+		BB000219 /* ArchitectsDaughter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ArchitectsDaughter-Regular.ttf"; sourceTree = "<group>"; };
+		BB000220 /* DancingScript.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "DancingScript.ttf"; sourceTree = "<group>"; };
+		BB000221 /* Sacramento-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sacramento-Regular.ttf"; sourceTree = "<group>"; };
+		BB000222 /* Parisienne-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Parisienne-Regular.ttf"; sourceTree = "<group>"; };
+		BB000223 /* GreatVibes-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GreatVibes-Regular.ttf"; sourceTree = "<group>"; };
+		BB000225 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = "ko.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		BB000226 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "en.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CC000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DD000001 = {
+			isa = PBXGroup;
+			children = (
+				DD000002 /* HanhoekNote */,
+				DD000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DD000002 /* HanhoekNote */ = {
+			isa = PBXGroup;
+			children = (
+				BB000100 /* Info.plist */,
+				BB000101 /* HanhoekNoteApp.swift */,
+				DD000010 /* Theme */,
+				DD000011 /* Models */,
+				DD000012 /* Services */,
+				DD000013 /* Components */,
+				DD000014 /* Views */,
+				DD000015 /* Resources */,
+			);
+			path = HanhoekNote;
+			sourceTree = "<group>";
+		};
+		DD000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB000001 /* HanhoekNote.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DD000010 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				BB000102 /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		DD000011 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB000103 /* PracticeModels.swift */,
+				BB000104 /* PracticeCurriculum.swift */,
+				BB000117 /* AppStrings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DD000012 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BB000105 /* FontManager.swift */,
+				BB000106 /* PracticeStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DD000013 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				BB000107 /* PencilCanvasView.swift */,
+				BB000108 /* PaperGuideOverlay.swift */,
+				BB000109 /* PenToolbarView.swift */,
+				BB000110 /* PracticeWidgets.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		DD000014 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB000111 /* RootView.swift */,
+				BB000112 /* HomeView.swift */,
+				BB000113 /* PracticeView.swift */,
+				BB000114 /* CustomTextSheetView.swift */,
+				BB000115 /* FontManagerSheetView.swift */,
+				BB000116 /* HistoryGalleryView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DD000015 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BB000201 /* Assets.xcassets */,
+				BB000224 /* InfoPlist.strings */,
+				DD000016 /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DD000016 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				BB000202 /* GowunBatang-Regular.ttf */,
+				BB000203 /* NanumPenScript-Regular.ttf */,
+				BB000204 /* GowunDodum-Regular.ttf */,
+				BB000205 /* NanumMyeongjo-Regular.ttf */,
+				BB000206 /* OFL.txt */,
+				BB000207 /* Gaegu-Regular.ttf */,
+				BB000208 /* CuteFont-Regular.ttf */,
+				BB000209 /* HiMelody-Regular.ttf */,
+				BB000210 /* GamjaFlower-Regular.ttf */,
+				BB000211 /* Dongle-Regular.ttf */,
+				BB000212 /* NanumBrushScript-Regular.ttf */,
+				BB000213 /* YeonSung-Regular.ttf */,
+				BB000214 /* GrandifloraOne-Regular.ttf */,
+				BB000215 /* PoorStory-Regular.ttf */,
+				BB000216 /* Caveat.ttf */,
+				BB000217 /* PatrickHand-Regular.ttf */,
+				BB000218 /* Kalam-Regular.ttf */,
+				BB000219 /* ArchitectsDaughter-Regular.ttf */,
+				BB000220 /* DancingScript.ttf */,
+				BB000221 /* Sacramento-Regular.ttf */,
+				BB000222 /* Parisienne-Regular.ttf */,
+				BB000223 /* GreatVibes-Regular.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE000001 /* HanhoekNote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF000002 /* Build configuration list for PBXNativeTarget "HanhoekNote" */;
+			buildPhases = (
+				EE000010 /* Sources */,
+				CC000001 /* Frameworks */,
+				EE000011 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HanhoekNote;
+			productName = HanhoekNote;
+			productReference = BB000001 /* HanhoekNote.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EE000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = FF000001 /* Build configuration list for PBXProject "HanhoekNote" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ko,
+				en,
+				Base,
+			);
+			mainGroup = DD000001;
+			productRefGroup = DD000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EE000001 /* HanhoekNote */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EE000011 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000201 /* Assets.xcassets in Resources */,
+				AA000202 /* GowunBatang-Regular.ttf in Resources */,
+				AA000203 /* NanumPenScript-Regular.ttf in Resources */,
+				AA000204 /* GowunDodum-Regular.ttf in Resources */,
+				AA000205 /* NanumMyeongjo-Regular.ttf in Resources */,
+				AA000206 /* OFL.txt in Resources */,
+				AA000207 /* Gaegu-Regular.ttf in Resources */,
+				AA000208 /* CuteFont-Regular.ttf in Resources */,
+				AA000209 /* HiMelody-Regular.ttf in Resources */,
+				AA000210 /* GamjaFlower-Regular.ttf in Resources */,
+				AA000211 /* Dongle-Regular.ttf in Resources */,
+				AA000212 /* NanumBrushScript-Regular.ttf in Resources */,
+				AA000213 /* YeonSung-Regular.ttf in Resources */,
+				AA000214 /* GrandifloraOne-Regular.ttf in Resources */,
+				AA000215 /* PoorStory-Regular.ttf in Resources */,
+				AA000216 /* Caveat.ttf in Resources */,
+				AA000217 /* PatrickHand-Regular.ttf in Resources */,
+				AA000218 /* Kalam-Regular.ttf in Resources */,
+				AA000219 /* ArchitectsDaughter-Regular.ttf in Resources */,
+				AA000220 /* DancingScript.ttf in Resources */,
+				AA000221 /* Sacramento-Regular.ttf in Resources */,
+				AA000222 /* Parisienne-Regular.ttf in Resources */,
+				AA000223 /* GreatVibes-Regular.ttf in Resources */,
+				AA000224 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EE000010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000101 /* HanhoekNoteApp.swift in Sources */,
+				AA000102 /* Theme.swift in Sources */,
+				AA000103 /* PracticeModels.swift in Sources */,
+				AA000104 /* PracticeCurriculum.swift in Sources */,
+				AA000117 /* AppStrings.swift in Sources */,
+				AA000105 /* FontManager.swift in Sources */,
+				AA000106 /* PracticeStore.swift in Sources */,
+				AA000107 /* PencilCanvasView.swift in Sources */,
+				AA000108 /* PaperGuideOverlay.swift in Sources */,
+				AA000109 /* PenToolbarView.swift in Sources */,
+				AA000110 /* PracticeWidgets.swift in Sources */,
+				AA000111 /* RootView.swift in Sources */,
+				AA000112 /* HomeView.swift in Sources */,
+				AA000113 /* PracticeView.swift in Sources */,
+				AA000114 /* CustomTextSheetView.swift in Sources */,
+				AA000115 /* FontManagerSheetView.swift in Sources */,
+				AA000116 /* HistoryGalleryView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		BB000224 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				BB000225 /* ko */,
+				BB000226 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		FF000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FF000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FF000020 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 8WG923S3SM;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HanhoekNote/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hanhoek.note.hyung;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FF000021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 8WG923S3SM;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HanhoekNote/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hanhoek.note.hyung;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FF000001 /* Build configuration list for PBXProject "HanhoekNote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF000010 /* Debug */,
+				FF000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF000002 /* Build configuration list for PBXNativeTarget "HanhoekNote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF000020 /* Debug */,
+				FF000021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EE000000 /* Project object */;
+}

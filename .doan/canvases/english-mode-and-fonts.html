@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="doan:canvas" content="english-mode-and-fonts">
+  <meta name="doan:width" content="2460">
+  <title>영어 버전 시안 — 영어 4선 노트 · 글로벌 UI · 영어 손글씨 폰트 8종</title>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <style>
+    @font-face { font-family: "EnCaveat"; src: url("../assets/font-samples-en/Caveat.ttf") format("truetype"); }
+    @font-face { font-family: "EnPatrick"; src: url("../assets/font-samples-en/PatrickHand-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "EnKalam"; src: url("../assets/font-samples-en/Kalam-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "EnArchitect"; src: url("../assets/font-samples-en/ArchitectsDaughter-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "EnDancing"; src: url("../assets/font-samples-en/DancingScript.ttf") format("truetype"); }
+    @font-face { font-family: "EnSacramento"; src: url("../assets/font-samples-en/Sacramento-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "EnParisienne"; src: url("../assets/font-samples-en/Parisienne-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "EnGreatVibes"; src: url("../assets/font-samples-en/GreatVibes-Regular.ttf") format("truetype"); }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--color-bg-canvas-board);
+      color: var(--color-ink-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      padding: 44px 60px 88px;
+      width: 2460px;
+    }
+
+    .board-header {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--color-border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .board-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .board-sub {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--color-ink-secondary);
+      line-height: 1.5;
+    }
+
+    .board-meta {
+      text-align: right;
+      font-size: 13px;
+      color: var(--color-ink-secondary);
+      line-height: 1.6;
+    }
+
+    .top-pair {
+      display: grid;
+      grid-template-columns: 1150px 1150px;
+      column-gap: 40px;
+      align-items: start;
+    }
+
+    .slot {
+      padding-top: 44px;
+    }
+
+    .ipad-frame {
+      width: 1150px;
+      height: 800px;
+      background: var(--color-bg-linen);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .b-side {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .b-widget {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-widget);
+      padding: 14px 16px;
+    }
+
+    /* Language Segment Toggle */
+    .lang-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      margin-bottom: 10px;
+    }
+
+    .lang-opt {
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-ink-secondary);
+      text-align: center;
+    }
+
+    .lang-opt.active {
+      background: var(--color-sage);
+      color: var(--color-surface-paper);
+    }
+
+    .b-whead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .b-wtitle {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .b-butter-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--color-butter);
+      color: var(--color-butter-ink);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .b-quote-foot {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      font-size: 11.5px;
+      color: var(--color-ink-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .b-track {
+      height: 6px;
+      border-radius: 6px;
+      background: var(--color-sage-track);
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .b-fill {
+      height: 6px;
+      border-radius: 6px;
+      background: var(--color-sage);
+    }
+
+    .b-knob {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--color-surface-card);
+      border: 3px solid var(--color-sage);
+      position: absolute;
+      top: -4.5px;
+    }
+
+    .b-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .b-chip {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--color-ink-secondary);
+      text-align: center;
+    }
+
+    .b-chip.active {
+      background: var(--color-sage-soft);
+      border-color: var(--color-sage);
+      color: var(--color-sage);
+    }
+
+    .b-font-preview-card {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-sage);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .b-font-quick {
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-card);
+      font-size: 12px;
+      color: var(--color-ink-secondary);
+      text-align: center;
+    }
+
+    .b-font-quick.more {
+      border-style: dashed;
+      background: var(--color-surface-soft);
+      color: var(--color-sage);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Sheet */
+    .b-sheet {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sheet);
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .b-sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .sidebar-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-soft);
+      color: var(--color-ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-btn {
+      height: 33px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-surface-card);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .b-btn.coral {
+      background: var(--color-coral-soft);
+      border-color: var(--color-coral-border);
+      color: var(--color-coral);
+    }
+
+    .b-btn.sage {
+      background: var(--color-sage);
+      border-color: var(--color-sage);
+      color: var(--color-surface-paper);
+    }
+
+    /* English 4-Line Guide (Ascender / x-height / Baseline / Descender) */
+    .four-line-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--color-ink-subtle);
+      align-items: center;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 14px;
+      height: 2px;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+
+    .en-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .en-box-4line {
+      height: 114px;
+      border-radius: 14px;
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-grid-outer);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 4 horizontal guides inside box */
+    .fl-asc { position: absolute; left: 0; right: 0; top: 20px; border-top: 1px solid #DFE7DE; }
+    .fl-mid { position: absolute; left: 0; right: 0; top: 48px; border-top: 1px dashed #B9CAB8; }
+    .fl-base { position: absolute; left: 0; right: 0; top: 82px; border-top: 1.5px solid #95AF97; }
+    .fl-desc { position: absolute; left: 0; right: 0; top: 102px; border-top: 1px solid #EAEFE9; }
+
+    .en-box-glyph {
+      font-size: 56px;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+      transform: translateY(-2px);
+    }
+
+    .en-ruled-4line {
+      height: 92px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+    }
+
+    .en-ruled-4line .fl-asc { top: 12px; }
+    .en-ruled-4line .fl-mid { top: 38px; }
+    .en-ruled-4line .fl-base { top: 68px; }
+    .en-ruled-4line .fl-desc { top: 86px; }
+
+    .en-line-tag {
+      position: absolute;
+      top: -4px;
+      left: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--color-ink-subtle);
+    }
+
+    .en-line-text {
+      position: relative;
+      z-index: 1;
+      line-height: 1;
+      transform: translateY(2px);
+    }
+
+    .en-line-written {
+      position: absolute;
+      left: 8px;
+      z-index: 2;
+      line-height: 1;
+      transform: translateY(2px);
+      color: var(--color-sage);
+    }
+
+    /* Toolbar */
+    .b-toolbar {
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .b-pen {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-ink-secondary);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .b-pen.active {
+      background: var(--color-sage);
+      color: var(--color-surface-card);
+    }
+
+    .b-swatch {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid var(--color-surface-card);
+      box-shadow: 0 0 0 1px var(--color-border-strong);
+    }
+
+    .b-swatch.active {
+      box-shadow: 0 0 0 2px var(--color-sage);
+    }
+
+    /* Specimens Sheet */
+    .spec-sheet {
+      background: var(--color-bg-linen);
+      border: 1px solid var(--color-border-strong);
+      border-radius: 26px;
+      padding: 32px 36px;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .spec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .spec-card {
+      background: var(--color-surface-paper);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spec-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .num-badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--color-sage);
+      color: var(--color-surface-paper);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .cat-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--color-sage-soft);
+      color: var(--color-sage);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cat-tag.cursive {
+      background: var(--color-butter);
+      color: var(--color-butter-ink);
+    }
+
+    .spec-4line-strip {
+      height: 76px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+    }
+
+    .spec-4line-strip .fl-asc { top: 8px; }
+    .spec-4line-strip .fl-mid { top: 30px; }
+    .spec-4line-strip .fl-base { top: 56px; }
+    .spec-4line-strip .fl-desc { top: 72px; }
+
+    .proposal-note {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--color-ink-secondary);
+    }
+
+    .not-in-code-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--color-ink-primary);
+      color: var(--color-surface-paper);
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="board-header">
+    <div>
+      <h1 class="board-title">글결 영어 버전 시안 — 영어 4선 노트 · 글로벌 UI · OFL 영어 손글씨 8종</h1>
+      <p class="board-sub">기존 세이지 크림 UI를 그대로 유지하면서 '한글 | English' 전환, 영어 전용 4선 노트, 글로벌 영어 UI, 실제 영어 손글씨 폰트 8종을 미리 확인합니다.</p>
+    </div>
+    <div class="board-meta">
+      실제 OFL 1.1 영어 손글씨 폰트 8종 렌더링<br>
+      제안 시안 · 코드 미반영 (not in code)
+    </div>
+  </header>
+
+  <section class="top-pair">
+
+    <!-- ===================================================================
+         프레임 1: 한국어 UI에서 'English' 연습 모드 (영어 4선 노트!)
+         =================================================================== -->
+    <div class="slot">
+      <section class="ipad-frame" data-doan-frame="en-practice-screen" data-doan-title="01 · 한국어 UI + 영어 연습 모드 (영어 4선 노트)">
+        <aside class="b-side" data-doan-id="en1-side">
+          <div class="b-widget">
+            <div class="lang-seg">
+              <div class="lang-opt">한글 연습</div>
+              <div class="lang-opt active">English</div>
+            </div>
+            <div class="b-whead">
+              <span style="font-size: 11.5px; font-weight: 700; color: var(--color-ink-secondary);">‹ 홈으로</span>
+              <span class="b-butter-pill">영어 필기체</span>
+            </div>
+            <div style="font-family: 'EnDancing'; font-size: 23px; color: var(--color-ink-primary); line-height: 1.3;">Write slowly, think clearly.</div>
+            <div class="b-quote-foot"><span>다른 문장 · 직접 입력</span><strong style="color: var(--color-sage);">바꾸기 →</strong></div>
+          </div>
+
+          <div class="b-widget">
+            <div class="b-whead">
+              <span class="b-wtitle">글씨 크기</span>
+              <strong style="font-size: 17px; color: var(--color-sage);">42pt</strong>
+            </div>
+            <div class="b-track"><div class="b-fill" style="width: 58%;"></div><div class="b-knob" style="left: 54%;"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--color-ink-secondary); margin-bottom: 6px;">
+              <span>가이드 투명도</span><strong style="color: var(--color-ink-primary);">28%</strong>
+            </div>
+            <div class="b-track" style="margin-bottom: 0;"><div class="b-fill" style="width: 34%;"></div><div class="b-knob" style="left: 30%;"></div></div>
+          </div>
+
+          <div class="b-widget" style="flex: 1;">
+            <div class="b-whead"><span class="b-wtitle">연습지 구성 (영어 전용)</span></div>
+            <div class="b-grid-2">
+              <div class="b-chip active">알파벳 + 문장</div>
+              <div class="b-chip">알파벳 집중</div>
+              <div class="b-chip">4선 줄노트</div>
+              <div class="b-chip">빈 연습지</div>
+            </div>
+            <div class="b-whead" style="margin-top: 11px; margin-bottom: 6px;">
+              <span class="b-wtitle">영어 글꼴</span>
+              <span style="font-size: 11px; color: var(--color-ink-subtle);">8종 보유</span>
+            </div>
+            <div class="b-font-preview-card">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--color-sage);">
+                <span>Dancing Script</span>
+                <span style="padding: 1px 6px; border-radius: 5px; background: var(--color-sage-soft);">변경 ▾</span>
+              </div>
+              <div style="font-family: 'EnDancing'; font-size: 20px;">Write slowly, think</div>
+            </div>
+            <div class="b-grid-2" style="margin-top: 7px;">
+              <div class="b-font-quick" style="font-family: 'EnCaveat'; font-size: 14px;">Caveat</div>
+              <div class="b-font-quick" style="font-family: 'EnPatrick'; font-size: 13px;">Patrick</div>
+              <div class="b-font-quick" style="font-family: 'EnSacramento'; font-size: 15px;">Sacramento</div>
+              <div class="b-font-quick more">+ 더보기 · 추가</div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="b-sheet" data-doan-id="en1-sheet">
+          <div class="b-sheet-top">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="sidebar-toggle-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M6 3V13" stroke="currentColor" stroke-width="1.4"/></svg>
+              </span>
+              <div>
+                <div style="font-size: 15px; font-weight: 800;">영어 4선 필기체 연습</div>
+                <div class="four-line-legend" style="margin-top: 2px;">
+                  <span><span class="legend-dot" style="border-top: 1.5px dashed #9CB29C;"></span>x-높이(소문자)</span>
+                  <span><span class="legend-dot" style="background: #95AF97;"></span>기준선(Baseline)</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 7px;">
+              <span class="b-btn coral">겹쳐보기 켜짐</span>
+              <span class="b-btn">다시 쓰기</span>
+              <span class="b-btn sage">기록 저장</span>
+            </div>
+          </div>
+
+          <div style="flex: 1; padding-top: 14px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--color-ink-secondary); display: flex; justify-content: space-between;">
+              <span>1단계 · 대소문자 높이 비율 잡기 (4선 칸)</span>
+              <span style="font-weight: 500; color: var(--color-ink-subtle);">상단선 · x-높이 · 기준선 · 하단선</span>
+            </div>
+
+            <div class="en-pair-grid">
+              <div class="en-box-4line">
+                <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+                <span class="en-box-glyph" style="font-family: 'EnDancing'; color: var(--color-sage);">Ww</span>
+              </div>
+              <div class="en-box-4line">
+                <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+                <span class="en-box-glyph" style="font-family: 'EnDancing'; opacity: 0.28;">Ss</span>
+              </div>
+              <div class="en-box-4line">
+                <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+                <span class="en-box-glyph" style="font-family: 'EnDancing'; opacity: 0.28;">Gg</span>
+              </div>
+              <div class="en-box-4line">
+                <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+                <span class="en-box-glyph" style="font-family: 'EnDancing'; color: var(--color-coral); opacity: 0.34;">Yy</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 18px;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-ink-secondary);">
+                2단계 · 영어 4선 문장 이어쓰기
+              </div>
+
+              <div class="en-ruled-4line">
+                <span class="en-line-tag">1줄 · 진한 가이드 (28%)</span>
+                <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+                <span class="en-line-text" style="font-family: 'EnDancing'; font-size: 46px; opacity: 0.26;">Write slowly, think clearly.</span>
+                <span class="en-line-written" style="font-family: 'EnDancing'; font-size: 46px;">Write slowly,</span>
+              </div>
+
+              <div class="en-ruled-4line">
+                <span class="en-line-tag">2줄 · 흐린 가이드 (14%)</span>
+                <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+                <span class="en-line-text" style="font-family: 'EnDancing'; font-size: 46px; opacity: 0.14;">Write slowly, think clearly.</span>
+              </div>
+
+              <div class="en-ruled-4line">
+                <span class="en-line-tag" style="color: var(--color-coral);">3줄 · 빈 줄 혼자 쓰기 + 원본 겹쳐보기</span>
+                <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+                <span class="en-line-text" style="font-family: 'EnDancing'; font-size: 46px; color: var(--color-coral); opacity: 0.30;">Write slowly, think clearly.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="b-toolbar">
+            <div style="display: flex; gap: 6px;">
+              <span class="b-pen active">만년필</span>
+              <span class="b-pen">볼펜</span>
+              <span class="b-pen">연필</span>
+              <span class="b-pen">지우개</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span class="b-swatch active" style="background: var(--ink-forest);"></span>
+              <span class="b-swatch" style="background: var(--ink-charcoal);"></span>
+              <span class="b-swatch" style="background: var(--ink-navy);"></span>
+              <span class="b-swatch" style="background: var(--ink-terracotta);"></span>
+              <span class="b-pen" style="padding: 0 6px;">실행취소</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+        <strong>01. 한국어 UI + 영어 연습 모드</strong> — 좌측 최상단 <code>한글 | English</code> 토글 하나로 영어 4선 가이드와 영어 손글씨 폰트로 즉시 전환됩니다.
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         프레임 2: 글로벌 영어 UI 버전 (영문 iPad 자동 전환)
+         =================================================================== -->
+    <div class="slot">
+      <section class="ipad-frame" data-doan-frame="en-global-ui-screen" data-doan-title="02 · 글로벌 영어 UI 버전 (영문 iPad 자동 로컬라이징)">
+        <aside class="b-side" data-doan-id="en2-side">
+          <div class="b-widget">
+            <div class="lang-seg">
+              <div class="lang-opt">Korean (한글)</div>
+              <div class="lang-opt active">English</div>
+            </div>
+            <div class="b-whead">
+              <span style="font-size: 11.5px; font-weight: 700; color: var(--color-ink-secondary);">‹ Home</span>
+              <span class="b-butter-pill">Daily 5-Min</span>
+            </div>
+            <div style="font-family: 'EnCaveat'; font-size: 24px; color: var(--color-ink-primary); line-height: 1.25;">Good things take time, one stroke at a time.</div>
+            <div class="b-quote-foot"><span>Custom sentence</span><strong style="color: var(--color-sage);">Edit →</strong></div>
+          </div>
+
+          <div class="b-widget">
+            <div class="b-whead">
+              <span class="b-wtitle">Font Size</span>
+              <strong style="font-size: 17px; color: var(--color-sage);">40pt</strong>
+            </div>
+            <div class="b-track"><div class="b-fill" style="width: 54%;"></div><div class="b-knob" style="left: 50%;"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--color-ink-secondary); margin-bottom: 6px;">
+              <span>Guide Opacity</span><strong style="color: var(--color-ink-primary);">28%</strong>
+            </div>
+            <div class="b-track" style="margin-bottom: 0;"><div class="b-fill" style="width: 34%;"></div><div class="b-knob" style="left: 30%;"></div></div>
+          </div>
+
+          <div class="b-widget" style="flex: 1;">
+            <div class="b-whead"><span class="b-wtitle">Paper Layout</span></div>
+            <div class="b-grid-2">
+              <div class="b-chip">Letters + Lines</div>
+              <div class="b-chip">Letter Grid</div>
+              <div class="b-chip active">4-Line Ruled</div>
+              <div class="b-chip">Blank Sheet</div>
+            </div>
+            <div class="b-whead" style="margin-top: 11px; margin-bottom: 6px;">
+              <span class="b-wtitle">Handwriting Font</span>
+              <span style="font-size: 11px; color: var(--color-ink-subtle);">8 fonts</span>
+            </div>
+            <div class="b-font-preview-card">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--color-sage);">
+                <span>Caveat</span>
+                <span style="padding: 1px 6px; border-radius: 5px; background: var(--color-sage-soft);">Change ▾</span>
+              </div>
+              <div style="font-family: 'EnCaveat'; font-size: 21px;">Good things take time</div>
+            </div>
+            <div class="b-grid-2" style="margin-top: 7px;">
+              <div class="b-font-quick" style="font-family: 'EnDancing'; font-size: 14px;">Dancing</div>
+              <div class="b-font-quick" style="font-family: 'EnPatrick'; font-size: 13px;">Patrick</div>
+              <div class="b-font-quick" style="font-family: 'EnKalam'; font-size: 13px;">Kalam</div>
+              <div class="b-font-quick more">+ More · Import</div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="b-sheet" data-doan-id="en2-sheet">
+          <div class="b-sheet-top">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="sidebar-toggle-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M6 3V13" stroke="currentColor" stroke-width="1.4"/></svg>
+              </span>
+              <div>
+                <div style="font-size: 15px; font-weight: 800;">4-Line English Practice</div>
+                <div style="font-size: 11.5px; color: var(--color-ink-secondary);">Write with Apple Pencil · Scroll with finger</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 7px;">
+              <span class="b-btn">Overlay Guide</span>
+              <span class="b-btn">Clear</span>
+              <span class="b-btn sage">Save Note</span>
+            </div>
+          </div>
+
+          <div style="flex: 1; padding-top: 16px; display: flex; flex-direction: column; gap: 22px;">
+            <div class="en-ruled-4line">
+              <span class="en-line-tag">Step 1 · Strong Guide (28%)</span>
+              <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+              <span class="en-line-text" style="font-family: 'EnCaveat'; font-size: 46px; opacity: 0.26;">Good things take time, one stroke at a time.</span>
+              <span class="en-line-written" style="font-family: 'EnCaveat'; font-size: 46px; color: var(--ink-navy);">Good things take time,</span>
+            </div>
+
+            <div class="en-ruled-4line">
+              <span class="en-line-tag">Step 2 · Soft Guide (14%)</span>
+              <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+              <span class="en-line-text" style="font-family: 'EnCaveat'; font-size: 46px; opacity: 0.14;">Good things take time, one stroke at a time.</span>
+            </div>
+
+            <div class="en-ruled-4line">
+              <span class="en-line-tag">Step 3 · Faint Guide (7%)</span>
+              <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+              <span class="en-line-text" style="font-family: 'EnCaveat'; font-size: 46px; opacity: 0.07;">Good things take time, one stroke at a time.</span>
+            </div>
+
+            <div class="en-ruled-4line">
+              <span class="en-line-tag">Step 4 · Freehand Practice</span>
+              <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            </div>
+
+            <div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: var(--color-surface-soft); border: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 13px; font-weight: 800;">Finished this sentence?</div>
+                <div style="font-size: 11px; color: var(--color-ink-secondary);">Save your progress or continue to the next prompt</div>
+              </div>
+              <div style="display: flex; gap: 7px;">
+                <span class="b-btn">Save</span>
+                <span class="b-btn sage">Next Prompt →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="b-toolbar">
+            <div style="display: flex; gap: 6px;">
+              <span class="b-pen active">Fountain</span>
+              <span class="b-pen">Monoline</span>
+              <span class="b-pen">Pencil</span>
+              <span class="b-pen">Eraser</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span class="b-swatch" style="background: var(--ink-forest);"></span>
+              <span class="b-swatch" style="background: var(--ink-charcoal);"></span>
+              <span class="b-swatch active" style="background: var(--ink-navy);"></span>
+              <span class="b-swatch" style="background: var(--ink-terracotta);"></span>
+              <span class="b-pen" style="padding: 0 6px;">Undo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="proposal-note">
+        <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+        <strong>02. 글로벌 영어 UI 버전</strong> — iPad 언어가 영어일 때 모든 UI가 자연스러운 영문으로 표시되며, 글로벌 유저가 영어 필기체뿐 아니라 <code>Korean (한글)</code> 연습도 바로 전환해 쓸 수 있습니다.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================================================================
+       프레임 3: 영어 손글씨 무료 폰트 8종 실물 견본집 (OFL 1.1)
+       =================================================================== -->
+  <div class="slot">
+    <section class="spec-sheet" data-doan-frame="en-font-specimens" data-doan-title="03 · 영어 손글씨 폰트 견본집 8종 (인쇄체 4 · 필기체 4 · OFL 1.1)">
+      <div class="spec-head">
+        <h2 style="font-size: 21px; font-weight: 800;">03. 영어 손글씨 무료 폰트 견본집 8종 (SIL OFL 1.1 · 앱 임베딩 100% 허용)</h2>
+        <span style="font-size: 13px; color: var(--color-ink-secondary);">좌측 열: 깔끔한 인쇄체(Print #E1~#E4) · 우측 열: 우아한 필기체(Cursive #E5~#E8)</span>
+      </div>
+
+      <div class="spec-grid">
+        <!-- Print #E1 Caveat -->
+        <article class="spec-card" data-doan-id="en-font-1">
+          <div class="spec-card-head">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="num-badge">#E1</span>
+              <strong style="font-size: 16px;">Caveat</strong>
+              <span style="font-size: 12px; color: var(--color-ink-secondary);">굿노트 영어 필기 부동의 1위</span>
+            </div>
+            <span class="cat-tag">인쇄체 Print · OFL</span>
+          </div>
+          <div class="spec-4line-strip">
+            <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            <span style="position: relative; z-index: 1; font-family: 'EnCaveat'; font-size: 46px;">Aa Bb Gg · Write slowly, think clearly.</span>
+          </div>
+          <div style="font-family: 'EnCaveat'; font-size: 26px; color: var(--color-ink-secondary);">The quick brown fox jumps over the lazy dog · Monday, Dec 13</div>
+        </article>
+
+        <!-- Cursive #E5 Dancing Script -->
+        <article class="spec-card" data-doan-id="en-font-5">
+          <div class="spec-card-head">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="num-badge">#E5</span>
+              <strong style="font-size: 16px;">Dancing Script</strong>
+              <span style="font-size: 12px; color: var(--color-ink-secondary);">경쾌하고 세련된 대표 필기체</span>
+            </div>
+            <span class="cat-tag cursive">필기체 Cursive · OFL</span>
+          </div>
+          <div class="spec-4line-strip">
+            <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            <span style="position: relative; z-index: 1; font-family: 'EnDancing'; font-size: 42px;">Aa Bb Gg · Write slowly, think clearly.</span>
+          </div>
+          <div style="font-family: 'EnDancing'; font-size: 25px; color: var(--color-ink-secondary);">The quick brown fox jumps over the lazy dog · Monday, Dec 13</div>
+        </article>
+
+        <!-- Print #E2 Patrick Hand -->
+        <article class="spec-card" data-doan-id="en-font-2">
+          <div class="spec-card-head">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="num-badge">#E2</span>
+              <strong style="font-size: 16px;">Patrick Hand</strong>
+              <span style="font-size: 12px; color: var(--color-ink-secondary);">또박또박 정갈한 정자 인쇄체</span>
+            </div>
+            <span class="cat-tag">인쇄체 Print · OFL</span>
+          </div>
+          <div class="spec-4line-strip">
+            <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            <span style="position: relative; z-index: 1; font-family: 'EnPatrick'; font-size: 38px;">Aa Bb Gg · Write slowly, think clearly.</span>
+          </div>
+          <div style="font-family: 'EnPatrick'; font-size: 23px; color: var(--color-ink-secondary);">The quick brown fox jumps over the lazy dog · Monday, Dec 13</div>
+        </article>
+
+        <!-- Cursive #E6 Sacramento -->
+        <article class="spec-card" data-doan-id="en-font-6">
+          <div class="spec-card-head">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="num-badge">#E6</span>
+              <strong style="font-size: 16px;">Sacramento</strong>
+              <span style="font-size: 12px; color: var(--color-ink-secondary);">가늘고 단아한 모노라인 필기체</span>
+            </div>
+            <span class="cat-tag cursive">필기체 Cursive · OFL</span>
+          </div>
+          <div class="spec-4line-strip">
+            <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            <span style="position: relative; z-index: 1; font-family: 'EnSacramento'; font-size: 46px;">Aa Bb Gg · Write slowly, think clearly.</span>
+          </div>
+          <div style="font-family: 'EnSacramento'; font-size: 29px; color: var(--color-ink-secondary);">The quick brown fox jumps over the lazy dog · Monday, Dec 13</div>
+        </article>
+
+        <!-- Print #E3 Kalam -->
+        <article class="spec-card" data-doan-id="en-font-3">
+          <div class="spec-card-head">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="num-badge">#E3</span>
+              <strong style="font-size: 16px;">Kalam</strong>
+              <span style="font-size: 12px; color: var(--color-ink-secondary);">볼펜으로 차분히 쓴 노트 필기체</span>
+            </div>
+            <span class="cat-tag">인쇄체 Print · OFL</span>
+          </div>
+          <div class="spec-4line-strip">
+            <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            <span style="position: relative; z-index: 1; font-family: 'EnKalam'; font-size: 35px;">Aa Bb Gg · Write slowly, think clearly.</span>
+          </div>
+          <div style="font-family: 'EnKalam'; font-size: 21px; color: var(--color-ink-secondary);">The quick brown fox jumps over the lazy dog · Monday, Dec 13</div>
+        </article>
+
+        <!-- Cursive #E7 Parisienne -->
+        <article class="spec-card" data-doan-id="en-font-7">
+          <div class="spec-card-head">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="num-badge">#E7</span>
+              <strong style="font-size: 16px;">Parisienne</strong>
+              <span style="font-size: 12px; color: var(--color-ink-secondary);">로맨틱한 빈티지 편지 필기체</span>
+            </div>
+            <span class="cat-tag cursive">필기체 Cursive · OFL</span>
+          </div>
+          <div class="spec-4line-strip">
+            <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            <span style="position: relative; z-index: 1; font-family: 'EnParisienne'; font-size: 40px;">Aa Bb Gg · Write slowly, think clearly.</span>
+          </div>
+          <div style="font-family: 'EnParisienne'; font-size: 25px; color: var(--color-ink-secondary);">The quick brown fox jumps over the lazy dog · Monday, Dec 13</div>
+        </article>
+
+        <!-- Print #E4 Architects Daughter -->
+        <article class="spec-card" data-doan-id="en-font-4">
+          <div class="spec-card-head">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="num-badge">#E4</span>
+              <strong style="font-size: 16px;">Architects Daughter</strong>
+              <span style="font-size: 12px; color: var(--color-ink-secondary);">깔끔한 스터디 · 다꾸 인쇄체</span>
+            </div>
+            <span class="cat-tag">인쇄체 Print · OFL</span>
+          </div>
+          <div class="spec-4line-strip">
+            <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            <span style="position: relative; z-index: 1; font-family: 'EnArchitect'; font-size: 32px;">Aa Bb Gg · Write slowly, think clearly.</span>
+          </div>
+          <div style="font-family: 'EnArchitect'; font-size: 19px; color: var(--color-ink-secondary);">The quick brown fox jumps over the lazy dog · Monday, Dec 13</div>
+        </article>
+
+        <!-- Cursive #E8 Great Vibes -->
+        <article class="spec-card" data-doan-id="en-font-8">
+          <div class="spec-card-head">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="num-badge">#E8</span>
+              <strong style="font-size: 16px;">Great Vibes</strong>
+              <span style="font-size: 12px; color: var(--color-ink-secondary);">화려한 만년필 캘리그라피 필기체</span>
+            </div>
+            <span class="cat-tag cursive">필기체 Cursive · OFL</span>
+          </div>
+          <div class="spec-4line-strip">
+            <div class="fl-asc"></div><div class="fl-mid"></div><div class="fl-base"></div><div class="fl-desc"></div>
+            <span style="position: relative; z-index: 1; font-family: 'EnGreatVibes'; font-size: 46px;">Aa Bb Gg · Write slowly, think clearly.</span>
+          </div>
+          <div style="font-family: 'EnGreatVibes'; font-size: 27px; color: var(--color-ink-secondary);">The quick brown fox jumps over the lazy dog · Monday, Dec 13</div>
+        </article>
+      </div>
+    </section>
+
+    <div class="proposal-note">
+      <span class="not-in-code-tag">제안 시안 — 코드 미반영 (not in code)</span>
+      8종 모두 앱스토어 임베딩이 100% 자유로운 SIL OFL 1.1 폰트입니다. 마음에 드는 영어 폰트와 적용 범위(영어 연습만 / 글로벌 영어 UI까지 함께)를 알려주시면 바로 앱에 구현해 드립니다.
+    </div>
+  </div>
+
+</body>
+</html>
