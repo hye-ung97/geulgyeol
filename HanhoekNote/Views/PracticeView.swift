@@ -33,8 +33,15 @@ struct PracticeView: View {
             ZStack(alignment: .top) {
                 Theme.bgLinen.ignoresSafeArea()
 
-                if isPortrait {
-                    VStack(spacing: metrics.splitSpacing) {
+                // 세로(상단 바) ↔ 가로(사이드바) 배치를 AnyLayout으로 바꾼다.
+                // 연습지(practiceSheet)가 같은 자리에 남아 있어야 회전 · 창 크기 변경 때
+                // 필기 캔버스가 다시 만들어지지 않고 쓰던 획과 실행 취소 기록이 그대로 남는다.
+                let rootLayout = isPortrait
+                    ? AnyLayout(VStackLayout(spacing: metrics.splitSpacing))
+                    : AnyLayout(HStackLayout(spacing: metrics.splitSpacing))
+
+                rootLayout {
+                    if isPortrait {
                         PortraitTopControlBar(
                             store: store,
                             fontManager: fontManager,
@@ -44,28 +51,21 @@ struct PracticeView: View {
                             onOpenFontManager: onOpenFontManager,
                             onClearCanvas: { canvasController.clear() }
                         )
-
-                        practiceSheet(metrics: metrics)
+                    } else if isSidebarVisible {
+                        PracticeSidebarWidgets(
+                            store: store,
+                            fontManager: fontManager,
+                            onGoHome: onGoHome,
+                            onOpenSentencePicker: onOpenSentencePicker,
+                            onOpenFontManager: onOpenFontManager
+                        )
+                        .frame(width: metrics.practiceSidebarWidth)
+                        .transition(.move(edge: .leading).combined(with: .opacity))
                     }
-                    .padding(metrics.outerPadding)
-                } else {
-                    HStack(spacing: metrics.splitSpacing) {
-                        if isSidebarVisible {
-                            PracticeSidebarWidgets(
-                                store: store,
-                                fontManager: fontManager,
-                                onGoHome: onGoHome,
-                                onOpenSentencePicker: onOpenSentencePicker,
-                                onOpenFontManager: onOpenFontManager
-                            )
-                            .frame(width: metrics.practiceSidebarWidth)
-                            .transition(.move(edge: .leading).combined(with: .opacity))
-                        }
 
-                        practiceSheet(metrics: metrics)
-                    }
-                    .padding(metrics.outerPadding)
+                    practiceSheet(metrics: metrics)
                 }
+                .padding(metrics.outerPadding)
 
                 // 저장 완료 토스트
                 if saveToastVisible {

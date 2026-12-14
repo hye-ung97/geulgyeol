@@ -35,24 +35,24 @@ struct LongformPracticeView: View {
             ZStack(alignment: .top) {
                 Theme.bgLinen.ignoresSafeArea()
 
-                if isPortrait {
-                    VStack(spacing: metrics.splitSpacing) {
-                        portraitTopBar(metrics: metrics)
-                        practiceSheet(metrics: metrics)
-                    }
-                    .padding(metrics.outerPadding)
-                } else {
-                    HStack(spacing: metrics.splitSpacing) {
-                        if isSidebarVisible && longformStore.writeMode == .trace {
-                            traceSidebar
-                                .frame(width: metrics.practiceSidebarWidth)
-                                .transition(.move(edge: .leading).combined(with: .opacity))
-                        }
+                // 세로 ↔ 가로 배치를 AnyLayout으로 바꿔 연습지가 같은 자리에 남게 한다
+                // (회전 · 창 크기 변경 때 필기 캔버스가 다시 만들어져 획이 사라지지 않도록)
+                let rootLayout = isPortrait
+                    ? AnyLayout(VStackLayout(spacing: metrics.splitSpacing))
+                    : AnyLayout(HStackLayout(spacing: metrics.splitSpacing))
 
-                        practiceSheet(metrics: metrics)
+                rootLayout {
+                    if isPortrait {
+                        portraitTopBar(metrics: metrics)
+                    } else if isSidebarVisible && longformStore.writeMode == .trace {
+                        traceSidebar
+                            .frame(width: metrics.practiceSidebarWidth)
+                            .transition(.move(edge: .leading).combined(with: .opacity))
                     }
-                    .padding(metrics.outerPadding)
+
+                    practiceSheet(metrics: metrics)
                 }
+                .padding(metrics.outerPadding)
 
                 if saveToastVisible {
                     HStack(spacing: 8) {
@@ -532,23 +532,19 @@ struct LongformPracticeView: View {
                     sheetHeaderBar
                 }
 
-                if longformStore.writeMode == .copy {
-                    // 시안 B: 보고 쓰기 (가로: 좌우 분할 / 세로: 상하 분할)
-                    if isPortrait {
-                        VStack(spacing: 10) {
-                            referenceBookCard(compact: true)
-                            writingCanvasArea(scrollProxy: scrollProxy, isCopyMode: true)
-                        }
-                    } else {
-                        HStack(spacing: 14) {
-                            referenceBookCard(compact: false)
-                                .frame(width: metrics.isMini ? 290 : 340)
-                            writingCanvasArea(scrollProxy: scrollProxy, isCopyMode: true)
-                        }
+                // 시안 A 따라쓰기 / 시안 B 보고 쓰기(가로: 좌우 분할 · 세로: 상하 분할).
+                // 필기 영역을 항상 같은 자리에 두어 모드 전환 · 회전 때 캔버스가 유지되게 한다.
+                let isCopyMode = longformStore.writeMode == .copy
+                let canvasLayout = isPortrait
+                    ? AnyLayout(VStackLayout(spacing: 10))
+                    : AnyLayout(HStackLayout(spacing: 14))
+
+                canvasLayout {
+                    if isCopyMode {
+                        referenceBookCard(compact: isPortrait)
+                            .frame(width: isPortrait ? nil : (metrics.isMini ? 290 : 340))
                     }
-                } else {
-                    // 시안 A: 따라쓰기 줄노트 (추천 기본)
-                    writingCanvasArea(scrollProxy: scrollProxy, isCopyMode: false)
+                    writingCanvasArea(scrollProxy: scrollProxy, isCopyMode: isCopyMode)
                 }
 
                 // 하단 펜 툴바
