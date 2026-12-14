@@ -20,25 +20,25 @@
 
 `site/`의 `index.html` · `privacy.html` · `support.html`을 GitHub Actions(`.github/workflows/pages.yml`)가 GitHub Pages에 올려요. 멍타임과 같은 방식이에요.
 
-- [ ] 저장소를 공개로 전환 (비공개 저장소에서는 유료 플랜이어야 Pages를 쓸 수 있어요)
+- [x] 저장소를 공개로 전환 (비공개 저장소에서는 유료 플랜이어야 Pages를 쓸 수 있어요)
   `gh repo edit hye-ung97/geulgyeol --visibility public --accept-visibility-change-consequences`
-- [ ] Pages 소스를 GitHub Actions로 설정
+- [x] Pages 소스를 GitHub Actions로 설정
   `gh api -X POST repos/hye-ung97/geulgyeol/pages -f build_type=workflow`
-- [ ] `main`에 푸시한 뒤 아래 세 주소가 열리는지 확인
+- [x] `main`에 푸시한 뒤 아래 세 주소가 열리는지 확인 (2026-12-14 배포 확인)
   - https://hye-ung97.github.io/geulgyeol/
   - https://hye-ung97.github.io/geulgyeol/privacy.html
   - https://hye-ung97.github.io/geulgyeol/support.html
 
 ## 3. App Store Connect
 
-- [ ] **신규 앱**: 플랫폼 iOS · 이름 `글결` · 기본 언어 한국어 · 번들 ID `app.geulgyeol.ios` · SKU `geulgyeol-ios` · 사용자 액세스 전체.
-  번들 ID가 목록에 없으면 먼저 [Identifiers](https://developer.apple.com/account/resources/identifiers/list)에서 등록하거나, Xcode에서 한 번 아카이브하면 자동 서명이 등록해 줘요.
-  ‘글결’이라는 이름을 이미 다른 앱이 쓰고 있으면 여기서 막혀요. 그때는 listing.md의 대체 이름을 써요.
-- [ ] **앱 정보**: 부제, 카테고리(교육 / 라이프스타일), 개인정보 처리방침 URL, 영어(미국) 현지화 추가.
-- [ ] **앱이 수집하는 개인정보**: ‘데이터를 수집하지 않음’.
-- [ ] **연령 등급** 설문: 모든 항목 ‘없음’ → 4+.
-- [ ] **가격 및 사용 가능 여부**: 무료, 출시 국가(EU 제외 또는 DSA 거래자 정보 제출).
-- [ ] **버전 1.0**: 프로모션 텍스트 · 설명 · 키워드 · 지원 URL · 마케팅 URL · 저작권 (listing.md에서 복사).
+- [x] **App ID** `app.geulgyeol.ios` 등록 (설명 "Geulgyeol", 추가 기능 없음).
+- [x] **신규 앱**: iOS · 이름 `글결: 손글씨 연습`(‘글결’은 이미 사용 중) · 한국어 · `app.geulgyeol.ios` · SKU `geulgyeol-ios` · 전체 액세스. Apple ID 6846897828.
+- [x] **앱 정보**: 부제, 카테고리(교육 / 라이프스타일), 콘텐츠 권한(예), 영어(미국) 현지화(이름 `Geulgyeol`, 부제).
+- [x] **앱이 수집하는 개인정보**: 개인정보 처리방침 URL, ‘데이터를 수집하지 않음’, 게시함.
+- [x] **연령 등급** 설문: 모든 항목 ‘없음’ → 4+.
+- [x] **가격 및 사용 가능 여부**: 무료, 147개 국가 · 지역(EU 27개국 · 중국 본토 제외), Apple Silicon Mac 판매 안 함.
+- [x] **버전 1.0** (한국어 · 영어): 프로모션 텍스트 · 설명 · 키워드 · 지원 URL · 마케팅 URL · 저작권, 심사 연락처(멍타임과 같음). 심사 메모는 실기기 영상을 찍은 뒤 넣어요.
+- 앱 규정 준수의 ‘보안 평가 · AI 생성 콘텐츠(중국 본토)’는 중국 본토를 판매 국가에서 빼서 해당 없어요.
 
 ## 4. 스크린샷 (iPad 13형)
 

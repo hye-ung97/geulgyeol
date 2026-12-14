@@ -1,20 +1,25 @@
 # App Store 등록 정보
 
-App Store Connect에 넣을 글을 적어 두는 곳이에요. 스토어의 글을 고칠 때 여기도 같이 고쳐요.
+App Store Connect에 넣은 글을 그대로 적어 둔 곳이에요(2026-12-14 입력). 스토어의 글을 고칠 때 여기도 같이 고쳐요.
 스크린샷은 `store/screenshots/`에 둬요(저장소에는 올리지 않아요): 아이패드 13형 2064×2752(세로) 또는 2752×2064(가로).
 
 | 항목 | 값 |
 |---|---|
+| App Store Connect 앱 | [글결: 손글씨 연습](https://appstoreconnect.apple.com/apps/6846897828/distribution) (Apple ID 6846897828) |
 | 번들 ID | `app.geulgyeol.ios` |
 | SKU | `geulgyeol-ios` |
 | 기기 | iPad 전용 (iPadOS 17 이상) |
 | 기본 언어 | 한국어 (추가: 영어(미국)) |
 | 카테고리 | 교육 (보조: 라이프스타일) |
 | 가격 | 무료 |
-| 출시 국가 | EU를 뺀 모든 국가 (멍타임과 같음. EU에 내려면 먼저 DSA 거래자 정보를 제출해야 해요) |
+| 출시 국가 | 147개 국가 · 지역: EU 27개국(멍타임과 같음, DSA 거래자 정보 미제출)과 중국 본토(ICP 등록 · 보안 평가 · AIGC 신고 필요)를 뺐어요 |
+| Mac · Vision Pro | 판매하지 않음 (Apple Silicon Mac 체크 해제) |
+| 콘텐츠 권한 | 예, 타사 콘텐츠(퍼블릭 도메인 글귀 · OFL 글꼴)를 쓸 권한이 있음 |
+| 출시 방식 | 승인 후 자동 출시 (멍타임과 같음) |
+| 심사 연락처 | 멍타임과 같음 (Hyeyeong Sung · hysubyou@gmail.com · 전화번호) |
 | 연령 등급 | 4+ (해당 항목 없음) |
 | 앱이 수집하는 개인정보 | 수집하지 않음 |
-| 저작권 | 2026 Hyeyeong Sung |
+| 저작권 | 2026 hye-ung (멍타임과 같은 표기) |
 | 지원 URL | https://hye-ung97.github.io/geulgyeol/support.html |
 | 마케팅 URL | https://hye-ung97.github.io/geulgyeol/ |
 | 개인정보 처리방침 URL | https://hye-ung97.github.io/geulgyeol/privacy.html |
@@ -23,8 +28,8 @@ App Store Connect에 넣을 글을 적어 두는 곳이에요. 스토어의 글�
 
 ## 한국어
 
-- **이름** (30자): 글결
-  - ‘글결’이 이미 다른 앱 이름으로 쓰이고 있으면: `글결 - 손글씨 필사 노트`
+- **이름** (30자): 글결: 손글씨 연습
+  - ‘글결’만으로는 이미 다른 앱이 쓰고 있어서 등록되지 않았어요. 홈 화면 아이콘 아래 이름은 그대로 ‘글결’이에요(Info.plist `CFBundleDisplayName`).
 - **부제** (30자): 한글 · 영문 손글씨 교정과 필사
 - **프로모션 텍스트** (170자): 기초 획부터 윤동주의 「별 헤는 밤」까지. Apple Pencil로 하루 한 줄씩, 내 글씨의 결을 다듬어 보세요. 광고 없이 모두 무료예요.
 - **키워드** (100자, 이름 · 부제에 있는 낱말은 빼요): `악필교정,글씨연습,펜글씨,캘리그라피,한글쓰기,받침,영어필기체,필기체,애플펜슬,필기연습,시필사,따라쓰기,연습장,원고지,윤동주,손편지`
@@ -56,7 +61,7 @@ App Store Connect에 넣을 글을 적어 두는 곳이에요. 스토어의 글�
 
 ## English (U.S.)
 
-- **Name**: Geulgyeol
+- **Name**: Geulgyeol (등록됨)
 - **Subtitle**: Korean & English handwriting
 - **Promotional text**: From basic strokes to a whole poem. Write one calm line a day with Apple Pencil and refine your Korean and English handwriting. Free, with no ads.
 - **Keywords**: `penmanship,calligraphy,cursive,hangul,practice,pencil,copywork,poetry,lettering,alphabet,tracing`
