@@ -374,7 +374,7 @@ enum PracticeCurriculum {
             text: "Monday Tuesday Wednesday Thursday Friday",
             focusCharacters: ["Mm", "Tt", "Ww", "Ff"],
             category: .batchim,
-            subtitle: "Essential planner & GoodNotes headers",
+            subtitle: "Essential planner & journal headers",
             recommendedPaper: .linedOnly,
             language: .english
         ),
@@ -394,7 +394,7 @@ enum PracticeCurriculum {
             text: "Daily Journal · To-Do List · Reading Notes",
             focusCharacters: ["Dd", "Jj", "Tt", "Rr"],
             category: .batchim,
-            subtitle: "Practical GoodNotes section titles",
+            subtitle: "Practical notebook section titles",
             recommendedPaper: .linedOnly,
             language: .english
         )

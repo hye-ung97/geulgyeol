@@ -387,7 +387,7 @@ struct HomeView: View {
                         courseCard(
                             glyph: "Mon · Dec",
                             title: l10n.t("다이어리 · 날짜 헤더", "Planner & Dates"),
-                            desc: l10n.t("굿노트에서 가장 자주 쓰는 요일·월·제목 연습", "Essential GoodNotes headers, days & months")
+                            desc: l10n.t("다이어리 · 플래너에 자주 쓰는 요일 · 월 · 제목 연습", "Days, months & headers for planners")
                         ) {
                             if let first = secondary.first { onOpenPractice(first, .linedOnly) }
                         }

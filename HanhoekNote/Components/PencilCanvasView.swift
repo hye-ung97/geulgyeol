@@ -175,7 +175,7 @@ struct PencilCanvasView: UIViewRepresentable {
             // iPadOS 17+ 만년필: Apple Pencil 필압과 각도에 따라 자연스럽게 굵기 변화
             return PKInkingTool(.fountainPen, color: color, width: width)
         case .ballpoint:
-            // 굿노트 볼펜 느낌의 균일 선
+            // 굵기가 고른 볼펜 선
             return PKInkingTool(.monoline, color: color, width: width * 0.85)
         case .pencil:
             // 연필: 펜슬 기울기 각도에 따라 음영 변화
