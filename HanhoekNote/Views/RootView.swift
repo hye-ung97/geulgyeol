@@ -123,7 +123,7 @@ extension RootView {
     /// `DebugLaunchOptions`로 받은 화면 · 시트 · 연습 언어를 처음 한 번 적용한다.
     private func applyDebugLaunchOptions() {
         if let language = DebugLaunchOptions.language {
-            store.practiceLanguage = language
+            store.switchPracticeLanguage(language)
         }
         if let size = DebugLaunchOptions.fontSize {
             store.fontSize = size

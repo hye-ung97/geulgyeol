@@ -156,3 +156,38 @@ xcrun simctl launch booted app.geulgyeol.ios -debugWindow 375x900 -debugSection 
 **Geulgyeol** (글결, “the grain of your handwriting”) is a free handwriting notebook for iPad and Apple Pencil. Practice Korean and English handwriting from basic strokes to whole public-domain poems, on grid, lined or blank paper with tracing guides that fade as you go. It has 21 bundled OFL fonts (you can import your own), palm rejection, and a gallery to compare saved sheets. No ads, no account, and no data leaves your iPad.
 
 Built with SwiftUI and PencilKit, with no third-party packages. Open `HanhoekNote.xcodeproj` in Xcode and run the `HanhoekNote` scheme on an iPad running iPadOS 17 or later.
+
+<details>
+<summary><b>Screenshots</b></summary>
+
+<table>
+  <tr>
+    <td width="63%"><img src="docs/images/promo-en/01-hero-landscape.jpg" width="100%" alt="Refine your handwriting, one calm line a day. Tracing a Wordsworth poem in landscape"></td>
+    <td width="37%"><img src="docs/images/promo-en/02-steps-portrait.jpg" width="100%" alt="Trace bold, trace faint, then on your own. Four-step fading guides in portrait"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="37%"><img src="docs/images/promo-en/04-library-portrait.jpg" width="100%" alt="A shelf of timeless poems and prose. The long-form library"></td>
+    <td width="63%"><img src="docs/images/promo-en/03-hangul-landscape.jpg" width="100%" alt="Write Hangul beautifully. Korean practice sheet with character grids"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="63%"><img src="docs/images/promo-en/05-korean-poem-landscape.jpg" width="100%" alt="Copy classic Korean poems. Tracing Yun Dong-ju's poem"></td>
+    <td width="37%"><img src="docs/images/promo-en/06-fonts-portrait.jpg" width="100%" alt="Practice in the font you love. English handwriting fonts"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="37%"><img src="docs/images/promo-en/08-free-portrait.jpg" width="100%" alt="Free. No ads. No account. The home screen"></td>
+    <td width="63%"><img src="docs/images/promo-en/07-sentences-landscape.jpg" width="100%" alt="Proverbs, quotes and poems to copy. The proverbs and quotes list"></td>
+  </tr>
+</table>
+
+<p align="center"><sub>The handwriting in these images is a sample drawn with the app's bundled fonts.</sub></p>
+
+</details>
