@@ -22,7 +22,7 @@ App Store Connect에 넣은 글을 그대로 적어 둔 곳이에요(2026-12-14 
 | 저작권 | 2026 hye-ung (멍타임과 같은 표기) |
 | 지원 URL | https://hye-ung97.github.io/geulgyeol/support.html |
 | 마케팅 URL | https://hye-ung97.github.io/geulgyeol/ |
-| 개인정보 처리방침 URL | https://hye-ung97.github.io/geulgyeol/privacy.html |
+| 개인정보 처리방침 URL | https://hye-ung97.github.io/geulgyeol/privacy.html (한국어 · 영어(미국) 현지화에 각각 넣어요) |
 
 앱 안의 ‘앱 정보’ 화면도 같은 주소를 가리켜요(`HanhoekNote/Views/AppInfoSheetView.swift`의 `AppLinks`). 주소를 바꾸면 두 곳을 같이 고쳐요.
 
