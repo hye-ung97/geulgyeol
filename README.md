@@ -22,16 +22,33 @@ iPad와 Apple Pencil로 한글 · 영문 손글씨를 연습하는 앱이에요.
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/images/home.jpg" alt="홈 화면: 오늘의 5분 필사와 추천 연습 코스"><br><sub><b>홈</b> · 오늘의 5분 필사</sub></td>
-    <td align="center" width="33%"><img src="docs/images/practice.jpg" alt="연습 화면: 핵심 글자 칸 교정과 따라쓰기 가이드"><br><sub><b>연습지</b> · 칸 교정에서 혼자 쓰기까지</sub></td>
-    <td align="center" width="33%"><img src="docs/images/longform.jpg" alt="긴 글 필사: 윤동주 「별 헤는 밤」 따라쓰기"><br><sub><b>긴 글 필사</b> · 「별 헤는 밤」</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/images/library.jpg" alt="긴 글 필사 서재: 시와 산문 목록"><br><sub><b>필사 서재</b> · 시와 산문 한 편씩</sub></td>
-    <td align="center"><img src="docs/images/fonts.jpg" alt="연습 글꼴 관리: 한글 13종과 영문 8종"><br><sub><b>글꼴</b> · 한글 13종 · 영문 8종</sub></td>
-    <td align="center"><img src="docs/images/english.jpg" alt="영어 연습: Write slowly, think clearly."><br><sub><b>English</b> · 4선 가이드와 필기체</sub></td>
+    <td width="63%"><img src="docs/images/promo/01-hero-landscape.jpg" width="100%" alt="하루 한 줄, 내 글씨의 결을 다듬어요 — 가로 연습지에 쓴 손글씨"></td>
+    <td width="37%"><img src="docs/images/promo/02-steps-portrait.jpg" width="100%" alt="진하게, 흐리게, 그리고 혼자서 — 네 단계로 옅어지는 가이드"></td>
   </tr>
 </table>
+
+<table>
+  <tr>
+    <td width="37%"><img src="docs/images/promo/04-library-portrait.jpg" width="100%" alt="한 편씩 꺼내 쓰는 필사 서재 — 시와 산문 목록"></td>
+    <td width="63%"><img src="docs/images/promo/03-longform-landscape.jpg" width="100%" alt="시 한 편을 처음부터 끝까지 — 「별 헤는 밤」 따라쓰기"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="63%"><img src="docs/images/promo/05-english-landscape.jpg" width="100%" alt="영어 손글씨와 필기체도 — 영어 4선 노트"></td>
+    <td width="37%"><img src="docs/images/promo/06-fonts-portrait.jpg" width="100%" alt="마음에 드는 글꼴로 연습해요 — 한글 13종 · 영문 8종"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="37%"><img src="docs/images/promo/08-free-portrait.jpg" width="100%" alt="광고 없이, 가입 없이 모두 무료"></td>
+    <td width="63%"><img src="docs/images/promo/07-sentences-landscape.jpg" width="100%" alt="속담 · 명언 · 시구, 마음에 남는 한 줄로"></td>
+  </tr>
+</table>
+
+<p align="center"><sub>이미지 속 손글씨는 앱에 들어 있는 글꼴로 그린 예시예요. 이미지 원본은 <a href=".doan/canvases/store-promo.html"><code>.doan/canvases/store-promo.html</code></a>에 있어요.</sub></p>
 
 ## 이렇게 연습해요
 
