@@ -1,7 +1,7 @@
 # App Store 등록 정보
 
 App Store Connect에 넣은 글을 그대로 적어 둔 곳이에요(2026-12-14 입력). 스토어의 글을 고칠 때 여기도 같이 고쳐요.
-스크린샷은 `store/screenshots/`에 둬요(저장소에는 올리지 않아요): 아이패드 13형 2064×2752(세로) 또는 2752×2064(가로). PNG · JPEG, 알파 채널(투명도) 없이. iPad 전용 앱이라 iPhone 스크린샷은 필요 없어요.
+스크린샷은 `store/screenshots/`에 둬요(저장소에는 올리지 않아요). 지금 스토어에는 홍보 이미지(한국어 `ipad-13-promo/`, 영어 `ipad-13-promo-en/`, 원본은 `.doan/canvases/store-promo*.html`)가 올라가 있어요. 규격: 아이패드 13형 2064×2752(세로) 또는 2752×2064(가로). PNG · JPEG, 알파 채널(투명도) 없이. iPad 전용 앱이라 iPhone 스크린샷은 필요 없어요.
 
 | 항목 | 값 |
 |---|---|
@@ -96,20 +96,21 @@ The app is in Korean and English and follows your device language.
 
 멍타임 1.0은 첫 제출에서 **Guideline 2.1 - Information Needed**를 받아, 실기기 화면 녹화와 아래 7가지 설명을 요청받았어요. 글결은 처음부터 이 내용을 **앱 심사 정보 → 메모**에 넣고 영상을 첨부했어요(2026-12-14).
 
-- **메모 칸은 4,000자까지**예요. 아래 글은 3,652자예요. 고칠 때 넘지 않게 해요.
-- **영상**: `geulgyeol-review-1.0-build2.mp4`(4분 35초, 1280×890 H.264, 6.8MB). iPad Air 11형(M4) · iPadOS 27.2에서 빌드 1.0 (2)로 녹화했어요. 녹화 중 기기를 돌린 구간은 똑바로 세우고 용량만 줄였어요(자른 곳 없음). 원본과 변환본은 `~/Downloads`에 있고 저장소에는 올리지 않아요.
+- **메모 칸은 4,000자까지**예요. 아래 글은 3,779자예요. 고칠 때 넘지 않게 해요.
+- **영상**: `geulgyeol-review-1.0-build2.mp4`(4분 35초, 1280×890 H.264, 6.8MB). iPad Air 11형(M4) · iPadOS 27.2에서 빌드 1.0 (2)로 녹화했어요. 빌드 3은 코스 설명 문구만 바뀌어서 같은 영상을 쓰고, 메모에 그렇게 적었어요. 녹화 중 기기를 돌린 구간은 똑바로 세우고 용량만 줄였어요(자른 곳 없음). 원본과 변환본은 `~/Downloads`에 있고 저장소에는 올리지 않아요.
 - 영상에 실제로 나온 장면만 적었어요. ‘사진 앱에 저장’과 글꼴 가져오기는 영상에 없어서 1번 항목에는 빼고, 3번(기능 안내)에만 적었어요.
 - 빌드 번호를 올려서 다시 녹화하면 1번 항목의 파일 이름 · 기기 · OS · 장면을 함께 고쳐요. 직접 테스트한 기기만 적어요.
 
 ```text
 Hello App Review Team,
 
-Here is information about Geulgyeol (글결), version 1.0 (build 2).
+Here is information about Geulgyeol (글결), version 1.0 (build 3).
 
 1. Physical-device screen recording
 Video: geulgyeol-review-1.0-build2.mp4 (attached, 4 min 35 s)
 Device tested and used for recording: iPad Air 11-inch (M4)
 Operating system: iPadOS 27.2
+The video was recorded with build 2. Build 3 only rewords three course descriptions, so the video still shows the current app.
 The recording starts from the iPad Home Screen and launches the app. It shows today's prompt, writing with Apple Pencil, changing the text size and opening the font list, rotating the iPad between landscape and portrait while the handwriting stays on the sheet, saving practice notes, poetry and proverb lines from the courses, practicing a sentence typed by the user, the About screen (version, privacy policy, support), the Practice History gallery with before/after comparison, long-form copying of a Korean poem in tracing and copying modes, and English practice including Shakespeare's Sonnet 18.
 Because the iPad was rotated, the rotated parts were turned upright in the video file, and the file was compressed for upload. Nothing was cut.
 There is no account registration, login, account deletion, content shared with other users, or paid content, because the app has none of these features.
