@@ -100,6 +100,7 @@ xcrun simctl launch booted app.geulgyeol.ios -debugWindow 375x900 -debugSection 
 | `-debugDemoInk 1` | 캔버스에 확인용 획을 그려 넣어요 |
 | `-debugResizeTo WxH` | 잠시 뒤 창 크기를 이 크기로 바꿔요 (회전 · 창 크기 변경 흉내) |
 | `-debugResizeAfter 초` | 창 크기를 바꿀 때까지 기다리는 시간 (기본 4초) |
+| `-debugFontSize` | 연습지 글씨 크기(pt) |
 
 </details>
 

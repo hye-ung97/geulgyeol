@@ -125,6 +125,9 @@ extension RootView {
         if let language = DebugLaunchOptions.language {
             store.practiceLanguage = language
         }
+        if let size = DebugLaunchOptions.fontSize {
+            store.fontSize = size
+        }
         let lang = store.practiceLanguage
         if let section = DebugLaunchOptions.section {
             switch section {

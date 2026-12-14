@@ -14,6 +14,7 @@ import SwiftUI
 /// - `-debugLanguage`: korean · english (연습 언어)
 /// - `-debugDemoInk 1`: 필기 캔버스에 확인용 획을 그려 넣는다
 /// - `-debugResizeTo WxH` · `-debugResizeAfter 초`: 정한 시간 뒤 창 크기를 바꾼다 (회전 · 창 크기 변경 흉내)
+/// - `-debugFontSize`: 연습지 글씨 크기(pt)
 enum DebugLaunchOptions {
     private static let arguments = ProcessInfo.processInfo.arguments
 
@@ -67,6 +68,9 @@ enum DebugLaunchOptions {
         default: return nil
         }
     }
+
+    /// 연습지 글씨 크기(pt)
+    static var fontSize: Double? { value(for: "debugFontSize").flatMap(Double.init) }
 }
 
 /// `-debugSheetInline`: 시트 하나를 앱 화면 대신 그린다
