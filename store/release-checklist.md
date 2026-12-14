@@ -56,8 +56,21 @@
 
 ## 5. 업로드와 실기기 테스트
 
-- [ ] 변경 사항 커밋 · 푸시
-- [ ] Xcode → 대상 ‘Any iOS Device (arm64)’ → Product → Archive → Distribute App → App Store Connect → Upload
+- [x] 변경 사항 커밋 · 푸시
+- [x] **빌드 1.0 (1) 업로드** (2026-12-14): 처리 완료 · ‘제출 준비 완료’, 버전 1.0에 연결. 심사 정보의 ‘로그인 필요’는 끔.
+- [x] **TestFlight 내부 그룹** ‘개발자 테스트’(자동 배포 켬)에 계정 소유자를 테스터로 초대. iPad에서 TestFlight 앱을 열고 초대를 수락하면 설치돼요.
+
+다시 올릴 때는 `CURRENT_PROJECT_VERSION`(Build)을 하나 올린 뒤 아래 두 명령을 써요. Xcode에서 Product → Archive → Distribute App으로 해도 같아요.
+
+```bash
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+ARCHIVE="$HOME/Library/Developer/Xcode/Archives/$(date +%F)/Geulgyeol.xcarchive"
+xcodebuild -project HanhoekNote.xcodeproj -scheme HanhoekNote -configuration Release \
+  -destination 'generic/platform=iOS' -archivePath "$ARCHIVE" -allowProvisioningUpdates archive
+xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist store/ExportOptions.plist \
+  -exportPath build/export -allowProvisioningUpdates   # destination=upload: App Store Connect로 바로 올라가요
+```
+
 - [ ] TestFlight 내부 테스트로 **실제 iPad**에 설치해서 확인:
   - [ ] Apple Pencil 필기 · 필압, 손바닥 터치 무시 켜고 끄기, 손가락 입력
   - [ ] 가로 · 세로 회전, iPad mini 크기부터 13형까지
