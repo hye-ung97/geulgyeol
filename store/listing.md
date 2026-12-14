@@ -94,45 +94,51 @@ The app is in Korean and English and follows your device language.
 
 ## 심사 메모 (App Review notes)
 
-멍타임 1.0은 첫 제출에서 **Guideline 2.1 - Information Needed**를 받아, 실기기 화면 녹화와 아래 7가지 설명을 요청받았어요. 글결은 처음부터 이 내용을 **앱 심사 정보 → 메모**에 넣고 영상을 첨부해서 제출해요.
-`[ ]` 부분은 실제로 녹화한 기기와 OS 버전, 파일 이름으로 바꿔요. 직접 테스트한 기기만 적어요.
+멍타임 1.0은 첫 제출에서 **Guideline 2.1 - Information Needed**를 받아, 실기기 화면 녹화와 아래 7가지 설명을 요청받았어요. 글결은 처음부터 이 내용을 **앱 심사 정보 → 메모**에 넣고 영상을 첨부했어요(2026-12-14).
+
+- **메모 칸은 4,000자까지**예요. 아래 글은 3,652자예요. 고칠 때 넘지 않게 해요.
+- **영상**: `geulgyeol-review-1.0-build2.mp4`(4분 35초, 1280×890 H.264, 6.8MB). iPad Air 11형(M4) · iPadOS 27.2에서 빌드 1.0 (2)로 녹화했어요. 녹화 중 기기를 돌린 구간은 똑바로 세우고 용량만 줄였어요(자른 곳 없음). 원본과 변환본은 `~/Downloads`에 있고 저장소에는 올리지 않아요.
+- 영상에 실제로 나온 장면만 적었어요. ‘사진 앱에 저장’과 글꼴 가져오기는 영상에 없어서 1번 항목에는 빼고, 3번(기능 안내)에만 적었어요.
+- 빌드 번호를 올려서 다시 녹화하면 1번 항목의 파일 이름 · 기기 · OS · 장면을 함께 고쳐요. 직접 테스트한 기기만 적어요.
 
 ```text
 Hello App Review Team,
 
-Here is information about Geulgyeol (글결), version 1.0 (build 1).
+Here is information about Geulgyeol (글결), version 1.0 (build 2).
 
 1. Physical-device screen recording
-Video: [geulgyeol-review-1.0-build1.mp4]
-Device tested and used for recording: [iPad model]
-Operating system: iPadOS [version]
-The recording starts from the iPad Home Screen and shows the typical flow: opening today's prompt, writing with Apple Pencil, saving a practice note, the Practice Gallery, long-form copying, importing a font, and the About screen. There is no account registration, login, account deletion, user-generated content shared with other users, or paid content, because the app has none of these features.
+Video: geulgyeol-review-1.0-build2.mp4 (attached, 4 min 35 s)
+Device tested and used for recording: iPad Air 11-inch (M4)
+Operating system: iPadOS 27.2
+The recording starts from the iPad Home Screen and launches the app. It shows today's prompt, writing with Apple Pencil, changing the text size and opening the font list, rotating the iPad between landscape and portrait while the handwriting stays on the sheet, saving practice notes, poetry and proverb lines from the courses, practicing a sentence typed by the user, the About screen (version, privacy policy, support), the Practice History gallery with before/after comparison, long-form copying of a Korean poem in tracing and copying modes, and English practice including Shakespeare's Sonnet 18.
+Because the iPad was rotated, the rotated parts were turned upright in the video file, and the file was compressed for upload. Nothing was cut.
+There is no account registration, login, account deletion, content shared with other users, or paid content, because the app has none of these features.
 
 2. Purpose and target audience
-Geulgyeol is a free handwriting practice app for iPad and Apple Pencil, for adults and students who want neater Korean (Hangul) or English handwriting. It offers stroke and letterform drills, proverbs, quotes and poetry, long-form copying of public-domain poems and prose, and practice with the user's own sentences. Users write over guide paper with adjustable fonts and guides, save practice sheets, and compare them over time. Everything works offline, without ads or an account.
+A free handwriting practice app for iPad and Apple Pencil, for adults and students who want neater Korean (Hangul) or English handwriting: stroke and letterform drills, proverbs, quotes and poetry, long-form copying of public-domain texts, and the user's own sentences. Users write over guide paper, save sheets and compare them over time. It works offline, without ads or an account.
 
 3. Setup and access to main features
-No credentials, sample files, network connection, or special hardware are required. Apple Pencil is recommended; finger input also works while the Apple Pencil-only (palm rejection) setting is off.
-- Home: tap "바로 연습 시작 →" (Start Practice) to open today's prompt, then write on the sheet.
-- Courses: tap "코스 목록" (Courses), or use the sidebar in landscape, for basics and for proverbs, quotes and poetry.
-- Long-form: tap "긴 글 필사" (Long-Form) and choose a poem or prose piece; it advances stanza by stanza.
-- Your own text: tap "+ 내 문장 바로 연습" (Custom Prompt) and type a sentence.
-- Saving: tap "기록 저장" (Save Note) on the practice screen, then open "기록" (History) to compare notes. "사진 앱에 저장" (Save to Photos) adds a sheet to Photos with add-only permission.
-- Fonts: tap "글꼴" (Fonts) to switch practice fonts, or import a .ttf/.otf file from Files.
-- About: the (i) button (portrait) or "앱 정보" (About) in the sidebar (landscape) shows the privacy policy, support contact, text sources and font licenses.
+No credentials, sample files, network connection or special hardware are required. Apple Pencil is recommended; finger input works while the Apple Pencil-only (palm rejection) setting is off.
+- Home: tap "바로 연습 시작 →" (Start Practice) and write on the sheet.
+- Courses: "코스 목록" (Courses), or the sidebar in landscape.
+- Long-form: "긴 글 필사" (Long-Form), then choose a poem or prose piece.
+- Your own text: "+ 내 문장 바로 연습" (Custom Prompt).
+- Saving: "기록 저장" (Save Note), then "기록" (History) to compare notes. "사진 앱에 저장" (Save to Photos) uses add-only Photos permission.
+- Fonts: "글꼴" (Fonts) to switch fonts or import a .ttf/.otf file from Files.
+- About: the (i) button (portrait) or "앱 정보" (About) in the sidebar (landscape): privacy policy, support, text sources, font licenses.
 The interface follows the device language (Korean or English).
 
 4. External services, tools, and platforms
-The app is built with SwiftUI and PencilKit. All texts, fonts and features are bundled in the app. Core features do not use remote APIs, servers, authentication providers, payment processors, AI services, advertising, or analytics. Data is stored only on the device. GitHub Pages hosts the separate public support and privacy pages.
+Built with SwiftUI and PencilKit. All texts, fonts and features are bundled. No remote APIs, servers, sign-in, payments, AI services, ads or analytics. Data stays on the device. GitHub Pages hosts the public support and privacy pages.
 
 5. Regional differences
-Features and content are the same in every region where the app is distributed; there are no country-based feature restrictions. The interface is localized to Korean and English based on the device language.
+Features and content are the same in every region. The interface is localized to Korean and English based on the device language.
 
 6. Regulated services and third-party material
-The app does not provide regulated services. The bundled Korean literary texts are works whose copyright has expired, as listed in the Korea Copyright Commission's public-domain collection (Gongu Madang). The English texts are in the public domain (Shakespeare, Wordsworth, Thoreau, Emerson, Dickinson). The Korean renderings of lines from the Analects, the Dao De Jing and Emerson's "Self-Reliance" are our own new translations made directly from the public-domain originals, not taken from any published translation. The app shows the author and source of each text. All 21 bundled fonts are licensed under the SIL Open Font License 1.1, and their notices are shown in the app's About screen.
+No regulated services. The Korean literary texts are works whose copyright has expired (listed in the Korea Copyright Commission's public-domain collection, Gongu Madang). The English texts are public domain (Shakespeare, Wordsworth, Thoreau, Emerson, Dickinson). The Korean renderings of lines from the Analects, the Dao De Jing and Emerson's "Self-Reliance" are our own new translations from the public-domain originals. Each text shows its author and source. All 21 fonts are under the SIL Open Font License 1.1; their notices are in the About screen.
 
 7. In-App Purchase
-None. The app and all features are free. There are no subscriptions, paid unlocks, purchases, or advertisements.
+None. The app and all features are free, with no subscriptions, purchases or ads.
 
 Thank you for reviewing our submission.
 ```
